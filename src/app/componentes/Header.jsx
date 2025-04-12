@@ -1,74 +1,105 @@
+"use client";
+
 import Link from "next/link";
+import { useAuth } from "@/context/AuthContext";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
+  const { user, token, logout } = useAuth();
+  const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+
+  // Manejar el logout y redirigir
+  const handleLogout = () => {
+    logout();
+    setIsOpen(false);
+    router.push("/"); // Redirigir al inicio después de cerrar sesión
+  };
+
   return (
-    <header className="bg-white">
-      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex-1 md:flex md:items-center md:gap-12">
-            <Link className="block text-teal-600" href="/">
-              <span className="sr-only">Home</span>
-              <svg
-                className="h-8"
-                viewBox="0 0 28 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+    <header className="bg-indigo-600 text-white py-4 shadow-md">
+      <div className="container mx-auto px-4 flex justify-between items-center">
+        {/* Logo o Título */}
+        <Link href="/" className="text-2xl font-bold">
+          Mi Inmobiliaria
+        </Link>
+
+        {/* Botón de Menú para Móviles */}
+        <button
+          className="md:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
+            />
+          </svg>
+        </button>
+
+        {/* Navegación */}
+        <nav
+          className={`${
+            isOpen ? "block" : "hidden"
+          } md:flex flex-col md:flex-row gap-4 md:gap-6 items-center absolute md:static top-16 left-0 w-full md:w-auto bg-indigo-600 md:bg-transparent p-6 md:p-0 shadow-md md:shadow-none z-10`}
+        >
+          <Link
+            href="/"
+            className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
+            onClick={() => setIsOpen(false)}
+          >
+            Inicio
+          </Link>
+          <Link
+            href="/propiedades"
+            className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
+            onClick={() => setIsOpen(false)}
+          >
+            Propiedades
+          </Link>
+          <Link
+            href="/contacto"
+            className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
+            onClick={() => setIsOpen(false)}
+          >
+            Contacto
+          </Link>
+
+          {/* Opciones solo para usuarios autenticados */}
+          {token && (
+            <>
+              <Link
+                href="/admin"
+                className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
+                onClick={() => setIsOpen(false)}
               >
-                <path d="M0.41 10.3847C1.14777 7.4194..." fill="currentColor" />
-              </svg>
-            </Link>
-          </div>
-
-          <div className="md:flex md:items-center md:gap-12">
-            <nav aria-label="Global" className="hidden md:block">
-              <ul className="flex items-center gap-6 text-sm">
-                <li>
-                  <Link className="text-gray-500 transition hover:text-gray-500/75" href="/">
-                    Inicio
-                  </Link>
-                </li>
-                <li>
-                  <Link className="text-gray-500 transition hover:text-gray-500/75" href="/propiedades">
-                    Propiedades
-                  </Link>
-                </li>
-                <li>
-                  <Link className="text-gray-500 transition hover:text-gray-500/75" href="/contacto">
-                    Contacto
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-
-            <div className="flex items-center gap-4">
-              <div className="sm:flex sm:gap-4">
-                <Link
-                  className="rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm"
-                  href="/login"
-                >
-                  Login
-                </Link>
-              </div>
-
-              <div className="block md:hidden">
-                <button
-                  className="rounded-sm bg-gray-100 p-2 text-gray-600 transition hover:text-gray-600/75"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="size-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+                Panel de Administración
+              </Link>
+              <Link
+                href="/admin/crear"
+                className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
+                onClick={() => setIsOpen(false)}
+              >
+                Crear Propiedades
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="block w-full py-2 px-4 mt-2 bg-red-600 rounded-lg hover:bg-red-700 transition text-lg font-medium"
+              >
+                Cerrar Sesión
+              </button>
+            </>
+          )}
+        </nav>
       </div>
     </header>
   );
