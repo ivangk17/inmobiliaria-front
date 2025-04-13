@@ -201,6 +201,7 @@ export default function PropiedadesPage() {
                 placeholder="Min"
                 value={filters.superficieMin}
                 onChange={handleSuperficieMinChange}
+                min="0"
                 className="w-1/2 rounded border-gray-300 px-2 py-1 text-sm"
               />
               <input
@@ -208,6 +209,7 @@ export default function PropiedadesPage() {
                 placeholder="Max"
                 value={filters.superficieMax}
                 onChange={handleSuperficieMaxChange}
+                min="0"
                 className="w-1/2 rounded border-gray-300 px-2 py-1 text-sm"
               />
             </div>

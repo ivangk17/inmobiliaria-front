@@ -12,7 +12,7 @@ export default function ContactFormModal({
   status,
 }) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal isOpen={isOpen} onClose={onClose} closeOnBackdropClick={false}>
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-semibold text-gray-900">
           Contactar por esta propiedad
@@ -60,7 +60,11 @@ export default function ContactFormModal({
         />
       </div>
       <div className="mt-6 flex justify-end gap-3">
-        <Button onClick={onClose} variant="secondary">
+        <Button
+          onClick={onClose}
+          variant="secondary"
+          className="bg-red-600 hover:bg-red-700 text-white"
+        >
           Cancelar
         </Button>
         <Button onClick={handleContactSubmit} disabled={loading}>

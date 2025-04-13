@@ -91,6 +91,7 @@ export default function FiltersSection({
               name="superficieMin"
               type="number"
               placeholder="Min"
+              min="0" 
               value={filters.superficieMin || ""}
               onChange={handleSuperficieMinChange}
               className="w-1/2"
@@ -99,6 +100,7 @@ export default function FiltersSection({
               name="superficieMax"
               type="number"
               placeholder="Max"
+              min="0" 
               value={filters.superficieMax || ""}
               onChange={handleSuperficieMaxChange}
               className="w-1/2"

@@ -91,11 +91,11 @@ export default function PageInicio() {
           <div className="flex-1 min-w-[120px]">
             <FormField
               label="Baños"
-              name="baños"
+              name="banos" // Cambiado de "baños" a "banos" para coincidir con el backend
               type="number"
               min="1"
               placeholder="Ej: 2"
-              value={filters.baños}
+              value={filters.banos}
               onChange={handleInputChange}
             />
           </div>

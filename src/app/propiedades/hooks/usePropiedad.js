@@ -79,12 +79,16 @@ export const usePropiedad = () => {
     setStatus(null);
 
     try {
+      // Construimos el mensaje sin incluir el teléfono (ya que lo enviamos como campo separado)
+      const message = `Estoy interesado/a en la propiedad "${propiedad.titulo}" ubicada en ${propiedad.ubicacion}.\n${
+        propiedad.descripcion ? `Descripción: ${propiedad.descripcion}` : ""
+      }`;
+
       const mensaje = await enviarMensajeContacto({
         name: contactForm.nombre,
         email: contactForm.email,
-        message: `Estoy interesado/a en la propiedad "${propiedad.titulo}" ubicada en ${propiedad.ubicacion}.\nTeléfono: ${contactForm.telefono}\n${
-          propiedad.descripcion ? `Descripción: ${propiedad.descripcion}` : ""
-        }`,
+        telefono: contactForm.telefono, // Añadimos el campo telefono
+        message: message,
       });
 
       await Swal.fire({
