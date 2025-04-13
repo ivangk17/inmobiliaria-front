@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { fetchPropiedades } from "../services/adminService";
+import Swal from "sweetalert2";
 
 export const useAdminStats = () => {
   const { token, logout, isLoading } = useAuth();
@@ -21,7 +22,16 @@ export const useAdminStats = () => {
   // Proteger la ruta
   useEffect(() => {
     if (!isLoading && !token) {
-      router.push("/"); // Redirigir al inicio si no hay token
+      setStats({
+        totalPropiedades: 0,
+        casas: 0,
+        departamentos: 0,
+        terrenos: 0,
+        enVenta: 0,
+        enAlquiler: 0,
+        destacadas: 0,
+      }); // Limpiar stats si no hay token
+      router.push("/");
     }
   }, [token, router, isLoading]);
 
@@ -52,8 +62,23 @@ export const useAdminStats = () => {
       } catch (err) {
         setError(err.message);
         if (err.message.includes("Sesión expirada")) {
+          await Swal.fire({
+            title: "Sesión Expirada",
+            text: "Tu sesión ha expirado. Por favor, inicia sesión nuevamente.",
+            icon: "warning",
+            confirmButtonColor: "#4f46e5",
+            confirmButtonText: "OK",
+          });
           logout();
           router.push("/admin/login");
+        } else {
+          Swal.fire({
+            title: "Error",
+            text: err.message || "Error al cargar las estadísticas",
+            icon: "error",
+            confirmButtonColor: "#4f46e5",
+            confirmButtonText: "OK",
+          });
         }
       } finally {
         setLoading(false);
@@ -69,9 +94,16 @@ export const useAdminStats = () => {
   }, [token, router, logout, isLoading]);
 
   // Función para manejar el cierre de sesión
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await Swal.fire({
+      title: "Cerrando Sesión",
+      text: "Has cerrado sesión exitosamente.",
+      icon: "success",
+      confirmButtonColor: "#4f46e5",
+      confirmButtonText: "OK",
+    });
     logout();
-    router.push("/"); // Redirigir al inicio después de cerrar sesión
+    router.push("/");
   };
 
   return {

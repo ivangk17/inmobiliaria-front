@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { crearPropiedad } from "../services/crearPropiedadService";
+import Swal from "sweetalert2";
 
 export const useCrearPropiedad = () => {
   const { token, isLoading } = useAuth();
@@ -14,17 +15,16 @@ export const useCrearPropiedad = () => {
     garage: false,
     superficie: "",
     ubicacion: "",
-    enVenta: true,
+    enVenta: "true",
     descripcion: "",
     destacada: false,
   });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // Proteger la ruta y redirigir si no está autenticado o al desloguearse
   useEffect(() => {
     if (!isLoading && !token) {
-      router.push("/"); // Redirigir al inicio si no hay token
+      router.push("/");
     }
   }, [token, isLoading, router]);
 
@@ -36,10 +36,49 @@ export const useCrearPropiedad = () => {
     }));
   };
 
+  const validateImages = (imagenPrincipal, imagenesAdicionales) => {
+    const maxFileSize = 5 * 1024 * 1024; // 5MB
+    const allowedTypes = ["image/jpeg", "image/png"];
+
+    if (imagenPrincipal) {
+      if (!allowedTypes.includes(imagenPrincipal.type)) {
+        return "La imagen principal debe ser JPEG o PNG";
+      }
+      if (imagenPrincipal.size > maxFileSize) {
+        return "La imagen principal no debe exceder 5MB";
+      }
+    }
+
+    if (imagenesAdicionales && Array.isArray(imagenesAdicionales)) {
+      for (let i = 0; i < imagenesAdicionales.length; i++) {
+        const img = imagenesAdicionales[i];
+        if (!allowedTypes.includes(img.type)) {
+          return `La imagen adicional ${i + 1} debe ser JPEG o PNG`;
+        }
+        if (img.size > maxFileSize) {
+          return `La imagen adicional ${i + 1} no debe exceder 5MB`;
+        }
+      }
+      if (imagenesAdicionales.length > 5) {
+        return "No puedes subir más de 5 imágenes adicionales";
+      }
+    }
+
+    return null;
+  };
+
   const handleSubmit = async (e, imagenPrincipal, imagenesAdicionales) => {
     e.preventDefault();
     setError(null);
     setLoading(true);
+
+    // Validar imágenes
+    const imageError = validateImages(imagenPrincipal, imagenesAdicionales);
+    if (imageError) {
+      setError(imageError);
+      setLoading(false);
+      return;
+    }
 
     const data = new FormData();
     data.append("titulo", formData.titulo);
@@ -56,7 +95,6 @@ export const useCrearPropiedad = () => {
     if (imagenPrincipal) {
       data.append("imagenPrincipal", imagenPrincipal);
     }
-    // Validamos que imagenesAdicionales sea un arreglo antes de usar forEach
     if (Array.isArray(imagenesAdicionales)) {
       imagenesAdicionales.forEach((imagen) => {
         data.append("imagenesAdicionales", imagen);
@@ -65,9 +103,17 @@ export const useCrearPropiedad = () => {
 
     try {
       await crearPropiedad(data, token);
+      await Swal.fire({
+        title: "Propiedad Creada",
+        text: "La propiedad ha sido creada exitosamente.",
+        icon: "success",
+        confirmButtonColor: "#4f46e5",
+        confirmButtonText: "OK",
+      });
       router.push("/propiedades");
     } catch (err) {
-      setError(err.message);
+      const errorMessages = err.message.split("; ").filter(Boolean);
+      setError(errorMessages.length > 1 ? errorMessages : err.message);
     } finally {
       setLoading(false);
     }

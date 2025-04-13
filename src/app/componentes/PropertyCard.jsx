@@ -1,0 +1,61 @@
+import Link from "next/link";
+import ImageCarousel from "./ImageCarousel";
+import StyledLink from "./StyledLink";
+import Button from "./Button";
+
+export default function PropertyCard({
+  propiedad,
+  currentIndex,
+  onPrevImage,
+  onNextImage,
+  images,
+  token,
+  onDelete,
+  onToggleDestacada,
+}) {
+  return (
+    <div className="block rounded-lg shadow-md bg-white overflow-hidden hover:shadow-lg hover:scale-105 transition-transform relative max-w-sm mx-auto">
+      <Link href={`/propiedades/${propiedad._id}`}>
+        <ImageCarousel
+          images={images}
+          currentIndex={currentIndex}
+          onPrev={() => onPrevImage(propiedad._id, images.length)}
+          onNext={() => onNextImage(propiedad._id, images.length)}
+        />
+        <div className="p-4">
+          <h3 className="text-lg font-semibold line-clamp-1">{propiedad.titulo}</h3>
+          <p className="text-sm text-gray-600">{propiedad.tipo}</p>
+          <div className="mt-3 text-sm text-gray-500 space-y-1">
+            <p>🏠 {propiedad.habitaciones} habitaciones</p>
+            <p>🛁 {propiedad.banos} baños</p>
+            <p>🚗 {propiedad.garage ? "Tiene garage" : "Sin garage"}</p>
+            <p>📏 {propiedad.superficie} m²</p>
+            <p>💰 {propiedad.enVenta ? "En venta" : "En alquiler"}</p>
+            <p className="line-clamp-1">📍 {propiedad.ubicacion}</p>
+          </div>
+        </div>
+      </Link>
+      {token && (
+        <div className="p-4 flex flex-wrap gap-3 ml-2 justify-start">
+          <StyledLink href={`/admin/editar/${propiedad._id}`} variant="blue">
+            Editar
+          </StyledLink>
+          <Button onClick={() => onDelete(propiedad._id)} variant="danger">
+            Eliminar
+          </Button>
+          <Button
+            onClick={() => onToggleDestacada(propiedad._id, propiedad.destacada)}
+            variant={propiedad.destacada ? "warning" : "success"}
+          >
+            {propiedad.destacada ? "Desmarcar" : "Destacar"}
+          </Button>
+        </div>
+      )}
+      {propiedad.destacada && (
+        <span className="absolute top-2 right-2 bg-yellow-200 text-yellow-800 text-xs font-semibold px-2 py-1 rounded">
+          Destacada
+        </span>
+      )}
+    </div>
+  );
+}

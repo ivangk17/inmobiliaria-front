@@ -12,7 +12,9 @@ export const crearPropiedad = async (formData, token) => {
 
     if (!res.ok) {
       const errorData = await res.json();
-      throw new Error(errorData.message || "Error al crear la propiedad");
+      throw new Error(
+        errorData.message || `Error al crear la propiedad (Código: ${res.status})`
+      );
     }
 
     return await res.json();

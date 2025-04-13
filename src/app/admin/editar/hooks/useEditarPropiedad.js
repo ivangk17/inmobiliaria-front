@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { fetchPropiedad, actualizarPropiedad } from "../services/editarPropiedadService";
+import Swal from "sweetalert2";
 
 export const useEditarPropiedad = () => {
   const { id } = useParams();
@@ -11,14 +12,12 @@ export const useEditarPropiedad = () => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // Proteger la ruta y redirigir si no está autenticado o al desloguearse
   useEffect(() => {
     if (!isLoading && !token) {
-      router.push("/"); // Redirigir al inicio si no hay token
+      router.push("/");
     }
   }, [token, isLoading, router]);
 
-  // Cargar los datos de la propiedad
   useEffect(() => {
     const loadPropiedad = async () => {
       if (!token) return;
@@ -28,21 +27,26 @@ export const useEditarPropiedad = () => {
         setFormData({
           titulo: data.titulo || "",
           tipo: data.tipo || "",
-          habitaciones: data.habitaciones || "",
-          banos: data.banos || "",
+          habitaciones: data.habitaciones !== undefined ? data.habitaciones.toString() : "",
+          banos: data.banos !== undefined ? data.banos.toString() : "",
           garage: data.garage || false,
-          superficie: data.superficie || "",
+          superficie: data.superficie !== undefined ? data.superficie.toString() : "",
           ubicacion: data.ubicacion || "",
-          enVenta: data.enVenta || true,
+          enVenta: data.enVenta !== undefined ? data.enVenta.toString() : "true",
           descripcion: data.descripcion || "",
           destacada: data.destacada || false,
         });
       } catch (err) {
-        setError(err.message);
+        if (err.message.includes("404")) {
+          setError("Propiedad no encontrada");
+          router.push("/propiedades");
+        } else {
+          setError(err.message);
+        }
       }
     };
     loadPropiedad();
-  }, [id, token]);
+  }, [id, token, router]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -52,10 +56,48 @@ export const useEditarPropiedad = () => {
     }));
   };
 
+  const validateImages = (imagenPrincipal, imagenesAdicionales) => {
+    const maxFileSize = 5 * 1024 * 1024; // 5MB
+    const allowedTypes = ["image/jpeg", "image/png"];
+
+    if (imagenPrincipal) {
+      if (!allowedTypes.includes(imagenPrincipal.type)) {
+        return "La imagen principal debe ser JPEG o PNG";
+      }
+      if (imagenPrincipal.size > maxFileSize) {
+        return "La imagen principal no debe exceder 5MB";
+      }
+    }
+
+    if (imagenesAdicionales && Array.isArray(imagenesAdicionales)) {
+      for (let i = 0; i < imagenesAdicionales.length; i++) {
+        const img = imagenesAdicionales[i];
+        if (!allowedTypes.includes(img.type)) {
+          return `La imagen adicional ${i + 1} debe ser JPEG o PNG`;
+        }
+        if (img.size > maxFileSize) {
+          return `La imagen adicional ${i + 1} no debe exceder 5MB`;
+        }
+      }
+      if (imagenesAdicionales.length > 5) {
+        return "No puedes subir más de 5 imágenes adicionales";
+      }
+    }
+
+    return null;
+  };
+
   const handleSubmit = async (e, imagenPrincipal, imagenesAdicionales) => {
     e.preventDefault();
     setError(null);
     setLoading(true);
+
+    const imageError = validateImages(imagenPrincipal, imagenesAdicionales);
+    if (imageError) {
+      setError(imageError);
+      setLoading(false);
+      return;
+    }
 
     const data = new FormData();
     data.append("titulo", formData.titulo);
@@ -80,9 +122,17 @@ export const useEditarPropiedad = () => {
 
     try {
       await actualizarPropiedad(id, data, token);
+      await Swal.fire({
+        title: "Propiedad Actualizada",
+        text: "La propiedad ha sido actualizada exitosamente.",
+        icon: "success",
+        confirmButtonColor: "#4f46e5",
+        confirmButtonText: "OK",
+      });
       router.push("/propiedades");
     } catch (err) {
-      setError(err.message);
+      const errorMessages = err.message.split("; ").filter(Boolean);
+      setError(errorMessages.length > 1 ? errorMessages : err.message);
     } finally {
       setLoading(false);
     }
