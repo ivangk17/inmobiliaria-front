@@ -1,4 +1,4 @@
-const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API || "http://localhost:3000";
+const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
 
 // Obtener todas las propiedades con filtros opcionales
 export const fetchPropiedades = async (filters = {}) => {

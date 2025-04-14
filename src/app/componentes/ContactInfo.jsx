@@ -19,7 +19,7 @@ export default function ContactInfo() {
               DIRECCIÓN
             </h2>
             <p className="mt-1">
-              Av. Siempre Viva 123, Mar del Plata, Argentina
+            Constitucion 1100, San Fernando, Buenos Aires
             </p>
           </div>
           <div className="lg:w-1/2 px-6 mt-4 lg:mt-0">
