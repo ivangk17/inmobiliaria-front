@@ -1,4 +1,3 @@
-const url =  "https://inmobiliaria-back.onrender.com/"
 
 // app/propiedades/PropiedadesContent.js
 "use client";
@@ -24,6 +23,7 @@ import { tiposPropiedad, habitacionesOptions, banosOptions, estadoOptions } from
 
 // URL base del backend
 const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API || "http://localhost:3000";
+const url =  "https://inmobiliaria-back.onrender.com/"
 
 export default function PropiedadesContent() {
   const { token } = useAuth();
