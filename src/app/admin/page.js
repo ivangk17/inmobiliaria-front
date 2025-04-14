@@ -24,9 +24,7 @@ export default function AdminPage() {
           <h1 className="text-3xl font-semibold text-gray-900">
             Panel de Administración - Estadísticas
           </h1>
-          <Button onClick={handleLogout} variant="danger">
-            Cerrar Sesión
-          </Button>
+          
         </div>
         <LoadingAndError error={error} errorClassName="text-center text-red-600" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

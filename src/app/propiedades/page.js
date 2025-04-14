@@ -169,7 +169,7 @@ export default function PropiedadesPage() {
             <p className="block text-xs font-medium text-gray-700">Ubicación</p>
             <input
               type="text"
-              placeholder="Ej: Mar del Plata"
+              placeholder="Ej: San fernando"
               value={filters.ubicacion}
               onChange={handleUbicacionChange}
               className="w-full mt-1 p-2 border rounded-lg text-sm"
@@ -279,54 +279,62 @@ export default function PropiedadesPage() {
         </aside>
 
         <div className="lg:col-span-3">
-          {loading ? (
-            <p className="text-center text-gray-600 py-12">Cargando propiedades...</p>
-          ) : error ? (
-            <p className="text-center text-red-600 py-12">{error}</p>
-          ) : propiedades.length === 0 ? (
-            <p className="text-center text-gray-600 py-12">No se encontraron propiedades.</p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {propiedades.map((propiedad) => {
-                const images = [];
-                if (propiedad.imagen && typeof propiedad.imagen === "string") {
-                  images.push(
-                    propiedad.imagen.startsWith("/propiedades/")
-                      ? propiedad.imagen
-                      : `${BACKEND_URL}${propiedad.imagen}`
-                  );
-                }
-                if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
-                  propiedad.imagenes.forEach((img) => {
-                    if (img && typeof img === "string") {
-                      images.push(
-                        img.startsWith("/propiedades/")
-                          ? img
-                          : `${BACKEND_URL}${img}`
-                      );
-                    }
-                  });
-                }
-                if (images.length === 0) {
-                  images.push("/propiedades/casa.png");
-                }
+        {loading ? (
+          <p className="text-center text-gray-600 py-12">Cargando propiedades...</p>
+        ) : error ? (
+          <p className="text-center text-red-600 py-12">{error}</p>
+        ) : propiedades.length === 0 ? (
+          <p className="text-center text-gray-600 py-12">No se encontraron propiedades.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {propiedades.map((propiedad) => {
+              const images = [];
+              if (propiedad.imagen && typeof propiedad.imagen === "string") {
+                console.log("Ruta de imagen principal:", propiedad.imagen);
+                images.push(
+                  propiedad.imagen.startsWith("/propiedades/")
+                    ? propiedad.imagen
+                    : propiedad.imagen.startsWith("/uploads/")
+                    ? `http://localhost:3000${propiedad.imagen}` // Usamos directamente el puerto 3000 sin /api
+                    : "/propiedades/casa.png"
+                );
+              }
+              if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
+                propiedad.imagenes.forEach((img) => {
+                  if (img && typeof img === "string") {
+                    console.log("Ruta de imagen secundaria:", img);
+                    images.push(
+                      img.startsWith("/propiedades/")
+                        ? img
+                        : img.startsWith("/uploads/")
+                        ? `http://localhost:3000${img}` // Usamos directamente el puerto 3000 sin /api
+                        : "/propiedades/casa.png"
+                    );
+                  }
+                });
+              }
+              if (images.length === 0) {
+                console.log("No se encontraron imágenes, usando predeterminada");
+                images.push("/propiedades/casa.png");
+              }
 
-                const currentIndex = currentImageIndices[propiedad._id] || 0;
+              const currentIndex = currentImageIndices[propiedad._id] || 0;
 
-                return (
-                  <div
-                    key={propiedad._id}
-                    className="block rounded-lg shadow-md bg-white overflow-hidden hover:shadow-lg hover:scale-105 transition-transform relative"
-                  >
-                    <Link href={`/propiedades/${propiedad._id}`}>
-                      <div className="relative h-40 w-full">
-                        <img
-                          src={images[currentIndex]}
-                          alt={`Imagen de ${propiedad.titulo}`}
-                          className="h-40 w-full object-cover"
-                          onError={(e) => {
-                            e.target.src = "/propiedades/casa.png";
-                          }}
+              return (
+                <div
+                  key={propiedad._id}
+                  className="block rounded-lg shadow-md bg-white overflow-hidden hover:shadow-lg hover:scale-105 transition-transform relative"
+                >
+                  <Link href={`/propiedades/${propiedad._id}`}>
+                    <div className="relative h-40 w-full">
+                      <img
+                        src={images[currentIndex]}
+                        alt={`Imagen de ${propiedad.titulo}`}
+                        className="h-40 w-full object-cover"
+                        onError={(e) => {
+                          console.log("Error al cargar imagen:", images[currentIndex]);
+                          e.target.src = "/propiedades/casa.png";
+                        }}
                         />
                         {images.length > 1 && (
                           <>

@@ -8,8 +8,7 @@ import { useImagenes } from "../hooks/useImagenes";
 import ProtectedRoute from "@/app/componentes/ProtectedRoute";
 import LoadingAndError from "@/app/componentes/LoadingAndError";
 import PropiedadForm from "@/app/componentes/PropiedadForm";
-import Header from "@/app/componentes/Header";
-import Footer from "@/app/componentes/Footer";
+import ImageModal from "@/app/componentes/ImageModal";
 
 // Utilidades
 import { tiposPropiedad, estadoOptions } from "../utils/formConfig";
@@ -17,6 +16,7 @@ import { tiposPropiedad, estadoOptions } from "../utils/formConfig";
 export default function EditarPropiedadPage() {
   const {
     formData,
+    initialImages,
     error,
     loading,
     isLoading,
@@ -30,10 +30,19 @@ export default function EditarPropiedadPage() {
     imagenPrincipalPreview,
     imagenesAdicionales,
     imagenesAdicionalesPreviews,
+    selectedImage,
+    selectedImageIndex,
     error: imageError,
     handleImagenPrincipalChange,
     handleImagenesAdicionalesChange,
-  } = useImagenes();
+    handleRemoveImagenPrincipal,
+    handleRemoveImagenAdicional,
+    openModal,
+    closeModal,
+  } = useImagenes({
+    initialImagenPrincipal: initialImages.imagenPrincipal,
+    initialImagenesAdicionales: initialImages.imagenesAdicionales,
+  });
 
   if (isLoading) {
     return <LoadingAndError loading={true} />;
@@ -83,9 +92,44 @@ export default function EditarPropiedadPage() {
             imagenesAdicionalesPreviews={imagenesAdicionalesPreviews}
             handleImagenPrincipalChange={handleImagenPrincipalChange}
             handleImagenesAdicionalesChange={handleImagenesAdicionalesChange}
+            handleRemoveImagenPrincipal={handleRemoveImagenPrincipal}
+            handleRemoveImagenAdicional={handleRemoveImagenAdicional}
+            openModal={openModal}
             imagenesLabel="Imagen Principal (dejar en blanco para mantener la actual)"
             imagenesAdicionalesLabel="Imágenes Adicionales (dejar en blanco para mantener las actuales, máximo 5)"
             submitText="Actualizar Propiedad"
+          />
+          <ImageModal
+            isOpen={!!selectedImage}
+            onClose={closeModal}
+            images={[
+              ...(imagenPrincipalPreview ? [imagenPrincipalPreview] : []),
+              ...(imagenesAdicionalesPreviews || []),
+            ]}
+            currentIndex={selectedImageIndex !== null ? selectedImageIndex : 0}
+            onPrev={() => {
+              if (selectedImageIndex > 0) {
+                openModal(
+                  [
+                    ...(imagenPrincipalPreview ? [imagenPrincipalPreview] : []),
+                    ...(imagenesAdicionalesPreviews || []),
+                  ][selectedImageIndex - 1],
+                  selectedImageIndex - 1
+                );
+              }
+            }}
+            onNext={() => {
+              const allImages = [
+                ...(imagenPrincipalPreview ? [imagenPrincipalPreview] : []),
+                ...(imagenesAdicionalesPreviews || []),
+              ];
+              if (selectedImageIndex < allImages.length - 1) {
+                openModal(
+                  allImages[selectedImageIndex + 1],
+                  selectedImageIndex + 1
+                );
+              }
+            }}
           />
         </div>
       </main>

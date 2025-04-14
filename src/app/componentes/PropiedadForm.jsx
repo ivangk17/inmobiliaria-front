@@ -30,6 +30,24 @@ export default function PropiedadForm({
     }
   };
 
+  const handleNumberChange = (e) => {
+    const { name, value } = e.target;
+    let newValue = value;
+
+    if (name === "habitaciones" || name === "banos") {
+      const numValue = parseInt(value);
+      if (numValue < 0) newValue = "0";
+      if (numValue > 10) newValue = "10";
+    }
+    if (name === "superficie") {
+      const numValue = parseInt(value);
+      if (numValue < 0) newValue = "0";
+      if (numValue > 10000) newValue = "10000";
+    }
+
+    handleChange({ target: { name, value: newValue } });
+  };
+
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       <FormField
@@ -56,7 +74,7 @@ export default function PropiedadForm({
           name="habitaciones"
           type="number"
           value={formData.habitaciones}
-          onChange={handleChange}
+          onChange={handleNumberChange}
           required
           min="0"
           max="10"
@@ -67,7 +85,7 @@ export default function PropiedadForm({
           name="banos"
           type="number"
           value={formData.banos}
-          onChange={handleChange}
+          onChange={handleNumberChange}
           required
           min="0"
           max="10"
@@ -86,7 +104,7 @@ export default function PropiedadForm({
         name="superficie"
         type="number"
         value={formData.superficie}
-        onChange={handleChange}
+        onChange={handleNumberChange}
         required
         min="0"
         max="10000"
@@ -127,53 +145,56 @@ export default function PropiedadForm({
         onChange={handleImagenPrincipalChange}
       />
       {imagenPrincipalPreview && (
-        <div className="mt-2 relative">
+        <div className="mt-2 relative group inline-block w-48 h-48 overflow-hidden rounded-lg">
           <img
             src={imagenPrincipalPreview}
             alt="Vista previa de la imagen principal"
-            className="w-48 h-48 object-cover rounded-lg cursor-pointer"
-            onClick={() => openModal(imagenPrincipalPreview)}
+            className="w-full h-full object-cover cursor-pointer"
+            onClick={() => openModal(imagenPrincipalPreview, 0)}
           />
-          <Button
+          <button
             type="button"
             onClick={handleRemoveImagenPrincipal}
-            variant="danger"
-            className="absolute top-0 right-0 rounded-full p-1 text-xs"
+            className="absolute top-2 right-2 bg-red-600 text-white text-sm w-6 h-6 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
           >
             ✕
-          </Button>
+          </button>
         </div>
       )}
+
       <FormField
         label={imagenesAdicionalesLabel}
         name="imagenesAdicionales"
         type="file"
         accept="image/jpeg,image/png"
-        multiple
         onChange={handleImagenesAdicionalesChange}
+        // Quitamos el atributo multiple para permitir subir una imagen a la vez
       />
       {imagenesAdicionalesPreviews?.length > 0 && (
         <div className="mt-2 grid grid-cols-3 gap-2">
           {imagenesAdicionalesPreviews.map((preview, index) => (
-            <div key={index} className="relative">
+            <div
+              key={index}
+              className="relative group w-24 h-24 overflow-hidden rounded-lg"
+            >
               <img
                 src={preview}
                 alt={`Vista previa de la imagen adicional ${index + 1}`}
-                className="w-24 h-24 object-cover rounded-lg cursor-pointer"
-                onClick={() => openModal(preview)}
+                className="w-full h-full object-cover cursor-pointer"
+                onClick={() => openModal(preview, index + (imagenPrincipalPreview ? 1 : 0))}
               />
-              <Button
+              <button
                 type="button"
                 onClick={() => handleRemoveImagenAdicional(index)}
-                variant="danger"
-                className="absolute top-0 right-0 rounded-full p-1 text-xs"
+                className="absolute top-1 right-1 bg-red-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
               >
                 ✕
-              </Button>
+              </button>
             </div>
           ))}
         </div>
       )}
+
       <Button type="submit" disabled={loading} className="w-full">
         {loading ? "Procesando..." : submitText}
       </Button>

@@ -1,20 +1,40 @@
 import { useState, useEffect } from "react";
 
-export const useImagenes = () => {
+export const useImagenes = ({
+  initialImagenPrincipal = null,
+  initialImagenesAdicionales = [],
+} = {}) => {
   const [imagenPrincipal, setImagenPrincipal] = useState(null);
-  const [imagenPrincipalPreview, setImagenPrincipalPreview] = useState(null);
+  const [imagenPrincipalPreview, setImagenPrincipalPreview] = useState(
+    initialImagenPrincipal
+  );
   const [imagenesAdicionales, setImagenesAdicionales] = useState([]);
-  const [imagenesAdicionalesPreviews, setImagenesAdicionalesPreviews] = useState([]);
+  const [imagenesAdicionalesPreviews, setImagenesAdicionalesPreviews] = useState(
+    initialImagenesAdicionales
+  );
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const [error, setError] = useState(null);
 
+  // Liberar URLs solo cuando el componente se desmonta (solo para URLs blob creadas localmente)
   useEffect(() => {
     return () => {
-      if (imagenPrincipalPreview) {
+      if (imagenPrincipalPreview && imagenPrincipalPreview.startsWith("blob:")) {
         URL.revokeObjectURL(imagenPrincipalPreview);
       }
-      imagenesAdicionalesPreviews.forEach((preview) => URL.revokeObjectURL(preview));
+      imagenesAdicionalesPreviews.forEach((preview) => {
+        if (preview.startsWith("blob:")) {
+          URL.revokeObjectURL(preview);
+        }
+      });
     };
-  }, [imagenPrincipalPreview, imagenesAdicionalesPreviews]);
+  }, []);
+
+  // Actualizar previews si las imágenes iniciales cambian (por ejemplo, al cargar la página)
+  useEffect(() => {
+    setImagenPrincipalPreview(initialImagenPrincipal);
+    setImagenesAdicionalesPreviews(initialImagenesAdicionales);
+  }, [initialImagenPrincipal, initialImagenesAdicionales]);
 
   const validateImage = (file, index = null) => {
     const maxFileSize = 5 * 1024 * 1024; // 5MB
@@ -41,35 +61,77 @@ export const useImagenes = () => {
         setError(validationError);
         return;
       }
+      // Liberar la URL anterior si es un blob
+      if (imagenPrincipalPreview && imagenPrincipalPreview.startsWith("blob:")) {
+        URL.revokeObjectURL(imagenPrincipalPreview);
+      }
       setError(null);
       setImagenPrincipal(file);
       const previewUrl = URL.createObjectURL(file);
       setImagenPrincipalPreview(previewUrl);
     } else {
+      // Si no se selecciona un archivo, mantenemos la imagen inicial
       setImagenPrincipal(null);
-      setImagenPrincipalPreview(null);
+      setImagenPrincipalPreview(initialImagenPrincipal);
     }
   };
 
   const handleImagenesAdicionalesChange = (e) => {
-    const files = Array.from(e.target.files);
-    if (files.length > 5) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (imagenesAdicionales.length >= 5) {
       setError("No puedes subir más de 5 imágenes adicionales");
       return;
     }
 
-    for (let i = 0; i < files.length; i++) {
-      const validationError = validateImage(files[i], i);
-      if (validationError) {
-        setError(validationError);
-        return;
-      }
+    const validationError = validateImage(file, imagenesAdicionales.length);
+    if (validationError) {
+      setError(validationError);
+      return;
     }
 
     setError(null);
-    setImagenesAdicionales(files);
-    const previews = files.map((file) => URL.createObjectURL(file));
-    setImagenesAdicionalesPreviews(previews);
+
+    const newImagenesAdicionales = [...imagenesAdicionales, file];
+    const newPreview = URL.createObjectURL(file);
+    const newImagenesAdicionalesPreviews = [...imagenesAdicionalesPreviews, newPreview];
+
+    setImagenesAdicionales(newImagenesAdicionales);
+    setImagenesAdicionalesPreviews(newImagenesAdicionalesPreviews);
+
+    e.target.value = null;
+  };
+
+  const handleRemoveImagenPrincipal = () => {
+    if (imagenPrincipalPreview && imagenPrincipalPreview.startsWith("blob:")) {
+      URL.revokeObjectURL(imagenPrincipalPreview);
+    }
+    setImagenPrincipal(null);
+    setImagenPrincipalPreview(null);
+  };
+
+  const handleRemoveImagenAdicional = (index) => {
+    const updatedFiles = imagenesAdicionales.filter((_, i) => i !== index);
+    const updatedPreviews = imagenesAdicionalesPreviews.filter((_, i) => i !== index);
+
+    // Liberar la URL si es un blob
+    if (imagenesAdicionalesPreviews[index].startsWith("blob:")) {
+      URL.revokeObjectURL(imagenesAdicionalesPreviews[index]);
+    }
+
+    setImagenesAdicionales(updatedFiles);
+    setImagenesAdicionalesPreviews(updatedPreviews);
+  };
+
+  const openModal = (imageUrl, index) => {
+    setSelectedImage(imageUrl);
+    setSelectedImageIndex(index);
+  };
+
+  const closeModal = () => {
+    setSelectedImage(null);
+    setSelectedImageIndex(null);
   };
 
   return {
@@ -77,8 +139,14 @@ export const useImagenes = () => {
     imagenPrincipalPreview,
     imagenesAdicionales,
     imagenesAdicionalesPreviews,
+    selectedImage,
+    selectedImageIndex,
     error,
     handleImagenPrincipalChange,
     handleImagenesAdicionalesChange,
+    handleRemoveImagenPrincipal,
+    handleRemoveImagenAdicional,
+    openModal,
+    closeModal,
   };
 };

@@ -9,6 +9,10 @@ export const useEditarPropiedad = () => {
   const { token, isLoading } = useAuth();
   const router = useRouter();
   const [formData, setFormData] = useState(null);
+  const [initialImages, setInitialImages] = useState({
+    imagenPrincipal: null,
+    imagenesAdicionales: [],
+  });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -36,6 +40,11 @@ export const useEditarPropiedad = () => {
           descripcion: data.descripcion || "",
           destacada: data.destacada || false,
         });
+        // Almacenar las imágenes iniciales
+        setInitialImages({
+          imagenPrincipal: data.imagenPrincipal || null,
+          imagenesAdicionales: data.imagenesAdicionales || [],
+        });
       } catch (err) {
         if (err.message.includes("404")) {
           setError("Propiedad no encontrada");
@@ -54,6 +63,55 @@ export const useEditarPropiedad = () => {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+  };
+
+  const validateFormData = (formData) => {
+    const errors = [];
+
+    if (!formData.titulo || formData.titulo.length < 4 || formData.titulo.length > 20) {
+      errors.push("El título debe tener entre 4 y 20 caracteres");
+    }
+
+    if (!formData.tipo) {
+      errors.push("El tipo de propiedad es obligatorio");
+    }
+
+    const habitaciones = parseInt(formData.habitaciones);
+    if (isNaN(habitaciones) || habitaciones < 0 || habitaciones > 10) {
+      errors.push("El número de habitaciones debe estar entre 0 y 10");
+    }
+
+    const banos = parseInt(formData.banos);
+    if (isNaN(banos) || banos < 0 || banos > 10) {
+      errors.push("El número de baños debe estar entre 0 y 10");
+    }
+
+    const superficie = parseInt(formData.superficie);
+    if (isNaN(superficie) || superficie < 0 || superficie > 10000) {
+      errors.push("La superficie debe estar entre 0 y 10000 m²");
+    }
+
+    if (!formData.ubicacion || formData.ubicacion.length < 3 || formData.ubicacion.length > 50) {
+      errors.push("La ubicación debe tener entre 3 y 50 caracteres");
+    }
+
+    if (formData.enVenta === undefined || formData.enVenta === "" || formData.enVenta === null) {
+      errors.push("Debe especificar si está en venta o alquiler");
+    } else if (formData.enVenta !== "true" && formData.enVenta !== "false") {
+      errors.push("El estado de venta debe ser 'true' o 'false'");
+    }
+
+    if (formData.descripcion && (formData.descripcion.length < 10 || formData.descripcion.length > 500)) {
+      errors.push("La descripción debe tener entre 10 y 500 caracteres");
+    }
+
+    if (formData.garage === undefined || formData.garage === null) {
+      errors.push("El campo de garage debe estar definido");
+    } else if (typeof formData.garage !== "boolean") {
+      errors.push("El campo de garage debe ser un valor booleano");
+    }
+
+    return errors;
   };
 
   const validateImages = (imagenPrincipal, imagenesAdicionales) => {
@@ -91,6 +149,13 @@ export const useEditarPropiedad = () => {
     e.preventDefault();
     setError(null);
     setLoading(true);
+
+    const formErrors = validateFormData(formData);
+    if (formErrors.length > 0) {
+      setError(formErrors);
+      setLoading(false);
+      return;
+    }
 
     const imageError = validateImages(imagenPrincipal, imagenesAdicionales);
     if (imageError) {
@@ -140,6 +205,7 @@ export const useEditarPropiedad = () => {
 
   return {
     formData,
+    initialImages, // Exponemos las imágenes iniciales
     error,
     loading,
     isLoading,

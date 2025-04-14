@@ -10,7 +10,6 @@ import LoadingAndError from "@/app/componentes/LoadingAndError";
 import PropiedadForm from "@/app/componentes/PropiedadForm";
 import ImageModal from "@/app/componentes/ImageModal";
 
-
 // Utilidades
 import { tiposPropiedad, estadoOptions } from "./utils/formConfig";
 
@@ -31,6 +30,7 @@ export default function CrearPropiedadPage() {
     imagenPrincipalPreview,
     imagenesAdicionalesPreviews,
     selectedImage,
+    selectedImageIndex, // Usar el índice directamente
     handleImagenPrincipalChange,
     handleImagenesAdicionalesChange,
     handleRemoveImagenPrincipal,
@@ -38,6 +38,12 @@ export default function CrearPropiedadPage() {
     openModal,
     closeModal,
   } = useImagenes();
+
+  // Combinar todas las imágenes en un solo array
+  const allImages = [
+    ...(imagenPrincipalPreview ? [imagenPrincipalPreview] : []),
+    ...(imagenesAdicionalesPreviews || []),
+  ];
 
   if (isLoading) {
     return <LoadingAndError loading={true} />;
@@ -80,15 +86,23 @@ export default function CrearPropiedadPage() {
             handleImagenesAdicionalesChange={handleImagenesAdicionalesChange}
             handleRemoveImagenPrincipal={handleRemoveImagenPrincipal}
             handleRemoveImagenAdicional={handleRemoveImagenAdicional}
-            openModal={openModal}
+            openModal={openModal} // Pasar openModal directamente
           />
           <ImageModal
             isOpen={!!selectedImage}
             onClose={closeModal}
-            images={selectedImage ? [selectedImage] : []}
-            currentIndex={0}
-            onPrev={() => {}}
-            onNext={() => {}}
+            images={allImages}
+            currentIndex={selectedImageIndex !== null ? selectedImageIndex : 0} // Usar selectedImageIndex
+            onPrev={() => {
+              if (selectedImageIndex > 0) {
+                openModal(allImages[selectedImageIndex - 1], selectedImageIndex - 1);
+              }
+            }}
+            onNext={() => {
+              if (selectedImageIndex < allImages.length - 1) {
+                openModal(allImages[selectedImageIndex + 1], selectedImageIndex + 1);
+              }
+            }}
           />
         </div>
       </main>

@@ -9,16 +9,28 @@ export default function ImageModal({
 }) {
   if (!isOpen) return null;
 
-  const getImageSrc = (img) =>
-    img && typeof img === "string" && img.startsWith("/propiedades/")
-      ? img
-      : img && typeof img === "string"
-      ? `${backendUrl}${img}`
-      : "/propiedades/casa.png";
+  const getImageSrc = (img) => {
+    console.log("Ruta de imagen en ImageModal:", img);
+    if (!img || typeof img !== "string") {
+      console.log("Imagen no válida, usando predeterminada");
+      return "/propiedades/casa.png";
+    }
+    // Manejar URLs de tipo blob (generadas por URL.createObjectURL)
+    if (img.startsWith("blob:")) {
+      return img; // Devolver la URL blob tal cual
+    }
+    // Manejar imágenes del backend
+    if (img.startsWith("/propiedades/")) {
+      return img;
+    }
+    if (img.startsWith("/uploads/")) {
+      return `${backendUrl}${img}`; // Usamos directamente el puerto 3000 sin /api
+    }
+    console.log("Ruta no reconocida, usando predeterminada");
+    return "/propiedades/casa.png";
+  };
 
-  // Manejador para cerrar el modal al hacer clic en el fondo
   const handleBackdropClick = (e) => {
-    // Solo cerramos el modal si el clic fue en el fondo (backdrop), no en el contenido
     if (e.target === e.currentTarget) {
       onClose();
     }
@@ -27,7 +39,7 @@ export default function ImageModal({
   return (
     <div
       className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
-      onClick={handleBackdropClick} // Añadimos el manejador de clics al fondo
+      onClick={handleBackdropClick}
     >
       <div className="relative w-full max-w-4xl">
         <button
@@ -53,13 +65,17 @@ export default function ImageModal({
           alt={`Imagen ${currentIndex + 1}`}
           className="w-full h-[70vh] object-contain rounded-lg"
           src={getImageSrc(images[currentIndex])}
-          onError={(e) => (e.target.src = "/propiedades/casa.png")}
+          onError={(e) => {
+            console.log("Error al cargar imagen en ImageModal:", images[currentIndex]);
+            e.target.src = "/propiedades/casa.png";
+          }}
         />
         {images.length > 1 && (
           <>
             <button
               onClick={onPrev}
               className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 focus:outline-none"
+              disabled={currentIndex === 0}
             >
               <svg
                 className="w-6 h-6"
@@ -79,6 +95,7 @@ export default function ImageModal({
             <button
               onClick={onNext}
               className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 focus:outline-none"
+              disabled={currentIndex === images.length - 1}
             >
               <svg
                 className="w-6 h-6"

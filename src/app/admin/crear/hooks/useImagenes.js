@@ -6,8 +6,10 @@ export const useImagenes = () => {
   const [imagenesAdicionales, setImagenesAdicionales] = useState([]);
   const [imagenesAdicionalesPreviews, setImagenesAdicionalesPreviews] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const [error, setError] = useState(null);
 
+  // Liberar URLs solo cuando el componente se desmonta
   useEffect(() => {
     return () => {
       if (imagenPrincipalPreview) {
@@ -15,7 +17,7 @@ export const useImagenes = () => {
       }
       imagenesAdicionalesPreviews.forEach((preview) => URL.revokeObjectURL(preview));
     };
-  }, [imagenPrincipalPreview, imagenesAdicionalesPreviews]);
+  }, []);
 
   const validateImage = (file, index = null) => {
     const maxFileSize = 5 * 1024 * 1024; // 5MB
@@ -42,38 +44,57 @@ export const useImagenes = () => {
         setError(validationError);
         return;
       }
+      if (imagenPrincipalPreview) {
+        URL.revokeObjectURL(imagenPrincipalPreview);
+      }
       setError(null);
       setImagenPrincipal(file);
       const previewUrl = URL.createObjectURL(file);
       setImagenPrincipalPreview(previewUrl);
     } else {
       setImagenPrincipal(null);
+      if (imagenPrincipalPreview) {
+        URL.revokeObjectURL(imagenPrincipalPreview);
+      }
       setImagenPrincipalPreview(null);
     }
   };
 
   const handleImagenesAdicionalesChange = (e) => {
-    const files = Array.from(e.target.files);
-    if (files.length > 5) {
+    const file = e.target.files[0]; // Solo tomamos la primera imagen (ya que no usamos multiple)
+    if (!file) return; // Si no se selecciona ninguna imagen, salimos
+
+    // Verificar el límite de 5 imágenes
+    if (imagenesAdicionales.length >= 5) {
       setError("No puedes subir más de 5 imágenes adicionales");
       return;
     }
 
-    for (let i = 0; i < files.length; i++) {
-      const validationError = validateImage(files[i], i);
-      if (validationError) {
-        setError(validationError);
-        return;
-      }
+    // Validar la nueva imagen
+    const validationError = validateImage(file, imagenesAdicionales.length);
+    if (validationError) {
+      setError(validationError);
+      return;
     }
 
     setError(null);
-    setImagenesAdicionales(files);
-    const previews = files.map((file) => URL.createObjectURL(file));
-    setImagenesAdicionalesPreviews(previews);
+
+    // Añadir la nueva imagen a las listas existentes
+    const newImagenesAdicionales = [...imagenesAdicionales, file];
+    const newPreview = URL.createObjectURL(file);
+    const newImagenesAdicionalesPreviews = [...imagenesAdicionalesPreviews, newPreview];
+
+    setImagenesAdicionales(newImagenesAdicionales);
+    setImagenesAdicionalesPreviews(newImagenesAdicionalesPreviews);
+
+    // Limpiar el input después de subir la imagen
+    e.target.value = null;
   };
 
   const handleRemoveImagenPrincipal = () => {
+    if (imagenPrincipalPreview) {
+      URL.revokeObjectURL(imagenPrincipalPreview);
+    }
     setImagenPrincipal(null);
     setImagenPrincipalPreview(null);
   };
@@ -81,16 +102,22 @@ export const useImagenes = () => {
   const handleRemoveImagenAdicional = (index) => {
     const updatedFiles = imagenesAdicionales.filter((_, i) => i !== index);
     const updatedPreviews = imagenesAdicionalesPreviews.filter((_, i) => i !== index);
+
+    // Liberar la URL de la imagen eliminada
+    URL.revokeObjectURL(imagenesAdicionalesPreviews[index]);
+
     setImagenesAdicionales(updatedFiles);
     setImagenesAdicionalesPreviews(updatedPreviews);
   };
 
-  const openModal = (imageUrl) => {
+  const openModal = (imageUrl, index) => {
     setSelectedImage(imageUrl);
+    setSelectedImageIndex(index);
   };
 
   const closeModal = () => {
     setSelectedImage(null);
+    setSelectedImageIndex(null);
   };
 
   return {
@@ -99,6 +126,7 @@ export const useImagenes = () => {
     imagenesAdicionales,
     imagenesAdicionalesPreviews,
     selectedImage,
+    selectedImageIndex,
     error,
     handleImagenPrincipalChange,
     handleImagenesAdicionalesChange,

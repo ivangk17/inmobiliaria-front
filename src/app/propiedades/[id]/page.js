@@ -10,8 +10,6 @@ import ImageModal from "@/app/componentes/ImageModal";
 import ContactFormModal from "@/app/componentes/ContactFormModal";
 import Button from "@/app/componentes/Button";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API || "http://localhost:3000";
-
 export default function PropiedadPage() {
   const {
     propiedad,
@@ -37,12 +35,21 @@ export default function PropiedadPage() {
     return <LoadingAndError loading={true} />;
   }
 
-  const getImageSrc = (img) =>
-    img && typeof img === "string" && img.startsWith("/propiedades/")
-      ? img
-      : img && typeof img === "string"
-      ? `${BACKEND_URL}${img}`
-      : "/propiedades/casa.png";
+  const getImageSrc = (img) => {
+    console.log("Ruta de imagen recibida:", img); // Añadimos depuración
+    if (!img || typeof img !== "string") {
+      console.log("Imagen no válida, usando predeterminada");
+      return "/propiedades/casa.png";
+    }
+    if (img.startsWith("/propiedades/")) {
+      return img;
+    }
+    if (img.startsWith("/uploads/")) {
+      return `http://localhost:3000${img}`; // Usamos directamente el puerto 3000 sin /api
+    }
+    console.log("Ruta no reconocida, usando predeterminada");
+    return "/propiedades/casa.png";
+  };
 
   return (
     <section className="text-gray-600 body-font overflow-hidden relative">
@@ -78,7 +85,10 @@ export default function PropiedadPage() {
               alt="Propiedad"
               className="lg:w-full w-full lg:h-auto h-64 object-cover object-center rounded mb-4 cursor-pointer"
               src={getImageSrc(propiedad.imagen)}
-              onError={(e) => (e.target.src = "/propiedades/casa.png")}
+              onError={(e) => {
+                console.log("Error al cargar imagen principal:", propiedad.imagen); // Añadimos depuración
+                e.target.src = "/propiedades/casa.png";
+              }}
               onClick={() => openImageModal(0)}
             />
             {propiedad.imagenes && propiedad.imagenes.length > 0 && (
@@ -93,7 +103,10 @@ export default function PropiedadPage() {
                       alt={`Imagen adicional ${index + 1}`}
                       className="w-full h-24 object-cover object-center rounded cursor-pointer"
                       src={getImageSrc(img)}
-                      onError={(e) => (e.target.src = "/propiedades/casa.png")}
+                      onError={(e) => {
+                        console.log("Error al cargar imagen secundaria:", img); // Añadimos depuración
+                        e.target.src = "/propiedades/casa.png";
+                      }}
                       onClick={() => openImageModal(index + 1)}
                     />
                   ))}
@@ -118,7 +131,7 @@ export default function PropiedadPage() {
         currentIndex={currentImageIndex}
         onPrev={handlePrevImage}
         onNext={handleNextImage}
-        backendUrl={BACKEND_URL}
+        // Eliminamos backendUrl, ya que no lo necesitamos con el cambio en ImageModal
       />
       <ContactFormModal
         isOpen={showModal}

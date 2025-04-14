@@ -2,6 +2,7 @@
 
 // Hooks
 import { useInicio } from "./hooks/useInicio";
+import { useCarrusel } from "./hooks/useCarrusel";
 
 // Componentes
 import LoadingAndError from "@/app/componentes/LoadingAndError";
@@ -19,26 +20,38 @@ const BACKEND_URL = "http://localhost:3000";
 
 export default function PageInicio() {
   const { filters, propiedadesDestacadas, loadingDestacadas, errorDestacadas, handleInputChange, handleSubmit } = useInicio();
+  
+  // Usamos useCarrusel para gestionar el carrusel de imágenes
+  const { currentImageIndices, handleNextImage, handlePrevImage } = useCarrusel(propiedadesDestacadas);
 
   const getImages = (propiedad) => {
     const images = [];
     if (propiedad.imagen && typeof propiedad.imagen === "string") {
+      console.log("Ruta de imagen principal:", propiedad.imagen);
       images.push(
         propiedad.imagen.startsWith("/propiedades/")
           ? propiedad.imagen
-          : `${BACKEND_URL}${propiedad.imagen}`
+          : propiedad.imagen.startsWith("/uploads/")
+          ? `http://localhost:3000${propiedad.imagen}`
+          : "/propiedades/casa.png"
       );
     }
     if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
       propiedad.imagenes.forEach((img) => {
         if (img && typeof img === "string") {
+          console.log("Ruta de imagen secundaria:", img);
           images.push(
-            img.startsWith("/propiedades/") ? img : `${BACKEND_URL}${img}`
+            img.startsWith("/propiedades/")
+              ? img
+              : img.startsWith("/uploads/")
+              ? `http://localhost:3000${img}`
+              : "/propiedades/casa.png"
           );
         }
       });
     }
     if (images.length === 0) {
+      console.log("No se encontraron imágenes, usando predeterminada");
       images.push("/propiedades/casa.png");
     }
     return images;
@@ -62,7 +75,7 @@ export default function PageInicio() {
             <FormField
               label="Ubicación"
               name="ubicacion"
-              placeholder="Ej: Mar del Plata"
+              placeholder="Ej: San fernando"
               value={filters.ubicacion}
               onChange={handleInputChange}
             />
@@ -91,7 +104,7 @@ export default function PageInicio() {
           <div className="flex-1 min-w-[120px]">
             <FormField
               label="Baños"
-              name="banos" // Cambiado de "baños" a "banos" para coincidir con el backend
+              name="banos"
               type="number"
               min="1"
               placeholder="Ej: 2"
@@ -133,17 +146,28 @@ export default function PageInicio() {
               No hay propiedades destacadas para mostrar.
             </p>
           )}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {propiedadesDestacadas.map((propiedad) => (
-              <PropertyCard
-                key={propiedad._id}
-                propiedad={propiedad}
-                images={getImages(propiedad)}
-                currentIndex={0}
-                onPrevImage={() => {}}
-                onNextImage={() => {}}
-              />
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+            {propiedadesDestacadas.map((propiedad) => {
+              const images = getImages(propiedad);
+              const currentIndex = currentImageIndices[propiedad._id] || 0;
+
+              return (
+                <PropertyCard
+                  key={propiedad._id}
+                  propiedad={propiedad}
+                  images={images}
+                  currentIndex={currentIndex}
+                  onPrevImage={(e) => {
+                    e.preventDefault();
+                    handlePrevImage(propiedad._id, images.length);
+                  }}
+                  onNextImage={(e) => {
+                    e.preventDefault();
+                    handleNextImage(propiedad._id, images.length);
+                  }}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
