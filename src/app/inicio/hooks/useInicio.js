@@ -7,19 +7,21 @@ export const useInicio = () => {
     ubicacion: "",
     tipo: "",
     habitaciones: "",
-    banos: "", // Aseguramos que siempre sea una cadena vacía, nunca undefined
+    banos: "",
     operacion: "",
   });
   const [propiedadesDestacadas, setPropiedadesDestacadas] = useState([]);
   const [loadingDestacadas, setLoadingDestacadas] = useState(true);
   const [errorDestacadas, setErrorDestacadas] = useState(null);
+  const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API;
+
 
   useEffect(() => {
     const fetchDestacadas = async () => {
       try {
         setLoadingDestacadas(true);
-        const response = await fetch("http://localhost:3000/api/propiedades/destacadas");
-        if (!response.ok) {
+        const response = await fetch(`${BACKEND_URL}/propiedades/destacadas`);
+                if (!response.ok) {
           throw new Error("Error al cargar las propiedades destacadas");
         }
         const data = await response.json();
