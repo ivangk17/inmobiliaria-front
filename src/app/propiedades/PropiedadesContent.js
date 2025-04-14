@@ -1,3 +1,5 @@
+const url =  "https://inmobiliaria-back.onrender.com/"
+
 // app/propiedades/PropiedadesContent.js
 "use client";
 
@@ -291,7 +293,8 @@ export default function PropiedadesContent() {
                     propiedad.imagen.startsWith("/propiedades/")
                       ? propiedad.imagen
                       : propiedad.imagen.startsWith("/uploads/")
-                      ? `http://localhost:3000${propiedad.imagen}` // Usamos directamente el puerto 3000 sin /api
+                      ? `${url}${propiedad.imagen}`
+                    
                       : "/propiedades/casa.png"
                   );
                 }
@@ -303,7 +306,7 @@ export default function PropiedadesContent() {
                         img.startsWith("/propiedades/")
                           ? img
                           : img.startsWith("/uploads/")
-                          ? `http://localhost:3000${img}` // Usamos directamente el puerto 3000 sin /api
+                          ? `${url}${img}`
                           : "/propiedades/casa.png"
                       );
                     }

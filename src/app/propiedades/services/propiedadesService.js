@@ -1,5 +1,5 @@
 const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
-
+console.log("BACKEND_URL:", BACKEND_URL);
 // Obtener todas las propiedades con filtros opcionales
 export const fetchPropiedades = async (filters = {}) => {
   try {
