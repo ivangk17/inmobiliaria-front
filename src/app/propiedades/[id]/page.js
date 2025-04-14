@@ -10,6 +10,9 @@ import ImageModal from "@/app/componentes/ImageModal";
 import ContactFormModal from "@/app/componentes/ContactFormModal";
 import Button from "@/app/componentes/Button";
 
+// URL base del backend
+const url =  "https://inmobiliaria-back.onrender.com/"
+
 export default function PropiedadPage() {
   const {
     propiedad,
@@ -45,7 +48,7 @@ export default function PropiedadPage() {
       return img;
     }
     if (img.startsWith("/uploads/")) {
-      return `http://localhost:3000${img}`; // Usamos directamente el puerto 3000 sin /api
+      return `${url}${img}`; // Usamos directamente el puerto 3000 sin /api
     }
     console.log("Ruta no reconocida, usando predeterminada");
     return "/propiedades/casa.png";

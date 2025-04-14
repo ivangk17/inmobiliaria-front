@@ -5,7 +5,8 @@ export default function ImageModal({
   currentIndex,
   onPrev,
   onNext,
-  backendUrl = "http://localhost:3000",
+ 
+  backendUrl ="https://inmobiliaria-back.onrender.com/" ,
 }) {
   if (!isOpen) return null;
 
