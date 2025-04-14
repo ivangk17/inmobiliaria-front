@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Inmobiliaria XYZ",
-  description: "Encuentra las mejores propiedades para comprar o alquilar.",
+  title: " Fiore jose Folino inmobiliaria",
+  description: "Encuentra las mejores propiedades para comprar o alquilar",
 };
 
 export default function RootLayout({ children }) {
