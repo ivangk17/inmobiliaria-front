@@ -1,4 +1,7 @@
-const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
+
+const BACKEND_URL = "https://inmobiliaria-back.onrender.com/api"; // Hardcode temporal
+console.log("BACKEND_URL en propiedadesService:", BACKEND_URL);
+//const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
 console.log("BACKEND_URL en propiedadesService:", BACKEND_URL);
 
 // Obtener todas las propiedades con filtros opcionales
