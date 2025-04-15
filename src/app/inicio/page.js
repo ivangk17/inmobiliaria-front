@@ -16,7 +16,7 @@ import Button from "@/app/componentes/Button";
 import { tiposPropiedad, operacionOptions } from "./utils/filtrosConfig";
 
 // URL base del backend
-const BACKEND_URL = "http://localhost:3000";
+const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
 
 export default function PageInicio() {
   const { filters, propiedadesDestacadas, loadingDestacadas, errorDestacadas, handleInputChange, handleSubmit } = useInicio();
@@ -32,7 +32,7 @@ export default function PageInicio() {
         propiedad.imagen.startsWith("/propiedades/")
           ? propiedad.imagen
           : propiedad.imagen.startsWith("/uploads/")
-          ? `http://localhost:3000${propiedad.imagen}`
+          ? `${BACKEND_URL}${propiedad.imagen}`
           : "/propiedades/casa.png"
       );
     }
@@ -44,7 +44,7 @@ export default function PageInicio() {
             img.startsWith("/propiedades/")
               ? img
               : img.startsWith("/uploads/")
-              ? `http://localhost:3000${img}`
+              ? `${BACKEND_URL}${img}`
               : "/propiedades/casa.png"
           );
         }

@@ -21,9 +21,11 @@ export function AuthProvider({ children }) {
     setIsLoading(false); // Indicar que la carga inicial ha terminado
   }, []);
 
+  const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
+
   const login = async (email, password) => {
     try {
-      const res = await fetch("http://localhost:3000/api/users/login", {
+      const res = await fetch(`${BACKEND_URL}/users/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
