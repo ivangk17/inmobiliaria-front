@@ -75,7 +75,7 @@ export default function PageInicio() {
             <FormField
               label="Ubicación"
               name="ubicacion"
-              placeholder="Ej: San fernando"
+              placeholder="Ej: San isidro"
               value={filters.ubicacion}
               onChange={handleInputChange}
             />

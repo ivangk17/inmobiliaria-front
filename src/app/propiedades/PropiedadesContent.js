@@ -166,7 +166,7 @@ export default function PropiedadesContent() {
             <p className="block text-xs font-medium text-gray-700">Ubicación</p>
             <input
               type="text"
-              placeholder="Ej: San fernando"
+              placeholder="Ej: San isidro"
               value={filters.ubicacion}
               onChange={handleUbicacionChange}
               className="w-full mt-1 p-2 border rounded-lg text-sm"
