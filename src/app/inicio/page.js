@@ -16,7 +16,7 @@ import Button from "@/app/componentes/Button";
 import { tiposPropiedad, operacionOptions } from "./utils/filtrosConfig";
 
 // URL base del backend
-const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
+const url =  "https://inmobiliaria-back.onrender.com/"
 
 export default function PageInicio() {
   const { filters, propiedadesDestacadas, loadingDestacadas, errorDestacadas, handleInputChange, handleSubmit } = useInicio();
@@ -32,7 +32,7 @@ export default function PageInicio() {
         propiedad.imagen.startsWith("/propiedades/")
           ? propiedad.imagen
           : propiedad.imagen.startsWith("/uploads/")
-          ? `${BACKEND_URL}${propiedad.imagen}`
+          ? `${url}${propiedad.imagen}`
           : "/propiedades/casa.png"
       );
     }
