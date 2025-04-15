@@ -44,7 +44,7 @@ export default function PageInicio() {
             img.startsWith("/propiedades/")
               ? img
               : img.startsWith("/uploads/")
-              ? `${BACKEND_URL}${img}`
+              ? `${url}${img}`
               : "/propiedades/casa.png"
           );
         }
