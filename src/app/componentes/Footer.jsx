@@ -11,11 +11,12 @@ return (
     </div>
 
     <p className="mt-4 text-center text-gray-500 text-sm">
-      © {new Date().getFullYear()} Fiore jose Folino inmobiliaria. Todos los derechos reservados.
+      © {new Date().getFullYear()}  inmobiliaria x. Todos los derechos reservados.
     </p>
 
     <div className="mt-6 text-center text-gray-500 text-sm">
-      <p>Dirección: Constitucion 1100, San Fernando, Buenos Aires
+      <p>Dirección:    Direccion x
+
       </p>
       <p>Teléfono: TELEFONO</p>
       <p>Email: contacto@miinmobiliaria.com</p>
