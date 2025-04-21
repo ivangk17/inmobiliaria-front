@@ -16,39 +16,44 @@ import Button from "@/app/componentes/Button";
 import { tiposPropiedad, operacionOptions } from "./utils/filtrosConfig";
 
 // URL base del backend
-const url =  "https://inmobiliaria-back.onrender.com/"
+const url = "https://inmobiliaria-back.onrender.com/";
 
 export default function PageInicio() {
   const { filters, propiedadesDestacadas, loadingDestacadas, errorDestacadas, handleInputChange, handleSubmit } = useInicio();
-  
-  // Usamos useCarrusel para gestionar el carrusel de imágenes
   const { currentImageIndices, handleNextImage, handlePrevImage } = useCarrusel(propiedadesDestacadas);
 
   const getImages = (propiedad) => {
     const images = [];
     if (propiedad.imagen && typeof propiedad.imagen === "string") {
+      console.log(`🚩 Imagen principal de propiedad destacada ${propiedad._id}: ${propiedad.imagen}`);
       images.push(
-        propiedad.imagen.startsWith("/propiedades/")
-          ? propiedad.imagen
+        propiedad.imagen.startsWith("https://res.cloudinary.com")
+          ? propiedad.imagen // URL de Cloudinary
+          : propiedad.imagen.startsWith("/propiedades/")
+          ? propiedad.imagen // Imagen local estática
           : propiedad.imagen.startsWith("/uploads/")
-          ? `${url}${propiedad.imagen}`
-          : "/propiedades/casa.png"
+          ? `${url}${propiedad.imagen}` // Imagen antigua en el backend
+          : "/propiedades/casa.png" // Imagen por defecto
       );
     }
     if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
-      propiedad.imagenes.forEach((img) => {
+      propiedad.imagenes.forEach((img, index) => {
         if (img && typeof img === "string") {
+          console.log(`🚩 Imagen adicional ${index} de propiedad destacada ${propiedad._id}: ${img}`);
           images.push(
-            img.startsWith("/propiedades/")
-              ? img
+            img.startsWith("https://res.cloudinary.com")
+              ? img // URL de Cloudinary
+              : img.startsWith("/propiedades/")
+              ? img // Imagen local estática
               : img.startsWith("/uploads/")
-              ? `${url}${img}`
-              : "/propiedades/casa.png"
+              ? `${url}${img}` // Imagen antigua en el backend
+              : "/propiedades/casa.png" // Imagen por defecto
           );
         }
       });
     }
     if (images.length === 0) {
+      console.log(`🚩 No se encontraron imágenes para propiedad destacada ${propiedad._id}, usando predeterminada`);
       images.push("/propiedades/casa.png");
     }
     return images;

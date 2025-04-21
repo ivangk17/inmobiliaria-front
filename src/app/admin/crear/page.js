@@ -30,7 +30,7 @@ export default function CrearPropiedadPage() {
     imagenPrincipalPreview,
     imagenesAdicionalesPreviews,
     selectedImage,
-    selectedImageIndex, // Usar el índice directamente
+    selectedImageIndex,
     handleImagenPrincipalChange,
     handleImagenesAdicionalesChange,
     handleRemoveImagenPrincipal,
@@ -39,7 +39,6 @@ export default function CrearPropiedadPage() {
     closeModal,
   } = useImagenes();
 
-  // Combinar todas las imágenes en un solo array
   const allImages = [
     ...(imagenPrincipalPreview ? [imagenPrincipalPreview] : []),
     ...(imagenesAdicionalesPreviews || []),
@@ -86,13 +85,13 @@ export default function CrearPropiedadPage() {
             handleImagenesAdicionalesChange={handleImagenesAdicionalesChange}
             handleRemoveImagenPrincipal={handleRemoveImagenPrincipal}
             handleRemoveImagenAdicional={handleRemoveImagenAdicional}
-            openModal={openModal} // Pasar openModal directamente
+            openModal={openModal}
           />
           <ImageModal
             isOpen={!!selectedImage}
             onClose={closeModal}
             images={allImages}
-            currentIndex={selectedImageIndex !== null ? selectedImageIndex : 0} // Usar selectedImageIndex
+            currentIndex={selectedImageIndex !== null ? selectedImageIndex : 0}
             onPrev={() => {
               if (selectedImageIndex > 0) {
                 openModal(allImages[selectedImageIndex - 1], selectedImageIndex - 1);
