@@ -11,18 +11,27 @@ export default function ImageCarousel({ images, currentIndex, onPrev, onNext }) 
       />
       {images.length > 1 && (
         <>
-          <button
-            onClick={onPrev}
-            className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-1 shadow hover:bg-opacity-100 transition"
-          >
-            ◀
-          </button>
-          <button
-            onClick={onNext}
-            className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-1 shadow hover:bg-opacity-100 transition"
-          >
-            ▶
-          </button>
+        <button
+  onClick={(e) => {
+    e.stopPropagation(); // Evita que el click llegue al Link
+    e.preventDefault();  // Evita que se dispare navegación por error
+    onPrev();            // Ejecuta la función
+  }}
+  className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-1 shadow hover:bg-opacity-100 transition"
+>
+  ◀
+</button>
+
+<button
+  onClick={(e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    onNext();
+  }}
+  className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-1 shadow hover:bg-opacity-100 transition"
+>
+  ▶
+</button>
           <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
             {images.map((_, index) => (
               <span
