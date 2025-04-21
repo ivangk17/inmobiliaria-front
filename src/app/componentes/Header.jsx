@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function Header() {
   const { user, token, logout } = useAuth();
@@ -18,11 +19,17 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-indigo-600 text-white py-4 shadow-md">
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        {/* Logo o Título */}
-        <Link href="/" className="text-2xl font-bold">
-          Mi Inmobiliaria
+    <header className="bg-gray-100 text-gray-800 py-0 shadow-md h-[80px] flex items-center">
+  <div className="container mx-auto px-4 flex justify-between items-center">
+      <Link href="/" className="text-2xl font-bold flex items-center gap-2">
+      <Image
+            src="/logo.png" 
+            alt="Logo de Fiore j. Folino propiedades"
+            width={200} 
+            height={40} 
+            className="mr-2" 
+             />
+            
         </Link>
 
         {/* Botón de Menú para Móviles */}

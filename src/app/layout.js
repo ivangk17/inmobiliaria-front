@@ -14,14 +14,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "inmobiliaria x",
+  title: "Fiore j. Folino propiedades",
   description: "Encuentra las mejores propiedades para comprar o alquilar",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased light bg-gray-100`}>
       <AuthProvider>
         <Header /> 
         {children}

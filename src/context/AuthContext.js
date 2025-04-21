@@ -7,10 +7,10 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
-  const [isLoading, setIsLoading] = useState(true); // Nuevo estado para manejar la carga inicial
+  const [isLoading, setIsLoading] = useState(true); 
 
   useEffect(() => {
-    // Cargar el token y el user desde localStorage al iniciar
+    
     const storedToken = localStorage.getItem("token");
     const storedUser = localStorage.getItem("user");
 
@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
     }
-    setIsLoading(false); // Indicar que la carga inicial ha terminado
+    setIsLoading(false); 
   }, []);
 
   const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
@@ -52,7 +52,7 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
     localStorage.removeItem("token");
-    localStorage.removeItem("user"); // Limpiar el user también
+    localStorage.removeItem("user");
   };
 
   return (

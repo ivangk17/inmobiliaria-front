@@ -48,7 +48,7 @@ export default function FiltersSection({
       <aside
         className={`${
           showFilters ? "block" : "hidden"
-        } lg:block space-y-4 bg-white p-6 rounded-lg shadow-md lg:shadow-none lg:p-0 mb-6 lg:mb-0 transition-all duration-300`}
+        } lg:block space-y-4 bg-white p-7 rounded-lg shadow-md lg:shadow-none lg:p-2.5 mb-6 lg:mb-0 transition-all duration-300`}
       >
         <div className="flex justify-between items-center">
           <p className="block text-xs font-medium text-gray-900">Filtros</p>
@@ -63,7 +63,7 @@ export default function FiltersSection({
           <FormField
             label="Ubicación"
             name="ubicacion"
-            placeholder="Ej: Mar del Plata"
+            placeholder="Ej: San isidro"
             value={filters.ubicacion || ""}
             onChange={handleUbicacionChange}
           />
@@ -91,7 +91,7 @@ export default function FiltersSection({
               name="superficieMin"
               type="number"
               placeholder="Min"
-              min="0" 
+              min="0"
               value={filters.superficieMin || ""}
               onChange={handleSuperficieMinChange}
               className="w-1/2"
@@ -100,14 +100,14 @@ export default function FiltersSection({
               name="superficieMax"
               type="number"
               placeholder="Max"
-              min="0" 
+              min="0"
               value={filters.superficieMax || ""}
               onChange={handleSuperficieMaxChange}
               className="w-1/2"
             />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-9">
           <div>
             <p className="block text-xs font-medium text-gray-700">Habitaciones</p>
             <div className="mt-1 space-y-2">
@@ -115,12 +115,12 @@ export default function FiltersSection({
                 <label key={n} className="flex items-center gap-2">
                   <input
                     type="checkbox"
-                    className="size-5 rounded border-gray-300"
+                    className="h-5 w-5 rounded border-gray-300 flex-shrink-0"
                     checked={filters.habitaciones.includes(n.toString())}
                     onChange={() => handleHabitacionesChange(n.toString())}
                   />
-                  <span className="text-sm font-medium text-gray-700">
-                    {n} habitaciones
+                  <span className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                    {n} habitación{n !== 1 ? "es" : ""}
                   </span>
                 </label>
               ))}
@@ -133,12 +133,12 @@ export default function FiltersSection({
                 <label key={n} className="flex items-center gap-2">
                   <input
                     type="checkbox"
-                    className="size-5 rounded border-gray-300"
+                    className="h-5 w-5 rounded border-gray-300 flex-shrink-0"
                     checked={filters.banos.includes(n.toString())}
                     onChange={() => handleBanosChange(n.toString())}
                   />
-                  <span className="text-sm font-medium text-gray-700">
-                    {n} baños
+                  <span className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                    {n} baño{n !== 1 ? "s" : ""}
                   </span>
                 </label>
               ))}

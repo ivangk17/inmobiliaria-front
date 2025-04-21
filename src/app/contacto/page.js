@@ -21,7 +21,7 @@ export default function ContactoPage() {
             <ContactInfo />
 
             {/* Formulario de Contacto */}
-            <div className="lg:w-1/3 md:w-1/2 bg-white flex flex-col md:ml-auto w-full md:py-8 mt-8 md:mt-0">
+            <div className="lg:w-2/5 md:w-1/2 bg-white flex flex-col md:ml-auto w-full md:py-8 px-8 mt-8 md:mt-0">
               <SectionHeader
                 title="Contáctanos"
                 subtitle="Envíanos un mensaje y te responderemos lo antes posible."

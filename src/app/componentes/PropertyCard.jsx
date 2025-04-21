@@ -23,7 +23,7 @@ export default function PropertyCard({
           onNext={onNextImage}
         />
         <div className="p-4 flex flex-col flex-grow max-h-[200px] overflow-hidden">
-          <h3 className="text-lg font-semibold line-clamp-1">{propiedad.titulo}</h3>
+          <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">{propiedad.titulo}</h3>
           <p className="text-sm text-gray-600 line-clamp-1">{propiedad.tipo}</p>
           <div className="mt-3 text-sm text-gray-500 space-y-1 flex-grow overflow-hidden">
             <p className="line-clamp-1">🏠 {propiedad.habitaciones} habitaciones</p>

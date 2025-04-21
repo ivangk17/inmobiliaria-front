@@ -10,7 +10,7 @@ export default function ContactInfo() {
           marginHeight="0"
           marginWidth="0"
           scrolling="no"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.9775949837476!2d-58.40232212428318!3d-34.6047280575515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccaeb7b13e7e9%3A0x9f5a2871576f6c98!2sWhite%20House!5e0!3m2!1ses!2sar!4v1744682612300!5m2!1ses!2sar"
+         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3290.4369887843222!2d-58.559115524291144!3d-34.44105354892566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bca562501a5cf3%3A0x3419514810f86870!2sConstituci%C3%B3n%201100%2C%20B1646CXV%20San%20Fernando%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1745108441783!5m2!1ses!2sar"
         />
         <div className="bg-white relative flex flex-wrap py-6 rounded shadow-md">
           <div className="lg:w-1/2 px-6">
@@ -18,7 +18,7 @@ export default function ContactInfo() {
               DIRECCIÓN
             </h2>
             <p className="mt-1">
-           Direccion x
+            Constitucion 1100, San Fernando,Buenos aires, Argentina            
             </p>
           </div>
           <div className="lg:w-1/2 px-6 mt-4 lg:mt-0">
@@ -29,12 +29,11 @@ export default function ContactInfo() {
               href="mailto:contacto@miinmobiliaria.com"
               className="text-indigo-500 leading-relaxed"
             >
-              contacto@miinmobiliaria.com
-            </a>
+Fiorefolino_inmobiliaria@hotmail.com            </a>
             <h2 className="font-semibold text-gray-900 tracking-widest text-xs mt-4">
               TELÉFONO
             </h2>
-            <p className="leading-relaxed">(123) 456-7890</p>
+            <p className="leading-relaxed">4746-2042 / 47445787</p>
           </div>
         </div>
       </div>
