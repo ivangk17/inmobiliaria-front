@@ -6,7 +6,6 @@ export default function ImageCarousel({ images, currentIndex, onPrev, onNext }) 
         alt={`Imagen ${currentIndex + 1}`}
         className="w-full h-full object-cover transition-all duration-300"
         onError={(e) => {
-          console.log("Error al cargar imagen en ImageCarousel:", images[currentIndex]);
           e.target.src = "/propiedades/casa.png";
         }}
       />

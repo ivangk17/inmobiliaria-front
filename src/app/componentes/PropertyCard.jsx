@@ -13,8 +13,10 @@ export default function PropertyCard({
   onDelete,
   onToggleDestacada,
 }) {
+  // Depurar el token y las props
+
   return (
-    <div className="block rounded-lg shadow-md bg-white overflow-hidden hover:shadow-lg hover:scale-105 transition-transform relative h-[400px] flex flex-col">
+    <div className="block rounded-lg shadow-md bg-white overflow-hidden hover:shadow-lg hover:scale-105 transition-transform relative flex flex-col">
       <Link href={`/propiedades/${propiedad._id}`} className="flex flex-col flex-grow">
         <ImageCarousel
           images={images}
@@ -22,7 +24,7 @@ export default function PropertyCard({
           onPrev={onPrevImage}
           onNext={onNextImage}
         />
-        <div className="p-4 flex flex-col flex-grow max-h-[200px] overflow-hidden">
+        <div className="p-4 flex flex-col flex-grow overflow-hidden">
           <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">{propiedad.titulo}</h3>
           <p className="text-sm text-gray-600 line-clamp-1">{propiedad.tipo}</p>
           <div className="mt-3 text-sm text-gray-500 space-y-1 flex-grow overflow-hidden">
@@ -40,12 +42,17 @@ export default function PropertyCard({
           <StyledLink href={`/admin/editar/${propiedad._id}`} variant="blue">
             Editar
           </StyledLink>
-          <Button onClick={() => onDelete(propiedad._id)} variant="danger">
+          <Button
+            onClick={() => onDelete?.(propiedad._id)}
+            variant="danger"
+            disabled={!onDelete}
+          >
             Eliminar
           </Button>
           <Button
-            onClick={() => onToggleDestacada(propiedad._id, propiedad.destacada)}
+            onClick={() => onToggleDestacada?.(propiedad._id, propiedad.destacada)}
             variant={propiedad.destacada ? "warning" : "success"}
+            disabled={!onToggleDestacada}
           >
             {propiedad.destacada ? "Desmarcar" : "Destacar"}
           </Button>

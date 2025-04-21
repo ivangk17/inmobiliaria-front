@@ -39,9 +39,7 @@ export default function PropiedadPage() {
   }
 
   const getImageSrc = (img) => {
-    console.log("Ruta de imagen recibida:", img); // Añadimos depuración
     if (!img || typeof img !== "string") {
-      console.log("Imagen no válida, usando predeterminada");
       return "/propiedades/casa.png";
     }
     if (img.startsWith("/propiedades/")) {
@@ -50,7 +48,6 @@ export default function PropiedadPage() {
     if (img.startsWith("/uploads/")) {
       return `${url}${img}`; // Usamos directamente el puerto 3000 sin /api
     }
-    console.log("Ruta no reconocida, usando predeterminada");
     return "/propiedades/casa.png";
   };
 
@@ -89,7 +86,6 @@ export default function PropiedadPage() {
               className="lg:w-full w-full lg:h-auto h-64 object-cover object-center rounded mb-4 cursor-pointer"
               src={getImageSrc(propiedad.imagen)}
               onError={(e) => {
-                console.log("Error al cargar imagen principal:", propiedad.imagen); // Añadimos depuración
                 e.target.src = "/propiedades/casa.png";
               }}
               onClick={() => openImageModal(0)}
@@ -107,7 +103,6 @@ export default function PropiedadPage() {
                       className="w-full h-24 object-cover object-center rounded cursor-pointer"
                       src={getImageSrc(img)}
                       onError={(e) => {
-                        console.log("Error al cargar imagen secundaria:", img); // Añadimos depuración
                         e.target.src = "/propiedades/casa.png";
                       }}
                       onClick={() => openImageModal(index + 1)}

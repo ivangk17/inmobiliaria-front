@@ -11,9 +11,7 @@ export default function ImageModal({
   if (!isOpen) return null;
 
   const getImageSrc = (img) => {
-    console.log("Ruta de imagen en ImageModal:", img);
     if (!img || typeof img !== "string") {
-      console.log("Imagen no válida, usando predeterminada");
       return "/propiedades/casa.png";
     }
     // Manejar URLs de tipo blob (generadas por URL.createObjectURL)
@@ -27,7 +25,6 @@ export default function ImageModal({
     if (img.startsWith("/uploads/")) {
       return `${backendUrl}${img}`; // Usamos directamente el puerto 3000 sin /api
     }
-    console.log("Ruta no reconocida, usando predeterminada");
     return "/propiedades/casa.png";
   };
 
@@ -67,7 +64,6 @@ export default function ImageModal({
           className="w-full h-[70vh] object-contain rounded-lg"
           src={getImageSrc(images[currentIndex])}
           onError={(e) => {
-            console.log("Error al cargar imagen en ImageModal:", images[currentIndex]);
             e.target.src = "/propiedades/casa.png";
           }}
         />

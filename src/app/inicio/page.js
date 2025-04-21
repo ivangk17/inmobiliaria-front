@@ -27,7 +27,6 @@ export default function PageInicio() {
   const getImages = (propiedad) => {
     const images = [];
     if (propiedad.imagen && typeof propiedad.imagen === "string") {
-      console.log("Ruta de imagen principal:", propiedad.imagen);
       images.push(
         propiedad.imagen.startsWith("/propiedades/")
           ? propiedad.imagen
@@ -39,7 +38,6 @@ export default function PageInicio() {
     if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
       propiedad.imagenes.forEach((img) => {
         if (img && typeof img === "string") {
-          console.log("Ruta de imagen secundaria:", img);
           images.push(
             img.startsWith("/propiedades/")
               ? img
@@ -51,7 +49,6 @@ export default function PageInicio() {
       });
     }
     if (images.length === 0) {
-      console.log("No se encontraron imágenes, usando predeterminada");
       images.push("/propiedades/casa.png");
     }
     return images;
