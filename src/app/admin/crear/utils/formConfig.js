@@ -3,6 +3,7 @@ export const tiposPropiedad = [
   { value: "Casa", label: "Casa" },
   { value: "Departamento", label: "Departamento" },
   { value: "Terreno", label: "Terreno" },
+  { value: "Local", label: "Local" },
 ];
 
 export const estadoOptions = [
