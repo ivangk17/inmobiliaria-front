@@ -10,31 +10,25 @@ export default function ImageModal({
 
   const getImageSrc = (img) => {
     if (!img || typeof img !== "string") {
-      console.log("🚩 Imagen no válida, usando predeterminada");
       return "/propiedades/casa.png";
     }
     // Manejar URLs de tipo blob (generadas por URL.createObjectURL)
     if (img.startsWith("blob:")) {
-      console.log("🚩 Imagen tipo blob:", img);
       return img;
     }
     // Manejar URLs de Cloudinary
     if (img.startsWith("https://res.cloudinary.com")) {
-      console.log("🚩 Imagen de Cloudinary:", img);
       return img;
     }
     // Manejar imágenes locales estáticas
     if (img.startsWith("/propiedades/")) {
-      console.log("🚩 Imagen local estática:", img);
       return img;
     }
     // Manejar imágenes antiguas del backend
     if (img.startsWith("/uploads/")) {
       const backendUrl = "https://inmobiliaria-back.onrender.com/";
-      console.log("🚩 Imagen antigua del backend:", `${backendUrl}${img}`);
       return `${backendUrl}${img}`;
     }
-    console.log("🚩 Imagen no reconocida, usando predeterminada:", img);
     return "/propiedades/casa.png";
   };
 
@@ -74,7 +68,6 @@ export default function ImageModal({
           className="w-full h-[70vh] object-contain rounded-lg"
           src={getImageSrc(images[currentIndex])}
           onError={(e) => {
-            console.log("🚩 Error al cargar imagen:", images[currentIndex]);
             e.target.src = "/propiedades/casa.png";
           }}
         />

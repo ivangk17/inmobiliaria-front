@@ -19,8 +19,8 @@ export const usePropiedades = (filters) => {
           apiFilters.sortOrder = order;
         }
 
-        if (filters.tipo.length > 0) {
-          apiFilters.tipo = filters.tipo.join(",");
+        if (filters.tipo) { // Cambiado: verificamos si filters.tipo tiene un valor (string no vacío)
+          apiFilters.tipo = filters.tipo; // Usamos directamente el string, no necesitamos join()
         }
 
         if (filters.habitaciones.length > 0) {

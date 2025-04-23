@@ -37,23 +37,18 @@ export default function PropiedadPage() {
 
   const getImageSrc = (img) => {
     if (!img || typeof img !== "string") {
-      console.log("🚩 Imagen no válida en PropiedadPage, usando predeterminada");
       return "/propiedades/casa.png";
     }
     if (img.startsWith("https://res.cloudinary.com")) {
-      console.log("🚩 Imagen de Cloudinary en PropiedadPage:", img);
       return img;
     }
     if (img.startsWith("/propiedades/")) {
-      console.log("🚩 Imagen local estática en PropiedadPage:", img);
       return img;
     }
     if (img.startsWith("/uploads/")) {
       const url = "https://inmobiliaria-back.onrender.com/";
-      console.log("🚩 Imagen antigua del backend en PropiedadPage:", `${url}${img}`);
       return `${url}${img}`;
     }
-    console.log("🚩 Imagen no reconocida en PropiedadPage, usando predeterminada:", img);
     return "/propiedades/casa.png";
   };
 
@@ -92,7 +87,6 @@ export default function PropiedadPage() {
               className="lg:w-full w-full lg:h-auto h-64 object-cover object-center rounded mb-4 cursor-pointer"
               src={getImageSrc(propiedad.imagen)}
               onError={(e) => {
-                console.log("🚩 Error al cargar imagen principal en PropiedadPage:", propiedad.imagen);
                 e.target.src = "/propiedades/casa.png";
               }}
               onClick={() => openImageModal(0)}
@@ -110,7 +104,6 @@ export default function PropiedadPage() {
                       className="w-full h-24 object-cover object-center rounded cursor-pointer"
                       src={getImageSrc(img)}
                       onError={(e) => {
-                        console.log(`🚩 Error al cargar imagen adicional ${index} en PropiedadPage:`, img);
                         e.target.src = "/propiedades/casa.png";
                       }}
                       onClick={() => openImageModal(index + 1)}

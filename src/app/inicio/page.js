@@ -25,7 +25,6 @@ export default function PageInicio() {
   const getImages = (propiedad) => {
     const images = [];
     if (propiedad.imagen && typeof propiedad.imagen === "string") {
-      console.log(`🚩 Imagen principal de propiedad destacada ${propiedad._id}: ${propiedad.imagen}`);
       images.push(
         propiedad.imagen.startsWith("https://res.cloudinary.com")
           ? propiedad.imagen // URL de Cloudinary
@@ -39,7 +38,6 @@ export default function PageInicio() {
     if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
       propiedad.imagenes.forEach((img, index) => {
         if (img && typeof img === "string") {
-          console.log(`🚩 Imagen adicional ${index} de propiedad destacada ${propiedad._id}: ${img}`);
           images.push(
             img.startsWith("https://res.cloudinary.com")
               ? img // URL de Cloudinary
@@ -53,7 +51,6 @@ export default function PageInicio() {
       });
     }
     if (images.length === 0) {
-      console.log(`🚩 No se encontraron imágenes para propiedad destacada ${propiedad._id}, usando predeterminada`);
       images.push("/propiedades/casa.png");
     }
     return images;
