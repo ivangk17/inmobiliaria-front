@@ -6,7 +6,6 @@ export const tiposPropiedad = [
   { value: "Local", label: "Local" },
   { value: "Oficina", label: "Oficina" },
   { value: "Depositos", label: "Depositos" },
-  { value: "Quinta", label: "Quinta" },
   { value: "Cochera", label: "Cochera" },
 ];
 

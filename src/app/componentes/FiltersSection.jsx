@@ -69,21 +69,22 @@ export default function FiltersSection({
           />
         </div>
         <div>
-          <p className="block text-xs font-medium text-gray-700">Tipo de Propiedad</p>
-          <div className="mt-1">
-            <select
-              name="tipo"
-              className="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-              value={filters.tipo || ""}
-              onChange={(e) => handleTipoChange(e.target.value)}
-            >
-              {tiposPropiedad.map(({ value, label, disabled }) => (
-                <option key={value} value={value} disabled={disabled}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <label htmlFor="tipo" className="block text-xs font-medium text-gray-700">
+            Tipo de Propiedad
+          </label>
+          <select
+            id="tipo"
+            name="tipo"
+            className="mt-1 w-full rounded border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            value={filters.tipo || ""}
+            onChange={(e) => handleTipoChange(e.target.value)}
+          >
+            {tiposPropiedad.map(({ value, label, disabled }) => (
+              <option key={value} value={value} disabled={disabled}>
+                {label}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
           <p className="block text-xs font-medium text-gray-700">Superficie (m²)</p>
