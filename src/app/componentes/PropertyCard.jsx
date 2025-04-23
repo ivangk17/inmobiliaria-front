@@ -25,6 +25,16 @@ export default function PropertyCard({
         <div className="p-4 flex flex-col flex-grow overflow-hidden">
           <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">{propiedad.titulo}</h3>
           <p className="text-sm text-gray-600 line-clamp-1">{propiedad.tipo}</p>
+          {/* Precio movido aquí y con estilo más grande */}
+          <p className="text-lg font-bold text-green-600 mt-2">
+            💲{" "}
+            {propiedad.precio !== undefined && propiedad.precio !== null && propiedad.precio > 0
+              ? `$${propiedad.precio.toLocaleString("es-AR", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}`
+              : "Consultar"}
+          </p>
           <div className="mt-3 text-sm text-gray-500 space-y-1 flex-grow overflow-hidden">
             {propiedad.habitaciones > 0 && (
               <p className="line-clamp-1">🏠 {propiedad.habitaciones} habitaciones</p>
@@ -39,12 +49,6 @@ export default function PropertyCard({
               <p className="line-clamp-1">📏 {propiedad.superficie} m²</p>
             )}
             <p className="line-clamp-1">💰 {propiedad.enVenta ? "En venta" : "En alquiler"}</p>
-            <p className="line-clamp-1">
-              💲{" "}
-              {propiedad.precio !== undefined && propiedad.precio !== null
-                ? `$${propiedad.precio.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                : "Consultar"}
-            </p>
             <p className="line-clamp-1">📍 {propiedad.ubicacion}</p>
           </div>
         </div>
