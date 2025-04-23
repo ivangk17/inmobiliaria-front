@@ -70,18 +70,19 @@ export default function FiltersSection({
         </div>
         <div>
           <p className="block text-xs font-medium text-gray-700">Tipo de Propiedad</p>
-          <div className="mt-1 space-y-2">
-            {tiposPropiedad.map((tipo) => (
-              <label key={tipo} className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  className="size-5 rounded border-gray-300"
-                  checked={filters.tipo.includes(tipo)}
-                  onChange={() => handleTipoChange(tipo)}
-                />
-                <span className="text-sm font-medium text-gray-700">{tipo}</span>
-              </label>
-            ))}
+          <div className="mt-1">
+            <select
+              name="tipo"
+              className="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+              value={filters.tipo || ""}
+              onChange={(e) => handleTipoChange(e.target.value)}
+            >
+              {tiposPropiedad.map(({ value, label, disabled }) => (
+                <option key={value} value={value} disabled={disabled}>
+                  {label}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
         <div>
@@ -146,7 +147,7 @@ export default function FiltersSection({
           </div>
         </div>
         <div>
-          <p className="block text-xs font-medium text-gray-700">Estado</p>
+          <p className="block text-xs font-medium text-gray-700">Operacion</p>
           <div className="mt-1 space-y-2">
             {estadoOptions.map(({ value, label }) => (
               <label key={value} className="flex items-center gap-2">

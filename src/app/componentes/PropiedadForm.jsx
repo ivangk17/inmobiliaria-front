@@ -119,7 +119,7 @@ export default function PropiedadForm({
         error={errors.ubicacion}
       />
       <FormField
-        label="Estado"
+        label="Opreracion"
         name="enVenta"
         type="select"
         value={formData.enVenta}
