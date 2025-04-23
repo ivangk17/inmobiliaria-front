@@ -1,5 +1,5 @@
 export const tiposPropiedad = [
-  { value: "", label: "Selecciona un tipo", disabled: true },
+  { value: "Todos", label: "Todos" }, 
   { value: "Casa", label: "Casa" },
   { value: "Departamento", label: "Departamento" },
   { value: "Terreno", label: "Terreno" },
