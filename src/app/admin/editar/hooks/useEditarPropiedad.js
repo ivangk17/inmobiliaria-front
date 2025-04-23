@@ -39,11 +39,12 @@ export const useEditarPropiedad = () => {
           enVenta: data.enVenta !== undefined ? data.enVenta.toString() : "true",
           descripcion: data.descripcion || "",
           destacada: data.destacada || false,
+          precio: data.precio !== undefined && data.precio !== null ? data.precio.toString() : "", // Nuevo campo precio
         });
         // Almacenar las imágenes iniciales
         setInitialImages({
-          imagenPrincipal: data.imagenPrincipal || null,
-          imagenesAdicionales: data.imagenesAdicionales || [],
+          imagenPrincipal: data.imagen || null, // Ajustado a 'imagen' según el modelo
+          imagenesAdicionales: data.imagenes || [],
         });
       } catch (err) {
         if (err.message.includes("404")) {
@@ -111,6 +112,16 @@ export const useEditarPropiedad = () => {
       errors.push("El campo de garage debe ser un valor booleano");
     }
 
+    // Validación para precio (opcional)
+    if (formData.precio && isNaN(formData.precio)) {
+      errors.push("El precio debe ser un número válido si se proporciona");
+    } else if (formData.precio) {
+      const precio = parseFloat(formData.precio);
+      if (precio < 0) {
+        errors.push("El precio no puede ser negativo");
+      }
+    }
+
     return errors;
   };
 
@@ -175,6 +186,9 @@ export const useEditarPropiedad = () => {
     data.append("enVenta", formData.enVenta);
     data.append("descripcion", formData.descripcion);
     data.append("destacada", formData.destacada);
+    if (formData.precio !== undefined && formData.precio !== "") { // Solo agregar precio si no está vacío
+      data.append("precio", formData.precio);
+    }
 
     if (imagenPrincipal) {
       data.append("imagenPrincipal", imagenPrincipal);

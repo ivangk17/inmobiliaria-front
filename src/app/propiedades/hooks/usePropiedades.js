@@ -60,6 +60,13 @@ export const usePropiedades = (filters) => {
           apiFilters.ubicacion = filters.ubicacion;
         }
 
+        if (filters.precioMin) {
+          apiFilters.precioMin = filters.precioMin;
+        }
+        if (filters.precioMax) {
+          apiFilters.precioMax = filters.precioMax;
+        }
+
         const data = await fetchPropiedades(apiFilters);
         let sortedData = [...data];
         if (filters.sortBy) {
@@ -71,9 +78,12 @@ export const usePropiedades = (filters) => {
                 : b.titulo.localeCompare(a.titulo);
             }
             if (field === "price") {
+              // Cambiado de superficie a precio
+              const priceA = a.precio || 0; // Si precio es null, usar 0 para ordenar
+              const priceB = b.precio || 0;
               return order === "asc"
-                ? a.superficie - b.superficie
-                : b.superficie - a.superficie;
+                ? priceA - priceB
+                : priceB - priceA;
             }
             return 0;
           });

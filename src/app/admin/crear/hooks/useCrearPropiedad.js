@@ -18,6 +18,7 @@ export const useCrearPropiedad = () => {
     enVenta: "true",
     descripcion: "",
     destacada: false,
+    precio: "", // Nuevo campo precio, opcional
   });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -59,8 +60,8 @@ export const useCrearPropiedad = () => {
           return `La imagen adicional ${i + 1} no debe exceder 5MB`;
         }
       }
-      if (imagenesAdicionales.length > 5) {
-        return "No puedes subir más de 5 imágenes adicionales";
+      if (imagenesAdicionales.length > 10) {
+        return "No puedes subir más de 10 imágenes adicionales";
       }
     }
 
@@ -91,6 +92,9 @@ export const useCrearPropiedad = () => {
     data.append("enVenta", formData.enVenta);
     data.append("descripcion", formData.descripcion);
     data.append("destacada", formData.destacada);
+    if (formData.precio !== "") { // Solo agregar precio si no está vacío
+      data.append("precio", formData.precio);
+    }
 
     if (imagenPrincipal) {
       data.append("imagenPrincipal", imagenPrincipal);

@@ -1,100 +1,92 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-
-// Valores iniciales por defecto
-const initialFilters = {
-  ubicacion: "",
-  tipo: "", // Cambiado de [] a ""
-  habitaciones: [],
-  banos: [],
-  enVenta: [],
-  superficieMin: "",
-  superficieMax: "",
-  sortBy: "",
-};
 
 export const useFiltros = () => {
   const searchParams = useSearchParams();
 
-  // Inicializar los filtros desde los parámetros de la URL
-  const getInitialFilters = () => {
-    return {
-      ubicacion: searchParams.get("ubicacion") || "",
-      tipo: searchParams.get("tipo") || "", // Cambiado de split(",") a string
-      habitaciones: searchParams.get("habitaciones") ? searchParams.get("habitaciones").split(",") : [],
-      banos: searchParams.get("banos") ? searchParams.get("banos").split(",") : [],
-      enVenta: searchParams.get("enVenta") ? searchParams.get("enVenta").split(",") : [],
+  const [filters, setFilters] = useState({
+    sortBy: "",
+    tipo: "",
+    habitaciones: [],
+    banos: [],
+    enVenta: [],
+    superficieMin: "",
+    superficieMax: "",
+    ubicacion: "",
+    precioMin: "", // Nuevo campo para precio mínimo
+    precioMax: "", // Nuevo campo para precio máximo
+  });
+
+  useEffect(() => {
+    const initialFilters = {
+      sortBy: searchParams.get("sortBy") || "",
+      tipo: searchParams.get("tipo") || "",
+      habitaciones: searchParams.get("habitaciones")?.split(",") || [],
+      banos: searchParams.get("banos")?.split(",") || [],
+      enVenta: searchParams.get("enVenta")?.split(",") || [],
       superficieMin: searchParams.get("superficieMin") || "",
       superficieMax: searchParams.get("superficieMax") || "",
-      sortBy: searchParams.get("sortBy") || "",
+      ubicacion: searchParams.get("ubicacion") || "",
+      precioMin: searchParams.get("precioMin") || "", // Cargar desde URL
+      precioMax: searchParams.get("precioMax") || "", // Cargar desde URL
     };
-  };
-
-  const [filters, setFilters] = useState(getInitialFilters);
-
-  // Actualizar los filtros cuando cambian los parámetros de la URL
-  useEffect(() => {
-    setFilters(getInitialFilters());
+    setFilters(initialFilters);
   }, [searchParams]);
 
-  // Handlers para cada campo
-  const handleTipoChange = useCallback((value) => {
-    setFilters((prev) => ({
-      ...prev,
-      tipo: value,
-    }));
-  }, []);
+  const handleTipoChange = (e) => {
+    setFilters((prev) => ({ ...prev, tipo: e.target.value }));
+  };
 
-  const handleHabitacionesChange = useCallback((habitaciones) => {
-    setFilters((prev) => {
-      const newHabitaciones = prev.habitaciones.includes(habitaciones)
-        ? prev.habitaciones.filter((h) => h !== habitaciones)
-        : [...prev.habitaciones, habitaciones];
-      return { ...prev, habitaciones: newHabitaciones };
-    });
-  }, []);
+  const handleHabitacionesChange = (habitaciones) => {
+    setFilters((prev) => ({ ...prev, habitaciones }));
+  };
 
-  const handleBanosChange = useCallback((banos) => {
-    setFilters((prev) => {
-      const newBanos = prev.banos.includes(banos)
-        ? prev.banos.filter((b) => b !== banos)
-        : [...prev.banos, banos];
-      return { ...prev, banos: newBanos };
-    });
-  }, []);
+  const handleBanosChange = (banos) => {
+    setFilters((prev) => ({ ...prev, banos }));
+  };
 
-  const handleEnVentaChange = useCallback((enVenta) => {
-    setFilters((prev) => {
-      const newEnVenta = prev.enVenta.includes(enVenta)
-        ? prev.enVenta.filter((e) => e !== enVenta)
-        : [...prev.enVenta, enVenta];
-      return { ...prev, enVenta: newEnVenta };
-    });
-  }, []);
+  const handleEnVentaChange = (enVenta) => {
+    setFilters((prev) => ({ ...prev, enVenta }));
+  };
 
-  const handleUbicacionChange = useCallback((e) => {
+  const handleUbicacionChange = (e) => {
     setFilters((prev) => ({ ...prev, ubicacion: e.target.value }));
-  }, []);
+  };
 
-  const handleSuperficieMinChange = useCallback((e) => {
+  const handleSuperficieMinChange = (e) => {
+    setFilters((prev) => ({ ...prev, superficieMin: e.target.value }));
+  };
+
+  const handleSuperficieMaxChange = (e) => {
+    setFilters((prev) => ({ ...prev, superficieMax: e.target.value }));
+  };
+
+  const handlePrecioMinChange = (e) => {
     const value = e.target.value;
-    // Solo permitir valores >= 0 o vacíos
-    if (value === "" || (Number(value) >= 0 && !isNaN(value))) {
-      setFilters((prev) => ({ ...prev, superficieMin: value }));
-    }
-  }, []);
+    if (value < 0) return; // Evitar valores negativos
+    setFilters((prev) => ({ ...prev, precioMin: value }));
+  };
 
-  const handleSuperficieMaxChange = useCallback((e) => {
+  const handlePrecioMaxChange = (e) => {
     const value = e.target.value;
-    // Solo permitir valores >= 0 o vacíos
-    if (value === "" || (Number(value) >= 0 && !isNaN(value))) {
-      setFilters((prev) => ({ ...prev, superficieMax: value }));
-    }
-  }, []);
+    if (value < 0) return; // Evitar valores negativos
+    setFilters((prev) => ({ ...prev, precioMax: value }));
+  };
 
-  const clearFilters = useCallback(() => {
-    setFilters(initialFilters);
-  }, []);
+  const clearFilters = () => {
+    setFilters({
+      sortBy: "",
+      tipo: "",
+      habitaciones: [],
+      banos: [],
+      enVenta: [],
+      superficieMin: "",
+      superficieMax: "",
+      ubicacion: "",
+      precioMin: "",
+      precioMax: "",
+    });
+  };
 
   return {
     filters,
@@ -106,6 +98,8 @@ export const useFiltros = () => {
     handleUbicacionChange,
     handleSuperficieMinChange,
     handleSuperficieMaxChange,
+    handlePrecioMinChange, // Nueva función
+    handlePrecioMaxChange, // Nueva función
     clearFilters,
   };
 };

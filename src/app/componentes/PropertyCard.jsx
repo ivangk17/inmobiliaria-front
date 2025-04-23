@@ -13,8 +13,6 @@ export default function PropertyCard({
   onDelete,
   onToggleDestacada,
 }) {
-  // Depurar el token y las props
-
   return (
     <div className="block rounded-lg shadow-md bg-white overflow-hidden hover:shadow-lg hover:scale-105 transition-transform relative flex flex-col">
       <Link href={`/propiedades/${propiedad._id}`} className="flex flex-col flex-grow">
@@ -41,6 +39,12 @@ export default function PropertyCard({
               <p className="line-clamp-1">📏 {propiedad.superficie} m²</p>
             )}
             <p className="line-clamp-1">💰 {propiedad.enVenta ? "En venta" : "En alquiler"}</p>
+            <p className="line-clamp-1">
+              💲{" "}
+              {propiedad.precio !== undefined && propiedad.precio !== null
+                ? `$${propiedad.precio.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                : "Consultar"}
+            </p>
             <p className="line-clamp-1">📍 {propiedad.ubicacion}</p>
           </div>
         </div>

@@ -26,7 +26,7 @@ const url = "https://inmobiliaria-back.onrender.com/";
 
 export default function PropiedadesContent() {
   const { token } = useAuth();
-  const { filters, setFilters, handleTipoChange, handleHabitacionesChange, handleBanosChange, handleEnVentaChange, handleUbicacionChange, handleSuperficieMinChange, handleSuperficieMaxChange, clearFilters } = useFiltros();
+  const { filters, setFilters, handleTipoChange, handleHabitacionesChange, handleBanosChange, handleEnVentaChange, handleUbicacionChange, handleSuperficieMinChange, handleSuperficieMaxChange, handlePrecioMinChange, handlePrecioMaxChange, clearFilters } = useFiltros();
   const { propiedades, setPropiedades, loading, error } = usePropiedades(filters);
   const { currentImageIndices, handleNextImage, handlePrevImage } = useCarrusel(propiedades);
   const { showFilters, setShowFilters } = useModals();
@@ -37,13 +37,15 @@ export default function PropiedadesContent() {
   useEffect(() => {
     const params = new URLSearchParams();
     if (filters.sortBy) params.set("sortBy", filters.sortBy);
-    if (filters.tipo) params.set("tipo", filters.tipo); // Cambiado de join(",") a string
+    if (filters.tipo) params.set("tipo", filters.tipo);
     if (filters.habitaciones.length > 0) params.set("habitaciones", filters.habitaciones.join(","));
     if (filters.banos.length > 0) params.set("banos", filters.banos.join(","));
     if (filters.enVenta.length > 0) params.set("enVenta", filters.enVenta.join(","));
     if (filters.superficieMin) params.set("superficieMin", filters.superficieMin);
     if (filters.superficieMax) params.set("superficieMax", filters.superficieMax);
     if (filters.ubicacion) params.set("ubicacion", filters.ubicacion);
+    if (filters.precioMin) params.set("precioMin", filters.precioMin);
+    if (filters.precioMax) params.set("precioMax", filters.precioMax);
 
     router.push(`/propiedades?${params.toString()}`, { scroll: false });
   }, [filters, router]);
@@ -126,6 +128,8 @@ export default function PropiedadesContent() {
             handleUbicacionChange={handleUbicacionChange}
             handleSuperficieMinChange={handleSuperficieMinChange}
             handleSuperficieMaxChange={handleSuperficieMaxChange}
+            handlePrecioMinChange={handlePrecioMinChange} // Nueva prop
+            handlePrecioMaxChange={handlePrecioMaxChange} // Nueva prop
             clearFilters={clearFilters}
             showFilters={showFilters}
             setShowFilters={setShowFilters}

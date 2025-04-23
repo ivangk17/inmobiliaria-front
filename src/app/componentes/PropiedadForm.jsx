@@ -44,6 +44,10 @@ export default function PropiedadForm({
       if (numValue < 0) newValue = "0";
       if (numValue > 10000) newValue = "10000";
     }
+    if (name === "precio") {
+      const numValue = parseFloat(value);
+      if (numValue < 0) newValue = ""; // Permitimos vaciar el campo si el valor es negativo
+    }
 
     handleChange({ target: { name, value: newValue } });
   };
@@ -111,6 +115,17 @@ export default function PropiedadForm({
         error={errors.superficie}
       />
       <FormField
+        label="Precio"
+        name="precio"
+        type="number"
+        value={formData.precio}
+        onChange={handleNumberChange}
+        placeholder="Ej: 100000"
+        step="0.01" // Permite decimales
+        min="0"
+        error={errors.precio}
+      />
+      <FormField
         label="Ubicación"
         name="ubicacion"
         value={formData.ubicacion}
@@ -119,7 +134,7 @@ export default function PropiedadForm({
         error={errors.ubicacion}
       />
       <FormField
-        label="Opreracion"
+        label="Operación"
         name="enVenta"
         type="select"
         value={formData.enVenta}
@@ -168,7 +183,6 @@ export default function PropiedadForm({
         type="file"
         accept="image/jpeg,image/png"
         onChange={handleImagenesAdicionalesChange}
-        // Quitamos el atributo multiple para permitir subir una imagen a la vez
       />
       {imagenesAdicionalesPreviews?.length > 0 && (
         <div className="mt-2 grid grid-cols-3 gap-2">
