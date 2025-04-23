@@ -28,10 +28,18 @@ export default function PropertyCard({
           <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">{propiedad.titulo}</h3>
           <p className="text-sm text-gray-600 line-clamp-1">{propiedad.tipo}</p>
           <div className="mt-3 text-sm text-gray-500 space-y-1 flex-grow overflow-hidden">
-            <p className="line-clamp-1">🏠 {propiedad.habitaciones} habitaciones</p>
-            <p className="line-clamp-1">🛁 {propiedad.banos} baños</p>
-            <p className="line-clamp-1">🚗 {propiedad.garage ? "Tiene garage" : "Sin garage"}</p>
-            <p className="line-clamp-1">📏 {propiedad.superficie} m²</p>
+            {propiedad.habitaciones > 0 && (
+              <p className="line-clamp-1">🏠 {propiedad.habitaciones} habitaciones</p>
+            )}
+            {propiedad.banos > 0 && (
+              <p className="line-clamp-1">🛁 {propiedad.banos} baños</p>
+            )}
+            {propiedad.garage && (
+              <p className="line-clamp-1">🚗 {propiedad.garage ? "Tiene garage" : "Sin garage"}</p>
+            )}
+            {propiedad.superficie > 0 && (
+              <p className="line-clamp-1">📏 {propiedad.superficie} m²</p>
+            )}
             <p className="line-clamp-1">💰 {propiedad.enVenta ? "En venta" : "En alquiler"}</p>
             <p className="line-clamp-1">📍 {propiedad.ubicacion}</p>
           </div>

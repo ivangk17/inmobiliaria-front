@@ -1,10 +1,10 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 
 // Valores iniciales por defecto
 const initialFilters = {
   ubicacion: "",
-  tipo: [],
+  tipo: "", // Cambiado de [] a ""
   habitaciones: [],
   banos: [],
   enVenta: [],
@@ -20,7 +20,7 @@ export const useFiltros = () => {
   const getInitialFilters = () => {
     return {
       ubicacion: searchParams.get("ubicacion") || "",
-      tipo: searchParams.get("tipo") ? searchParams.get("tipo").split(",") : [],
+      tipo: searchParams.get("tipo") || "", // Cambiado de split(",") a string
       habitaciones: searchParams.get("habitaciones") ? searchParams.get("habitaciones").split(",") : [],
       banos: searchParams.get("banos") ? searchParams.get("banos").split(",") : [],
       enVenta: searchParams.get("enVenta") ? searchParams.get("enVenta").split(",") : [],
@@ -32,14 +32,17 @@ export const useFiltros = () => {
 
   const [filters, setFilters] = useState(getInitialFilters);
 
+  // Actualizar los filtros cuando cambian los parámetros de la URL
+  useEffect(() => {
+    setFilters(getInitialFilters());
+  }, [searchParams]);
+
   // Handlers para cada campo
-  const handleTipoChange = useCallback((tipo) => {
-    setFilters((prev) => {
-      const newTipos = prev.tipo.includes(tipo)
-        ? prev.tipo.filter((t) => t !== tipo)
-        : [...prev.tipo, tipo];
-      return { ...prev, tipo: newTipos };
-    });
+  const handleTipoChange = useCallback((value) => {
+    setFilters((prev) => ({
+      ...prev,
+      tipo: value,
+    }));
   }, []);
 
   const handleHabitacionesChange = useCallback((habitaciones) => {

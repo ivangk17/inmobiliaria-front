@@ -37,7 +37,7 @@ export default function PropiedadesContent() {
   useEffect(() => {
     const params = new URLSearchParams();
     if (filters.sortBy) params.set("sortBy", filters.sortBy);
-    if (filters.tipo.length > 0) params.set("tipo", filters.tipo.join(","));
+    if (filters.tipo) params.set("tipo", filters.tipo); // Cambiado de join(",") a string
     if (filters.habitaciones.length > 0) params.set("habitaciones", filters.habitaciones.join(","));
     if (filters.banos.length > 0) params.set("banos", filters.banos.join(","));
     if (filters.enVenta.length > 0) params.set("enVenta", filters.enVenta.join(","));
