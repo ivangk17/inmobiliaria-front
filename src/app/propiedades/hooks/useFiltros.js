@@ -13,8 +13,8 @@ export const useFiltros = () => {
     superficieMin: "",
     superficieMax: "",
     ubicacion: "",
-    precioMin: "", // Nuevo campo para precio mínimo
-    precioMax: "", // Nuevo campo para precio máximo
+    precioMin: "",
+    precioMax: "",
   });
 
   useEffect(() => {
@@ -27,26 +27,59 @@ export const useFiltros = () => {
       superficieMin: searchParams.get("superficieMin") || "",
       superficieMax: searchParams.get("superficieMax") || "",
       ubicacion: searchParams.get("ubicacion") || "",
-      precioMin: searchParams.get("precioMin") || "", // Cargar desde URL
-      precioMax: searchParams.get("precioMax") || "", // Cargar desde URL
+      precioMin: searchParams.get("precioMin") || "",
+      precioMax: searchParams.get("precioMax") || "",
     };
     setFilters(initialFilters);
   }, [searchParams]);
 
-  const handleTipoChange = (e) => {
-    setFilters((prev) => ({ ...prev, tipo: e.target.value }));
+  const handleTipoChange = (valor) => {
+    setFilters((prev) => ({ ...prev, tipo: valor }));
   };
 
-  const handleHabitacionesChange = (habitaciones) => {
-    setFilters((prev) => ({ ...prev, habitaciones }));
+  const handleHabitacionesChange = (valor) => {
+    setFilters((prev) => {
+      const habitaciones = Array.isArray(prev.habitaciones) ? [...prev.habitaciones] : [];
+      const index = habitaciones.indexOf(valor);
+      
+      if (index > -1) {
+        habitaciones.splice(index, 1); // Remover si ya existe
+      } else {
+        habitaciones.push(valor); // Agregar si no existe
+      }
+      
+      return { ...prev, habitaciones };
+    });
   };
 
-  const handleBanosChange = (banos) => {
-    setFilters((prev) => ({ ...prev, banos }));
+  const handleBanosChange = (valor) => {
+    setFilters((prev) => {
+      const banos = Array.isArray(prev.banos) ? [...prev.banos] : [];
+      const index = banos.indexOf(valor);
+      
+      if (index > -1) {
+        banos.splice(index, 1); // Remover si ya existe
+      } else {
+        banos.push(valor); // Agregar si no existe
+      }
+      
+      return { ...prev, banos };
+    });
   };
 
-  const handleEnVentaChange = (enVenta) => {
-    setFilters((prev) => ({ ...prev, enVenta }));
+  const handleEnVentaChange = (valor) => {
+    setFilters((prev) => {
+      const enVenta = Array.isArray(prev.enVenta) ? [...prev.enVenta] : [];
+      const index = enVenta.indexOf(valor);
+      
+      if (index > -1) {
+        enVenta.splice(index, 1); // Remover si ya existe
+      } else {
+        enVenta.push(valor); // Agregar si no existe
+      }
+      
+      return { ...prev, enVenta };
+    });
   };
 
   const handleUbicacionChange = (e) => {
@@ -63,13 +96,13 @@ export const useFiltros = () => {
 
   const handlePrecioMinChange = (e) => {
     const value = e.target.value;
-    if (value < 0) return; // Evitar valores negativos
+    if (value < 0) return;
     setFilters((prev) => ({ ...prev, precioMin: value }));
   };
 
   const handlePrecioMaxChange = (e) => {
     const value = e.target.value;
-    if (value < 0) return; // Evitar valores negativos
+    if (value < 0) return;
     setFilters((prev) => ({ ...prev, precioMax: value }));
   };
 
@@ -98,8 +131,8 @@ export const useFiltros = () => {
     handleUbicacionChange,
     handleSuperficieMinChange,
     handleSuperficieMaxChange,
-    handlePrecioMinChange, // Nueva función
-    handlePrecioMaxChange, // Nueva función
+    handlePrecioMinChange,
+    handlePrecioMaxChange,
     clearFilters,
   };
 };
