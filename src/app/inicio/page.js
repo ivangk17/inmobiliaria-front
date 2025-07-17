@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 // Hooks
 import { useInicio } from "./hooks/useInicio";
@@ -112,13 +113,12 @@ export default function PageInicio() {
                 >
                   🔍 Ver Propiedades Disponibles
                 </StyledLink>
-                <StyledLink 
+                <Link 
                   href="/contacto" 
-                  variant="secondary" 
-                  className="text-lg px-8 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                  className="text-lg px-8 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg shadow-lg hover:shadow-xl transition-all text-center font-medium"
                 >
                   📞 Consulta Gratuita
-                </StyledLink>
+                </Link>
               </div>
             </div>
 
