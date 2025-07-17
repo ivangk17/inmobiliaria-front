@@ -130,10 +130,6 @@ export default function ContactoPage() {
                     47445787
                   </a>
                 </div>
-                <p className="text-sm text-gray-500 mt-2">
-                  Lunes a Viernes: 9:00 - 18:00<br />
-                  Sábados: 9:00 - 13:00
-                </p>
               </div>
 
               {/* Email */}
