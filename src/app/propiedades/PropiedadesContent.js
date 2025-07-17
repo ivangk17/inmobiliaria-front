@@ -33,6 +33,54 @@ export default function PropiedadesContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  // Generar Schema.org para la lista de propiedades
+  const generatePropertyListSchema = () => {
+    if (!propiedades || propiedades.length === 0) return null;
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Propiedades en San Fernando, Buenos Aires",
+      "description": "Lista de propiedades disponibles para venta y alquiler en San Fernando",
+      "numberOfItems": propiedades.length,
+      "itemListElement": propiedades.slice(0, 10).map((propiedad, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "item": {
+          "@type": "RealEstateListing",
+          "@id": `https://www.fiorejfolinopropiedades.ar/propiedades/${propiedad._id}`,
+          "name": `${propiedad.tipo} en ${propiedad.ubicacion}`,
+          "description": propiedad.descripcion || `${propiedad.tipo} de ${propiedad.habitaciones} habitaciones en ${propiedad.ubicacion}`,
+          "url": `https://www.fiorejfolinopropiedades.ar/propiedades/${propiedad._id}`,
+          "image": propiedad.imagen || "/propiedades/casa.png",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "ARS",
+            "price": propiedad.precio,
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@type": "RealEstateAgent",
+              "name": "Fiore j. Folino Propiedades"
+            }
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": propiedad.ubicacion,
+            "addressRegion": "Buenos Aires",
+            "addressCountry": "AR"
+          },
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "value": propiedad.superficie,
+            "unitCode": "MTK"
+          },
+          "numberOfRooms": propiedad.habitaciones,
+          "numberOfBathroomsTotal": propiedad.banos
+        }
+      }))
+    };
+  };
+
   // Actualizar la URL cuando cambian los filtros
   useEffect(() => {
     const params = new URLSearchParams();
@@ -113,96 +161,224 @@ export default function PropiedadesContent() {
     }
   };
 
+  // Generar texto descriptivo para filtros activos
+  const getActiveFiltersText = () => {
+    const activeFilters = [];
+    if (filters.tipo) activeFilters.push(filters.tipo);
+    if (filters.ubicacion) activeFilters.push(`en ${filters.ubicacion}`);
+    if (filters.habitaciones.length > 0) activeFilters.push(`${filters.habitaciones.join(', ')} habitaciones`);
+    if (filters.enVenta.length > 0) {
+      const estados = filters.enVenta.map(estado => estado === 'true' ? 'venta' : 'alquiler');
+      activeFilters.push(`en ${estados.join(' y ')}`);
+    }
+    return activeFilters.length > 0 ? ` - ${activeFilters.join(', ')}` : '';
+  };
+
+  const propertyListSchema = generatePropertyListSchema();
+
   return (
-    <div>
-      {error && <p className="text-center text-red-600 mb-4">{error}</p>}
+    <>
+      {/* Schema.org JSON-LD para la lista de propiedades */}
+      {propertyListSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(propertyListSchema)
+          }}
+        />
+      )}
 
-      <div className="lg:grid lg:grid-cols-5 lg:gap-8">
-        <div className="lg:col-span-1 -ml-6">
-          <FiltersSection
-            filters={filters}
-            handleTipoChange={handleTipoChange}
-            handleHabitacionesChange={handleHabitacionesChange}
-            handleBanosChange={handleBanosChange}
-            handleEnVentaChange={handleEnVentaChange}
-            handleUbicacionChange={handleUbicacionChange}
-            handleSuperficieMinChange={handleSuperficieMinChange}
-            handleSuperficieMaxChange={handleSuperficieMaxChange}
-            handlePrecioMinChange={handlePrecioMinChange} // Nueva prop
-            handlePrecioMaxChange={handlePrecioMaxChange} // Nueva prop
-            clearFilters={clearFilters}
-            showFilters={showFilters}
-            setShowFilters={setShowFilters}
-            tiposPropiedad={tiposPropiedad}
-            habitacionesOptions={habitacionesOptions}
-            banosOptions={banosOptions}
-            estadoOptions={estadoOptions}
-          />
-        </div>
+      <div itemScope itemType="https://schema.org/ItemList">
+        {/* Meta información para SEO */}
+        <meta itemProp="numberOfItems" content={propiedades?.length || 0} />
+        <meta itemProp="name" content={`Propiedades en San Fernando${getActiveFiltersText()}`} />
+        
+        {error && (
+          <div className="text-center text-red-600 mb-4 p-4 bg-red-50 rounded-lg" role="alert">
+            <p>{error}</p>
+          </div>
+        )}
 
-        <div className="lg:col-span-4 flex justify-center">
-          <div className="w-full max-w-5xl">
-            {loading ? (
-              <p className="text-center text-gray-600 py-12">Cargando propiedades...</p>
-            ) : error ? (
-              <p className="text-center text-red-600 py-12">{error}</p>
-            ) : propiedades.length === 0 ? (
-              <p className="text-center text-gray-600 py-12">No se encontraron propiedades.</p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {propiedades.map((propiedad) => {
-                  const images = [];
-                  if (propiedad.imagen && typeof propiedad.imagen === "string") {
-                    images.push(
-                      propiedad.imagen.startsWith("https://res.cloudinary.com")
-                        ? propiedad.imagen // URL de Cloudinary
-                        : propiedad.imagen.startsWith("/propiedades/")
-                        ? propiedad.imagen // Imagen local estática
-                        : propiedad.imagen.startsWith("/uploads/")
-                        ? `${url}${propiedad.imagen}` // Imagen antigua en el backend
-                        : "/propiedades/casa.png" // Imagen por defecto
-                    );
-                  }
-                  if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
-                    propiedad.imagenes.forEach((img, index) => {
-                      if (img && typeof img === "string") {
+        <div className="lg:grid lg:grid-cols-5 lg:gap-8">
+          {/* Sección de Filtros */}
+          <div className="lg:col-span-1 -ml-6">
+            <aside aria-label="Filtros de búsqueda">
+              <FiltersSection
+                filters={filters}
+                handleTipoChange={handleTipoChange}
+                handleHabitacionesChange={handleHabitacionesChange}
+                handleBanosChange={handleBanosChange}
+                handleEnVentaChange={handleEnVentaChange}
+                handleUbicacionChange={handleUbicacionChange}
+                handleSuperficieMinChange={handleSuperficieMinChange}
+                handleSuperficieMaxChange={handleSuperficieMaxChange}
+                handlePrecioMinChange={handlePrecioMinChange}
+                handlePrecioMaxChange={handlePrecioMaxChange}
+                clearFilters={clearFilters}
+                showFilters={showFilters}
+                setShowFilters={setShowFilters}
+                tiposPropiedad={tiposPropiedad}
+                habitacionesOptions={habitacionesOptions}
+                banosOptions={banosOptions}
+                estadoOptions={estadoOptions}
+              />
+            </aside>
+          </div>
+
+          {/* Sección de Resultados */}
+          <div className="lg:col-span-4 flex justify-center">
+            <div className="w-full max-w-5xl">
+              {loading ? (
+                <div className="text-center py-12" aria-live="polite">
+                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
+                  <p className="text-gray-600">Cargando propiedades disponibles en San Fernando...</p>
+                </div>
+              ) : error ? (
+                <div className="text-center py-12" role="alert">
+                  <p className="text-red-600 text-lg">{error}</p>
+                  <p className="text-gray-600 mt-2">Intenta recargar la página o contacta con nosotros</p>
+                </div>
+              ) : propiedades.length === 0 ? (
+                <div className="text-center py-12">
+                  <div className="text-6xl mb-4">🏠</div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    No se encontraron propiedades
+                  </h3>
+                  <p className="text-gray-600 mb-6">
+                    No hay propiedades que coincidan con tus filtros de búsqueda{getActiveFiltersText()}.
+                  </p>
+                  <div className="space-y-3">
+                    <button
+                      onClick={clearFilters}
+                      className="block mx-auto px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                    >
+                      🔄 Limpiar Filtros
+                    </button>
+                    <Link
+                      href="/contacto"
+                      className="block mx-auto text-blue-600 hover:text-blue-800 transition"
+                    >
+                      💬 Contáctanos para más opciones
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {/* Información de resultados */}
+                  <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <h2 className="text-lg font-semibold text-gray-900">
+                        {propiedades.length} {propiedades.length === 1 ? 'Propiedad Encontrada' : 'Propiedades Encontradas'}
+                        {getActiveFiltersText()}
+                      </h2>
+                      <p className="text-sm text-gray-600 mt-1">
+                        Propiedades verificadas en San Fernando y alrededores
+                      </p>
+                    </div>
+                    
+                    {/* Botón de contacto */}
+                    <div className="mt-3 sm:mt-0">
+                      <Link
+                        href="/contacto"
+                        className="inline-flex items-center px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                      >
+                        💬 Consulta Personalizada
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Grid de propiedades */}
+                  <div 
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+                    itemScope 
+                    itemType="https://schema.org/ItemList"
+                  >
+                    {propiedades.map((propiedad, index) => {
+                      const images = [];
+                      if (propiedad.imagen && typeof propiedad.imagen === "string") {
                         images.push(
-                          img.startsWith("https://res.cloudinary.com")
-                            ? img // URL de Cloudinary
-                            : img.startsWith("/propiedades/")
-                            ? img // Imagen local estática
-                            : img.startsWith("/uploads/")
-                            ? `${url}${img}` // Imagen antigua en el backend
-                            : "/propiedades/casa.png" // Imagen por defecto
+                          propiedad.imagen.startsWith("https://res.cloudinary.com")
+                            ? propiedad.imagen
+                            : propiedad.imagen.startsWith("/propiedades/")
+                            ? propiedad.imagen
+                            : propiedad.imagen.startsWith("/uploads/")
+                            ? `${url}${propiedad.imagen}`
+                            : "/propiedades/casa.png"
                         );
                       }
-                    });
-                  }
-                  if (images.length === 0) {
-                    images.push("/propiedades/casa.png");
-                  }
+                      if (propiedad.imagenes && Array.isArray(propiedad.imagenes)) {
+                        propiedad.imagenes.forEach((img) => {
+                          if (img && typeof img === "string") {
+                            images.push(
+                              img.startsWith("https://res.cloudinary.com")
+                                ? img
+                                : img.startsWith("/propiedades/")
+                                ? img
+                                : img.startsWith("/uploads/")
+                                ? `${url}${img}`
+                                : "/propiedades/casa.png"
+                            );
+                          }
+                        });
+                      }
+                      if (images.length === 0) {
+                        images.push("/propiedades/casa.png");
+                      }
 
-                  const currentIndex = currentImageIndices[propiedad._id] || 0;
+                      const currentIndex = currentImageIndices[propiedad._id] || 0;
 
-                  return (
-                    <PropertyCard
-                      key={propiedad._id}
-                      propiedad={propiedad}
-                      currentIndex={currentIndex}
-                      onPrevImage={() => handlePrevImage(propiedad._id, images.length)}
-                      onNextImage={() => handleNextImage(propiedad._id, images.length)}
-                      images={images}
-                      token={token}
-                      onDelete={handleDelete}
-                      onToggleDestacada={handleToggleDestacada}
-                    />
-                  );
-                })}
-              </div>
-            )}
+                      return (
+                        <div
+                          key={propiedad._id}
+                          itemScope
+                          itemType="https://schema.org/ListItem"
+                          itemProp="itemListElement"
+                        >
+                          <meta itemProp="position" content={index + 1} />
+                          <PropertyCard
+                            propiedad={propiedad}
+                            currentIndex={currentIndex}
+                            onPrevImage={() => handlePrevImage(propiedad._id, images.length)}
+                            onNextImage={() => handleNextImage(propiedad._id, images.length)}
+                            images={images}
+                            token={token}
+                            onDelete={handleDelete}
+                            onToggleDestacada={handleToggleDestacada}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Llamada a la acción al final */}
+                  <div className="mt-12 text-center bg-blue-50 rounded-xl p-8">
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                      ¿No encontraste lo que buscas?
+                    </h3>
+                    <p className="text-gray-600 mb-4">
+                      Tenemos más propiedades disponibles. Contáctanos para una búsqueda personalizada.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                      <Link
+                        href="/contacto"
+                        className="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
+                      >
+                        💬 Consulta Gratuita
+                      </Link>
+                      <a
+                        href="tel:47462042"
+                        className="inline-flex items-center justify-center px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition font-medium"
+                      >
+                        📞 Llamar: 4746-2042
+                      </a>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
