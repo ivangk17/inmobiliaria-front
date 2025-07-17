@@ -58,7 +58,7 @@ export default function PageInicio() {
 
   return (
     <>
-            {/* Schema.org JSON-LD para SEO */}
+      {/* Schema.org JSON-LD para SEO */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -85,7 +85,7 @@ export default function PageInicio() {
 
       <main itemScope itemType="https://schema.org/WebPage">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-blue-50 to-indigo-100" itemProp="mainContentOfPage">
+        <section className="bg-gradient-to-br from-blue-50 to-blue-100" itemProp="mainContentOfPage">
           <div className="mx-auto w-screen max-w-screen-xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
             <div className="mx-auto max-w-prose text-center">
               <h1 
@@ -93,7 +93,7 @@ export default function PageInicio() {
                 itemProp="headline"
               >
                 🏠 Encuentra tu{" "}
-                <strong className="text-indigo-600">hogar ideal</strong>{" "}
+                <strong className="text-blue-600">hogar ideal</strong>{" "}
                 en San Fernando, Buenos Aires
               </h1>
               <p 
@@ -101,22 +101,21 @@ export default function PageInicio() {
                 itemProp="description"
               >
                 Especialistas en <strong>venta y alquiler de propiedades</strong> en Buenos Aires. 
-                Más de 20 años ayudando a familias a encontrar su hogar perfecto con 
-                asesoramiento personalizado y transparente.
+                Más de 20 años ayudando a familias a encontrar su hogar perfecto.
               </p>
               
               {/* Call to Action destacado */}
               <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
                 <StyledLink 
                   href="/propiedades" 
-                  className="text-lg px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-lg hover:shadow-xl transition-all"
+                  className="text-lg px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-lg hover:shadow-xl transition-all"
                 >
                   🔍 Ver Propiedades Disponibles
                 </StyledLink>
                 <StyledLink 
                   href="/contacto" 
                   variant="secondary" 
-                  className="text-lg px-8 py-3 border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50"
+                  className="text-lg px-8 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
                 >
                   📞 Consulta Gratuita
                 </StyledLink>
@@ -181,7 +180,7 @@ export default function PageInicio() {
                   />
                 </div>
                 <div className="flex-1 min-w-[120px]">
-                  <Button type="submit" className="w-full h-12 text-lg bg-indigo-600 hover:bg-indigo-700">
+                  <Button type="submit" className="w-full h-12 text-lg bg-blue-600 hover:bg-blue-700">
                     🔍 Buscar Ahora
                   </Button>
                 </div>
@@ -255,7 +254,7 @@ export default function PageInicio() {
               <div className="text-center mt-12">
                 <StyledLink 
                   href="/propiedades" 
-                  className="text-lg px-8 py-3 bg-indigo-600 hover:bg-indigo-700"
+                  className="text-lg px-8 py-3 bg-blue-600 hover:bg-blue-700"
                 >
                   Ver Todas las Propiedades ({propiedadesDestacadas.length}+ disponibles)
                 </StyledLink>
@@ -276,29 +275,25 @@ export default function PageInicio() {
               >
                 🏢 Fiore j. Folino Propiedades
                 <br className="hidden lg:inline-block" />
-                <span className="text-indigo-600">Tu Inmobiliaria de Confianza</span>
+                <span className="text-blue-600">Tu Inmobiliaria de Confianza</span>
               </h2>
               <div itemProp="description">
                 <p className="mb-6 text-lg leading-relaxed text-gray-700">
                   Con más de <strong>20 años de experiencia</strong> en el mercado inmobiliario de Buenos Aires, 
                   nos especializamos en conectar a familias con su hogar ideal.
                 </p>
-                <p className="mb-6 text-lg leading-relaxed text-gray-700">
-                  Ofrecemos <strong>asesoramiento personalizado</strong>, transparencia en cada proceso 
-                  y acompañamiento completo desde la búsqueda hasta la escrituración.
-                </p>
                 <ul className="mb-8 text-gray-700 space-y-2">
                   <li className="flex items-center">
-                    ✅ <span className="ml-2">Asesoramiento personalizado gratuito</span>
+                    ✅ <span className="ml-2">Más de 20 años de experiencia</span>
                   </li>
                   <li className="flex items-center">
-                    ✅ <span className="ml-2">Amplio catálogo de propiedades</span>
+                    ✅ <span className="ml-2">Especialistas en Buenos Aires</span>
                   </li>
                   <li className="flex items-center">
-                    ✅ <span className="ml-2">Gestión integral de trámites</span>
+                    ✅ <span className="ml-2">Atención personalizada</span>
                   </li>
                   <li className="flex items-center">
-                    ✅ <span className="ml-2">Financiación y créditos hipotecarios</span>
+                    ✅ <span className="ml-2">Propiedades verificadas</span>
                   </li>
                 </ul>
               </div>
@@ -334,36 +329,36 @@ export default function PageInicio() {
         </section>
 
         {/* Sección de Contacto Rápido */}
-        <section className="py-16 bg-indigo-600">
+        <section className="py-16 bg-blue-600">
           <div className="mx-auto max-w-4xl px-6 text-center">
             <h2 className="text-3xl font-bold text-white mb-4">
               📞 ¿Necesitas Ayuda para Encontrar tu Propiedad?
             </h2>
-            <p className="text-xl text-indigo-100 mb-8">
-              Nuestro equipo de expertos está listo para ayudarte de forma gratuita
+            <p className="text-xl text-blue-100 mb-8">
+              Contáctanos y te ayudaremos a encontrar lo que buscas
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <div className="text-center">
                 <div className="text-3xl mb-2">📍</div>
                 <p className="text-white font-semibold">Visitanos</p>
-                <p className="text-indigo-100">Constitución 1100, San Fernando</p>
+                <p className="text-blue-100">Constitución 1100, San Fernando</p>
               </div>
               <div className="text-center">
                 <div className="text-3xl mb-2">📞</div>
                 <p className="text-white font-semibold">Llamanos</p>
-                <p className="text-indigo-100">4746-2042 / 47445787</p>
+                <p className="text-blue-100">4746-2042 / 47445787</p>
               </div>
               <div className="text-center">
                 <div className="text-3xl mb-2">📧</div>
                 <p className="text-white font-semibold">Escribinos</p>
-                <p className="text-indigo-100">Fiorefolino_inmobiliaria@hotmail.com</p>
+                <p className="text-blue-100">Fiorefolino_inmobiliaria@hotmail.com</p>
               </div>
             </div>
             
             <StyledLink 
               href="/contacto" 
-              className="text-lg px-8 py-4 bg-white text-indigo-600 hover:bg-gray-100"
+              className="inline-block text-lg px-8 py-4 bg-white text-blue-600 hover:bg-gray-100 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all"
             >
               💬 Consulta Gratuita Ahora
             </StyledLink>
