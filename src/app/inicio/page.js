@@ -113,12 +113,13 @@ export default function PageInicio() {
                 >
                   🔍 Ver Propiedades Disponibles
                 </StyledLink>
-                <Link 
+                <StyledLink 
                   href="/contacto" 
-                  className="text-lg px-8 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg shadow-lg hover:shadow-xl transition-all text-center font-medium"
+                  variant="secondary" 
+                  className="text-lg px-8 py-3 border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
                 >
                   📞 Consulta Gratuita
-                </Link>
+                </StyledLink>
               </div>
             </div>
 
@@ -356,12 +357,12 @@ export default function PageInicio() {
               </div>
             </div>
             
-            <StyledLink 
-              href="/contacto" 
-              className="inline-block text-lg px-8 py-4 bg-white text-blue-600 hover:bg-gray-100 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all"
-            >
-              💬 Consulta Gratuita Ahora
-            </StyledLink>
+              <Link 
+      href="/contacto" 
+      className="inline-block text-lg px-8 py-4 bg-white text-blue-600 hover:bg-gray-100 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all"
+    >
+      💬 Consulta Gratuita Ahora
+    </Link>
           </div>
         </section>
 
