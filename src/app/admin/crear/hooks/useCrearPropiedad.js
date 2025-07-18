@@ -101,7 +101,7 @@ export function useCrearPropiedad() {
         formDataToSend.append("precioDOL", formData.precioDOL);
       }
 
-      // Imágenes - IMPORTANTE: Usar los nombres correctos del backend
+      // Imágenes
       if (imagenPrincipal) {
         formDataToSend.append("imagenPrincipal", imagenPrincipal);
       }
@@ -128,7 +128,6 @@ export function useCrearPropiedad() {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${token}`,
-          // NO agregues Content-Type para FormData, el navegador lo manejará
         },
         body: formDataToSend,
       });
@@ -174,8 +173,8 @@ export function useCrearPropiedad() {
       // Resetear formulario
       setFormData(initialFormData);
 
-      // Redirigir a la lista de propiedades
-      router.push("/admin/propiedades");
+      // REDIRECCIÓN CORREGIDA
+      router.push("/propiedades");
       
     } catch (err) {
       console.error("Error completo:", err);

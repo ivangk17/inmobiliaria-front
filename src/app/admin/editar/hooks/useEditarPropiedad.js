@@ -119,34 +119,40 @@ export const useEditarPropiedad = () => {
       errors.push("El campo de garage debe ser un valor booleano");
     }
 
-    // VALIDACIÓN PARA NUEVOS CAMPOS DE PRECIO
-    if (formData.precioARG && isNaN(formData.precioARG)) {
+    // VALIDACIÓN ACTUALIZADA PARA NUEVOS CAMPOS DE PRECIO
+    if (formData.precioARG && formData.precioARG !== "" && isNaN(formData.precioARG)) {
       errors.push("El precio en ARS debe ser un número válido si se proporciona");
-    } else if (formData.precioARG) {
+    } else if (formData.precioARG && formData.precioARG !== "") {
       const precioARG = parseFloat(formData.precioARG);
       if (precioARG < 0) {
         errors.push("El precio en ARS no puede ser negativo");
       }
     }
 
-    if (formData.precioDOL && isNaN(formData.precioDOL)) {
+    if (formData.precioDOL && formData.precioDOL !== "" && isNaN(formData.precioDOL)) {
       errors.push("El precio en USD debe ser un número válido si se proporciona");
-    } else if (formData.precioDOL) {
+    } else if (formData.precioDOL && formData.precioDOL !== "") {
       const precioDOL = parseFloat(formData.precioDOL);
       if (precioDOL < 0) {
         errors.push("El precio en USD no puede ser negativo");
       }
     }
 
-    // Validar que al menos uno de los precios esté presente
-    if (!formData.precioARG && !formData.precioDOL && !formData.precio) {
-      errors.push("Debe ingresar al menos un precio (ARS, USD o precio legacy)");
+    // VALIDACIÓN ACTUALIZADA: Permitir que todos los precios estén vacíos (mostrará "Consultar")
+    // Solo validar si hay al menos un precio cuando no están todos vacíos
+    const hasAnyPrice = (formData.precioARG && formData.precioARG !== "") || 
+                        (formData.precioDOL && formData.precioDOL !== "") || 
+                        (formData.precio && formData.precio !== "");
+    
+    if (!hasAnyPrice) {
+      // Permitir que no tenga precios - mostrará "Consultar"
+      console.log("No hay precios definidos - se mostrará 'Consultar'");
     }
 
     // Validación para precio legacy (opcional)
-    if (formData.precio && isNaN(formData.precio)) {
+    if (formData.precio && formData.precio !== "" && isNaN(formData.precio)) {
       errors.push("El precio debe ser un número válido si se proporciona");
-    } else if (formData.precio) {
+    } else if (formData.precio && formData.precio !== "") {
       const precio = parseFloat(formData.precio);
       if (precio < 0) {
         errors.push("El precio no puede ser negativo");
@@ -218,16 +224,25 @@ export const useEditarPropiedad = () => {
     data.append("descripcion", formData.descripcion);
     data.append("destacada", formData.destacada);
     
-    // NUEVOS CAMPOS DE PRECIO
+    // NUEVOS CAMPOS DE PRECIO - MANEJO DE CAMPOS VACÍOS
+    // Si está vacío, enviar null para que se borre del backend
     if (formData.precioARG !== undefined && formData.precioARG !== "") {
       data.append("precioARG", formData.precioARG);
+    } else {
+      data.append("precioARG", ""); // Enviar vacío para borrar
     }
+    
     if (formData.precioDOL !== undefined && formData.precioDOL !== "") {
       data.append("precioDOL", formData.precioDOL);
+    } else {
+      data.append("precioDOL", ""); // Enviar vacío para borrar
     }
+    
     // Campo legacy para compatibilidad
     if (formData.precio !== undefined && formData.precio !== "") {
       data.append("precio", formData.precio);
+    } else {
+      data.append("precio", ""); // Enviar vacío para borrar
     }
 
     if (imagenPrincipal) {
@@ -248,7 +263,7 @@ export const useEditarPropiedad = () => {
         confirmButtonColor: "#4f46e5",
         confirmButtonText: "OK",
       });
-      router.push("/admin/propiedades");
+      router.push("/propiedades");
     } catch (err) {
       const errorMessages = err.message.split("; ").filter(Boolean);
       setError(errorMessages.length > 1 ? errorMessages : err.message);

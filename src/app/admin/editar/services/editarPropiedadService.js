@@ -23,19 +23,18 @@ export const fetchPropiedad = async (id) => {
 
 export const actualizarPropiedad = async (id, formData, token) => {
   try {
-    console.log(`Actualizando propiedad en: ${BACKEND_URL}/propiedades/actualizarPropiedad/${id}`); // Debug
+    console.log(`Actualizando propiedad en: ${BACKEND_URL}/propiedades/actualizarPropiedad/${id}`);
     
     // Debug: mostrar qué datos se están enviando
     console.log("Datos a enviar:");
     for (let [key, value] of formData.entries()) {
-      console.log(`${key}: ${value}`);
+      console.log(`${key}: "${value}" (tipo: ${typeof value})`);
     }
     
     const res = await fetch(`${BACKEND_URL}/propiedades/actualizarPropiedad/${id}`, {
       method: "PUT",
       headers: {
         Authorization: `Bearer ${token}`,
-        // NO agregues Content-Type para FormData
       },
       body: formData,
     });
@@ -47,7 +46,6 @@ export const actualizarPropiedad = async (id, formData, token) => {
         const errorData = await res.json();
         errorMessage = errorData.message || errorMessage;
       } catch (jsonError) {
-        // Si no puede parsear JSON, intenta obtener texto
         try {
           const errorText = await res.text();
           console.error("Error response text:", errorText);
