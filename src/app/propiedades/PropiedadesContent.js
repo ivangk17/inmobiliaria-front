@@ -231,7 +231,7 @@ export default function PropiedadesContent() {
               {loading ? (
                 <div className="text-center py-12" aria-live="polite">
                   <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
-                  <p className="text-gray-600">Cargando propiedades disponibles en San Fernando...</p>
+                  <p className="text-gray-600">Cargando propiedades disponibles...</p>
                 </div>
               ) : error ? (
                 <div className="text-center py-12" role="alert">
