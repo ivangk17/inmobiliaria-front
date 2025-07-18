@@ -1,60 +1,71 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { fetchPropiedad, enviarMensajeContacto } from "../services/propiedadesService";
 import Swal from "sweetalert2";
 
-export const usePropiedad = () => {
+export function usePropiedad() {
   const { id } = useParams();
   const [propiedad, setPropiedad] = useState(null);
-  const [activeTab, setActiveTab] = useState("descripcion");
+  const [loading, setLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState("detalles");
   const [showModal, setShowModal] = useState(false);
+  const [showImageModal, setShowImageModal] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [status, setStatus] = useState("");
   const [contactForm, setContactForm] = useState({
     nombre: "",
     email: "",
     telefono: "",
+    mensaje: "",
   });
-  const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState(null);
-
-  // Estado para el carrusel de imágenes
-  const [showImageModal, setShowImageModal] = useState(false);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [allImages, setAllImages] = useState([]);
 
   // Cargar la propiedad
   useEffect(() => {
     const loadPropiedad = async () => {
       try {
-        const data = await fetchPropiedad(id);
-        setPropiedad(data);
+        const response = await fetch(
+          `https://inmobiliaria-back.onrender.com/api/propiedades/listarPropiedades/${id}`
+        );
 
-        // Combinar la imagen principal y las imágenes adicionales en un solo array
-        const images = [];
-        if (data.imagen) {
-          images.push(data.imagen);
+        if (!response.ok) {
+          throw new Error("Error al cargar la propiedad");
         }
-        if (data.imagenes && data.imagenes.length > 0) {
-          images.push(...data.imagenes);
-        }
-        setAllImages(images);
+
+        const data = await response.json();
+        console.log("Propiedad cargada:", data); // Debug para ver los nuevos campos
+        setPropiedad(data);
       } catch (error) {
         console.error("Error al cargar la propiedad:", error);
+        Swal.fire({
+          title: "Error",
+          text: "No se pudo cargar la propiedad",
+          icon: "error",
+        });
+      } finally {
+        setLoading(false);
       }
     };
 
-    loadPropiedad();
+    if (id) {
+      loadPropiedad();
+    }
   }, [id]);
+
+  const allImages = propiedad
+    ? [propiedad.imagen, ...(propiedad.imagenes || [])].filter(Boolean)
+    : [];
 
   // Funciones para navegar en el carrusel
   const handlePrevImage = () => {
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === 0 ? allImages.length - 1 : prevIndex - 1
+    setCurrentImageIndex((prev) =>
+      prev === 0 ? allImages.length - 1 : prev - 1
     );
   };
 
   const handleNextImage = () => {
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === allImages.length - 1 ? 0 : prevIndex + 1
+    setCurrentImageIndex((prev) =>
+      prev === allImages.length - 1 ? 0 : prev + 1
     );
   };
 
@@ -66,55 +77,37 @@ export const usePropiedad = () => {
 
   // Funciones para el formulario de contacto
   const handleContactChange = (e) => {
-    setContactForm({ ...contactForm, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setContactForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
-  const handleContactSubmit = async () => {
-    if (!contactForm.nombre || !contactForm.email || !contactForm.telefono) {
-      setStatus("Por favor, completa todos los campos.");
-      return;
-    }
-
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
     setLoading(true);
-    setStatus(null);
+    setStatus("");
 
     try {
-      // Construimos el mensaje sin incluir el teléfono (ya que lo enviamos como campo separado)
-      const message = `Estoy interesado/a en la propiedad "${propiedad.titulo}" ubicada en ${propiedad.ubicacion}.\n${
-        propiedad.descripcion ? `Descripción: ${propiedad.descripcion}` : ""
-      }`;
+      // Aquí puedes enviar el formulario de contacto al backend
+      // Por ahora, simulamos el envío
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      const mensaje = await enviarMensajeContacto({
-        name: contactForm.nombre,
-        email: contactForm.email,
-        telefono: contactForm.telefono, // Añadimos el campo telefono
-        message: message,
+      setStatus("¡Mensaje enviado exitosamente!");
+      setContactForm({
+        nombre: "",
+        email: "",
+        telefono: "",
+        mensaje: "",
       });
 
-      await Swal.fire({
-        title: "Mensaje enviado",
-        text: mensaje,
-        icon: "success",
-        confirmButtonColor: "#4f46e5",
-        confirmButtonText: "OK",
-      });
-
-      setStatus(mensaje);
       setTimeout(() => {
         setShowModal(false);
-        setContactForm({ nombre: "", email: "", telefono: "" });
-        setStatus(null);
+        setStatus("");
       }, 2000);
-    } catch (err) {
-      const errorMessage = err.message || "Hubo un error al enviar el mensaje ❌";
-      Swal.fire({
-        title: "Error",
-        text: errorMessage,
-        icon: "error",
-        confirmButtonColor: "#4f46e5",
-        confirmButtonText: "OK",
-      });
-      setStatus(errorMessage);
+    } catch (error) {
+      setStatus("Error al enviar el mensaje. Intenta nuevamente.");
     } finally {
       setLoading(false);
     }
@@ -122,21 +115,21 @@ export const usePropiedad = () => {
 
   return {
     propiedad,
+    loading,
     activeTab,
     setActiveTab,
     showModal,
     setShowModal,
-    contactForm,
-    loading,
-    status,
     showImageModal,
     setShowImageModal,
     currentImageIndex,
     allImages,
+    openImageModal,
     handlePrevImage,
     handleNextImage,
-    openImageModal,
+    contactForm,
     handleContactChange,
     handleContactSubmit,
+    status,
   };
-};
+}

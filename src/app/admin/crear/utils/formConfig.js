@@ -10,6 +10,7 @@ export const tiposPropiedad = [
 ];
 
 export const estadoOptions = [
+    { value: "", label: "Selecciona un tipo", disabled: true },
   { value: "true", label: "En venta" },
   { value: "false", label: "En alquiler" },
 ];
