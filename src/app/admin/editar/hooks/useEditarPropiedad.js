@@ -28,6 +28,8 @@ export const useEditarPropiedad = () => {
 
       try {
         const data = await fetchPropiedad(id);
+        console.log("Datos cargados de la propiedad:", data); // Debug
+        
         setFormData({
           titulo: data.titulo || "",
           tipo: data.tipo || "",
@@ -39,11 +41,16 @@ export const useEditarPropiedad = () => {
           enVenta: data.enVenta !== undefined ? data.enVenta.toString() : "true",
           descripcion: data.descripcion || "",
           destacada: data.destacada || false,
-          precio: data.precio !== undefined && data.precio !== null ? data.precio.toString() : "", // Nuevo campo precio
+          // NUEVOS CAMPOS DE PRECIO
+          precioARG: data.precioARG !== undefined && data.precioARG !== null ? data.precioARG.toString() : "",
+          precioDOL: data.precioDOL !== undefined && data.precioDOL !== null ? data.precioDOL.toString() : "",
+          // Campo legacy para compatibilidad
+          precio: data.precio !== undefined && data.precio !== null ? data.precio.toString() : "",
         });
+        
         // Almacenar las imágenes iniciales
         setInitialImages({
-          imagenPrincipal: data.imagen || null, // Ajustado a 'imagen' según el modelo
+          imagenPrincipal: data.imagen || null,
           imagenesAdicionales: data.imagenes || [],
         });
       } catch (err) {
@@ -69,8 +76,8 @@ export const useEditarPropiedad = () => {
   const validateFormData = (formData) => {
     const errors = [];
 
-    if (!formData.titulo || formData.titulo.length < 4 || formData.titulo.length > 20) {
-      errors.push("El título debe tener entre 4 y 20 caracteres");
+    if (!formData.titulo || formData.titulo.length < 4 || formData.titulo.length > 50) {
+      errors.push("El título debe tener entre 4 y 50 caracteres");
     }
 
     if (!formData.tipo) {
@@ -92,8 +99,8 @@ export const useEditarPropiedad = () => {
       errors.push("La superficie debe estar entre 0 y 10000 m²");
     }
 
-    if (!formData.ubicacion || formData.ubicacion.length < 3 || formData.ubicacion.length > 50) {
-      errors.push("La ubicación debe tener entre 3 y 50 caracteres");
+    if (!formData.ubicacion || formData.ubicacion.length < 3 || formData.ubicacion.length > 60) {
+      errors.push("La ubicación debe tener entre 3 y 60 caracteres");
     }
 
     if (formData.enVenta === undefined || formData.enVenta === "" || formData.enVenta === null) {
@@ -112,7 +119,31 @@ export const useEditarPropiedad = () => {
       errors.push("El campo de garage debe ser un valor booleano");
     }
 
-    // Validación para precio (opcional)
+    // VALIDACIÓN PARA NUEVOS CAMPOS DE PRECIO
+    if (formData.precioARG && isNaN(formData.precioARG)) {
+      errors.push("El precio en ARS debe ser un número válido si se proporciona");
+    } else if (formData.precioARG) {
+      const precioARG = parseFloat(formData.precioARG);
+      if (precioARG < 0) {
+        errors.push("El precio en ARS no puede ser negativo");
+      }
+    }
+
+    if (formData.precioDOL && isNaN(formData.precioDOL)) {
+      errors.push("El precio en USD debe ser un número válido si se proporciona");
+    } else if (formData.precioDOL) {
+      const precioDOL = parseFloat(formData.precioDOL);
+      if (precioDOL < 0) {
+        errors.push("El precio en USD no puede ser negativo");
+      }
+    }
+
+    // Validar que al menos uno de los precios esté presente
+    if (!formData.precioARG && !formData.precioDOL && !formData.precio) {
+      errors.push("Debe ingresar al menos un precio (ARS, USD o precio legacy)");
+    }
+
+    // Validación para precio legacy (opcional)
     if (formData.precio && isNaN(formData.precio)) {
       errors.push("El precio debe ser un número válido si se proporciona");
     } else if (formData.precio) {
@@ -186,7 +217,16 @@ export const useEditarPropiedad = () => {
     data.append("enVenta", formData.enVenta);
     data.append("descripcion", formData.descripcion);
     data.append("destacada", formData.destacada);
-    if (formData.precio !== undefined && formData.precio !== "") { // Solo agregar precio si no está vacío
+    
+    // NUEVOS CAMPOS DE PRECIO
+    if (formData.precioARG !== undefined && formData.precioARG !== "") {
+      data.append("precioARG", formData.precioARG);
+    }
+    if (formData.precioDOL !== undefined && formData.precioDOL !== "") {
+      data.append("precioDOL", formData.precioDOL);
+    }
+    // Campo legacy para compatibilidad
+    if (formData.precio !== undefined && formData.precio !== "") {
       data.append("precio", formData.precio);
     }
 
@@ -208,7 +248,7 @@ export const useEditarPropiedad = () => {
         confirmButtonColor: "#4f46e5",
         confirmButtonText: "OK",
       });
-      router.push("/propiedades");
+      router.push("/admin/propiedades");
     } catch (err) {
       const errorMessages = err.message.split("; ").filter(Boolean);
       setError(errorMessages.length > 1 ? errorMessages : err.message);
@@ -219,7 +259,7 @@ export const useEditarPropiedad = () => {
 
   return {
     formData,
-    initialImages, // Exponemos las imágenes iniciales
+    initialImages,
     error,
     loading,
     isLoading,
