@@ -12,11 +12,10 @@ const initialFormData = {
   banos: "",
   garage: false,
   superficie: "",
-  precio: "", // Campo legacy
-  precioARG: "", // NUEVO CAMPO
-  precioDOL: "", // NUEVO CAMPO
+  precioARG: "",
+  precioDOL: "",
   ubicacion: "",
-  enVenta: "",
+  enVenta: "", // STRING inicialmente
   descripcion: "",
 };
 
@@ -53,8 +52,8 @@ export function useCrearPropiedad() {
     if (!formData.enVenta) errors.push("El tipo de operación es requerido");
 
     // Validar que al menos uno de los precios esté presente
-    if (!formData.precioARG && !formData.precioDOL && !formData.precio) {
-      errors.push("Debe ingresar al menos un precio (ARS, USD o precio legacy)");
+    if (!formData.precioARG && !formData.precioDOL) {
+      errors.push("Debe ingresar al menos un precio (ARS o USD)");
     }
 
     return errors;
@@ -88,19 +87,18 @@ export function useCrearPropiedad() {
       formDataToSend.append("garage", formData.garage);
       formDataToSend.append("superficie", formData.superficie);
       formDataToSend.append("ubicacion", formData.ubicacion);
-      formDataToSend.append("enVenta", formData.enVenta);
       formDataToSend.append("descripcion", formData.descripcion);
+      
+      // CONVERTIR enVenta a boolean
+      const enVentaBoolean = formData.enVenta === "true";
+      formDataToSend.append("enVenta", enVentaBoolean);
 
-      // NUEVOS CAMPOS DE PRECIO
+      // Campos de precio
       if (formData.precioARG) {
         formDataToSend.append("precioARG", formData.precioARG);
       }
       if (formData.precioDOL) {
         formDataToSend.append("precioDOL", formData.precioDOL);
-      }
-      // Campo legacy para compatibilidad
-      if (formData.precio) {
-        formDataToSend.append("precio", formData.precio);
       }
 
       // Imágenes
@@ -114,6 +112,17 @@ export function useCrearPropiedad() {
         });
       }
 
+      // Debug: Ver qué se está enviando
+      console.log("Enviando datos:", {
+        titulo: formData.titulo,
+        tipo: formData.tipo,
+        enVenta: enVentaBoolean,
+        precioARG: formData.precioARG,
+        precioDOL: formData.precioDOL,
+        hasImage: !!imagenPrincipal,
+        additionalImages: imagenesAdicionales?.length || 0
+      });
+
       const response = await fetch("https://inmobiliaria-back.onrender.com/api/propiedades", {
         method: "POST",
         headers: {
@@ -123,11 +132,22 @@ export function useCrearPropiedad() {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Error al crear la propiedad");
+        let errorMessage = "Error al crear la propiedad";
+        
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch (jsonError) {
+          const errorText = await response.text();
+          console.error("Error response:", errorText);
+          errorMessage = `Error del servidor (${response.status}): ${response.statusText}`;
+        }
+        
+        throw new Error(errorMessage);
       }
 
       const data = await response.json();
+      console.log("Propiedad creada:", data);
 
       // Mostrar mensaje de éxito
       await Swal.fire({
@@ -146,7 +166,7 @@ export function useCrearPropiedad() {
       // Redirigir a la lista de propiedades
       router.push("/admin/propiedades");
     } catch (err) {
-      console.error("Error al crear propiedad:", err);
+      console.error("Error completo:", err);
       setError(err.message || "Error al crear la propiedad. Intenta nuevamente.");
 
       Swal.fire({

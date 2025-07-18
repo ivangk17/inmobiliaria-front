@@ -44,10 +44,10 @@ export default function PropiedadForm({
       if (numValue < 0) newValue = "0";
       if (numValue > 10000) newValue = "10000";
     }
-    // Actualizado para manejar ambos campos de precio
-    if (name === "precio" || name === "precioARG" || name === "precioDOL") {
+    // Solo para los nuevos campos de precio
+    if (name === "precioARG" || name === "precioDOL") {
       const numValue = parseFloat(value);
-      if (numValue < 0) newValue = ""; // Permitimos vaciar el campo si el valor es negativo
+      if (numValue < 0) newValue = "";
     }
 
     handleChange({ target: { name, value: newValue } });
@@ -116,7 +116,7 @@ export default function PropiedadForm({
         error={errors.superficie}
       />
       
-      {/* NUEVOS CAMPOS DE PRECIO */}
+      {/* CAMPOS DE PRECIO */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <FormField
           label="💰 Precio en Pesos Argentinos (ARS)"
@@ -141,19 +141,6 @@ export default function PropiedadForm({
           error={errors.precioDOL}
         />
       </div>
-
-      {/* CAMPO PRECIO ORIGINAL - MANTENIDO POR COMPATIBILIDAD */}
-      <FormField
-        label="Precio (Campo Legacy)"
-        name="precio"
-        type="number"
-        value={formData.precio}
-        onChange={handleNumberChange}
-        placeholder="Ej: 100000"
-        step="0.01"
-        min="0"
-        error={errors.precio}
-      />
 
       <FormField
         label="Ubicación"
