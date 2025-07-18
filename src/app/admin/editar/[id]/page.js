@@ -206,7 +206,20 @@ export default function EditarPropiedadPage() {
                   <p>• <strong>Título:</strong> {formData.titulo}</p>
                   <p>• <strong>Tipo:</strong> {formData.tipo}</p>
                   <p>• <strong>Ubicación:</strong> {formData.ubicacion}</p>
-                  <p>• <strong>Precio:</strong> {formData.precio ? `$${formData.precio.toLocaleString()}` : 'Consultar'}</p>
+                  
+                  {/* PRECIOS ACTUALIZADOS */}
+                  {formData.precioARG && (
+                    <p>• <strong>Precio ARS:</strong> ${formData.precioARG.toLocaleString()}</p>
+                  )}
+                  {formData.precioDOL && (
+                    <p>• <strong>Precio USD:</strong> U$S {formData.precioDOL.toLocaleString()}</p>
+                  )}
+                  {formData.precio && !formData.precioARG && !formData.precioDOL && (
+                    <p>• <strong>Precio:</strong> ${formData.precio.toLocaleString()}</p>
+                  )}
+                  {!formData.precio && !formData.precioARG && !formData.precioDOL && (
+                    <p>• <strong>Precio:</strong> Consultar</p>
+                  )}
                 </div>
               </div>
             </div>

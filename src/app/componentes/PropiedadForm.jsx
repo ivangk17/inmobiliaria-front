@@ -18,7 +18,7 @@ export default function PropiedadForm({
   openModal,
   submitText = "Crear Propiedad",
   imagenesLabel = "Imagen Principal",
-  imagenesAdicionalesLabel = "Imágenes Adicionales (máximo 5)",
+  imagenesAdicionalesLabel = "Imágenes Adicionales",
 }) {
   const { errors, validateForm } = useFormValidation();
 
@@ -44,7 +44,8 @@ export default function PropiedadForm({
       if (numValue < 0) newValue = "0";
       if (numValue > 10000) newValue = "10000";
     }
-    if (name === "precio") {
+    // Actualizado para manejar ambos campos de precio
+    if (name === "precio" || name === "precioARG" || name === "precioDOL") {
       const numValue = parseFloat(value);
       if (numValue < 0) newValue = ""; // Permitimos vaciar el campo si el valor es negativo
     }
@@ -114,17 +115,46 @@ export default function PropiedadForm({
         max="10000"
         error={errors.superficie}
       />
+      
+      {/* NUEVOS CAMPOS DE PRECIO */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <FormField
+          label="💰 Precio en Pesos Argentinos (ARS)"
+          name="precioARG"
+          type="number"
+          value={formData.precioARG}
+          onChange={handleNumberChange}
+          placeholder="Ej: 150000000"
+          step="0.01"
+          min="0"
+          error={errors.precioARG}
+        />
+        <FormField
+          label="💵 Precio en Dólares (USD)"
+          name="precioDOL"
+          type="number"
+          value={formData.precioDOL}
+          onChange={handleNumberChange}
+          placeholder="Ej: 125000"
+          step="0.01"
+          min="0"
+          error={errors.precioDOL}
+        />
+      </div>
+
+      {/* CAMPO PRECIO ORIGINAL - MANTENIDO POR COMPATIBILIDAD */}
       <FormField
-        label="Precio"
+        label="Precio (Campo Legacy)"
         name="precio"
         type="number"
         value={formData.precio}
         onChange={handleNumberChange}
         placeholder="Ej: 100000"
-        step="0.01" // Permite decimales
+        step="0.01"
         min="0"
         error={errors.precio}
       />
+
       <FormField
         label="Ubicación"
         name="ubicacion"
