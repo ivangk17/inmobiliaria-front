@@ -101,14 +101,14 @@ export function useCrearPropiedad() {
         formDataToSend.append("precioDOL", formData.precioDOL);
       }
 
-      // Imágenes
+      // Imágenes - IMPORTANTE: Usar los nombres correctos del backend
       if (imagenPrincipal) {
-        formDataToSend.append("imagen", imagenPrincipal);
+        formDataToSend.append("imagenPrincipal", imagenPrincipal);
       }
 
       if (imagenesAdicionales && imagenesAdicionales.length > 0) {
         imagenesAdicionales.forEach((imagen) => {
-          formDataToSend.append("imagenes", imagen);
+          formDataToSend.append("imagenesAdicionales", imagen);
         });
       }
 
@@ -123,15 +123,17 @@ export function useCrearPropiedad() {
         additionalImages: imagenesAdicionales?.length || 0
       });
 
-      const response = await fetch("https://inmobiliaria-back.onrender.com/api/propiedades", {
+      // URL CORRECTA SEGÚN TU BACKEND
+      const response = await fetch("https://inmobiliaria-back.onrender.com/api/propiedades/crearPropiedad", {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${token}`,
+          // NO agregues Content-Type para FormData, el navegador lo manejará
         },
         body: formDataToSend,
       });
 
-      // CORRECCIÓN: Manejo correcto de la respuesta
+      // Manejo correcto de la respuesta
       let responseData;
       const contentType = response.headers.get("content-type");
       
