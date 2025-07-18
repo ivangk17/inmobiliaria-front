@@ -1,6 +1,5 @@
 import FormField from "./FormField";
 import Button from "./Button";
-import { useFormValidation } from "../admin/hooks/useFormValidation";
 
 export default function PropiedadForm({
   formData,
@@ -20,14 +19,9 @@ export default function PropiedadForm({
   imagenesLabel = "Imagen Principal",
   imagenesAdicionalesLabel = "Imágenes Adicionales",
 }) {
-  const { errors, validateForm } = useFormValidation();
-
   const onSubmit = (e) => {
     e.preventDefault();
-    const formErrors = validateForm(formData);
-    if (Object.keys(formErrors).length === 0) {
-      handleSubmit(e);
-    }
+    handleSubmit(e);
   };
 
   const handleNumberChange = (e) => {
@@ -44,7 +38,6 @@ export default function PropiedadForm({
       if (numValue < 0) newValue = "0";
       if (numValue > 10000) newValue = "10000";
     }
-    // Solo para los nuevos campos de precio
     if (name === "precioARG" || name === "precioDOL") {
       const numValue = parseFloat(value);
       if (numValue < 0) newValue = "";
@@ -61,7 +54,6 @@ export default function PropiedadForm({
         value={formData.titulo}
         onChange={handleChange}
         required
-        error={errors.titulo}
       />
       <FormField
         label="Tipo de Propiedad"
@@ -71,7 +63,6 @@ export default function PropiedadForm({
         onChange={handleChange}
         options={tiposPropiedad}
         required
-        error={errors.tipo}
       />
       <div className="grid grid-cols-2 gap-4">
         <FormField
@@ -83,7 +74,6 @@ export default function PropiedadForm({
           required
           min="0"
           max="10"
-          error={errors.habitaciones}
         />
         <FormField
           label="Baños"
@@ -94,7 +84,6 @@ export default function PropiedadForm({
           required
           min="0"
           max="10"
-          error={errors.banos}
         />
       </div>
       <FormField
@@ -113,7 +102,6 @@ export default function PropiedadForm({
         required
         min="0"
         max="10000"
-        error={errors.superficie}
       />
       
       {/* CAMPOS DE PRECIO */}
@@ -127,7 +115,6 @@ export default function PropiedadForm({
           placeholder="Ej: 150000000"
           step="0.01"
           min="0"
-          error={errors.precioARG}
         />
         <FormField
           label="💵 Precio en Dólares (USD)"
@@ -138,7 +125,6 @@ export default function PropiedadForm({
           placeholder="Ej: 125000"
           step="0.01"
           min="0"
-          error={errors.precioDOL}
         />
       </div>
 
@@ -148,7 +134,6 @@ export default function PropiedadForm({
         value={formData.ubicacion}
         onChange={handleChange}
         required
-        error={errors.ubicacion}
       />
       <FormField
         label="Operación"
@@ -158,7 +143,6 @@ export default function PropiedadForm({
         onChange={handleChange}
         options={estadoOptions}
         required
-        error={errors.enVenta}
       />
       <FormField
         label="Descripción"
@@ -167,7 +151,6 @@ export default function PropiedadForm({
         value={formData.descripcion}
         onChange={handleChange}
         rows="4"
-        error={errors.descripcion}
       />
       <FormField
         label={imagenesLabel}

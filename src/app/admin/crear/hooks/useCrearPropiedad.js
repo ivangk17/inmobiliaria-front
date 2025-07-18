@@ -15,7 +15,7 @@ const initialFormData = {
   precioARG: "",
   precioDOL: "",
   ubicacion: "",
-  enVenta: "", // STRING inicialmente
+  enVenta: "",
   descripcion: "",
 };
 
@@ -131,23 +131,32 @@ export function useCrearPropiedad() {
         body: formDataToSend,
       });
 
+      // CORRECCIÓN: Manejo correcto de la respuesta
+      let responseData;
+      const contentType = response.headers.get("content-type");
+      
+      if (contentType && contentType.includes("application/json")) {
+        responseData = await response.json();
+      } else {
+        responseData = await response.text();
+      }
+
       if (!response.ok) {
         let errorMessage = "Error al crear la propiedad";
         
-        try {
-          const errorData = await response.json();
-          errorMessage = errorData.message || errorMessage;
-        } catch (jsonError) {
-          const errorText = await response.text();
-          console.error("Error response:", errorText);
+        if (typeof responseData === 'object' && responseData.message) {
+          errorMessage = responseData.message;
+        } else if (typeof responseData === 'string') {
+          errorMessage = responseData;
+        } else {
           errorMessage = `Error del servidor (${response.status}): ${response.statusText}`;
         }
         
+        console.error("Error response:", responseData);
         throw new Error(errorMessage);
       }
 
-      const data = await response.json();
-      console.log("Propiedad creada:", data);
+      console.log("Propiedad creada exitosamente:", responseData);
 
       // Mostrar mensaje de éxito
       await Swal.fire({
@@ -165,13 +174,20 @@ export function useCrearPropiedad() {
 
       // Redirigir a la lista de propiedades
       router.push("/admin/propiedades");
+      
     } catch (err) {
       console.error("Error completo:", err);
-      setError(err.message || "Error al crear la propiedad. Intenta nuevamente.");
+      let errorMessage = "Error al crear la propiedad. Intenta nuevamente.";
+      
+      if (err.message && err.message !== "Failed to fetch") {
+        errorMessage = err.message;
+      }
+      
+      setError(errorMessage);
 
       Swal.fire({
         title: "Error al crear propiedad",
-        text: err.message || "No se pudo crear la propiedad. Intenta nuevamente.",
+        text: errorMessage,
         icon: "error",
         confirmButtonColor: "#ef4444",
         confirmButtonText: "Intentar de nuevo",
