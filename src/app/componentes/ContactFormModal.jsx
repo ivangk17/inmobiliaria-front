@@ -24,6 +24,14 @@ export default function ContactFormModal({
 
   const isSuccess = isSuccessMessage(status);
 
+  console.log("🎯 ContactFormModal - Debug:", {
+    isOpen,
+    contactForm,
+    loading,
+    status,
+    isSuccess
+  });
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} closeOnBackdropClick={false}>
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-t-lg -m-6 mb-4">
@@ -75,65 +83,68 @@ export default function ContactFormModal({
           </div>
         </div>
 
-        <FormField
-          label="👤 Nombre completo"
-          name="nombre"
-          placeholder="Ej: Juan Pérez"
-          value={contactForm.nombre}
-          onChange={handleContactChange}
-          className="transition-all duration-200 focus:scale-105"
-          required
-        />
-        
-        <FormField
-          label="📧 Correo electrónico"
-          name="email"
-          type="email"
-          placeholder="Ej: juan.perez@email.com"
-          value={contactForm.email}
-          onChange={handleContactChange}
-          className="transition-all duration-200 focus:scale-105"
-          required
-        />
-        
-        <FormField
-          label="📱 Teléfono"
-          name="telefono"
-          type="tel"
-          placeholder="Ej: +54 11 1234-5678"
-          value={contactForm.telefono}
-          onChange={handleContactChange}
-          className="transition-all duration-200 focus:scale-105"
-          required
-        />
-        
-        <FormField
-          label="💬 Mensaje (opcional)"
-          name="mensaje"
-          type="textarea"
-          placeholder="Déjanos tu consulta o comentario sobre esta propiedad..."
-          value={contactForm.mensaje}
-          onChange={handleContactChange}
-          className="transition-all duration-200 focus:scale-105"
-          rows={3}
-        />
-      </div>
+        <form onSubmit={handleContactSubmit} className="space-y-5">
+          <FormField
+            label="👤 Nombre completo"
+            name="nombre"
+            placeholder="Ej: Juan Pérez"
+            value={contactForm.nombre}
+            onChange={handleContactChange}
+            className="transition-all duration-200 focus:scale-105"
+            required
+          />
+          
+          <FormField
+            label="📧 Correo electrónico"
+            name="email"
+            type="email"
+            placeholder="Ej: juan.perez@email.com"
+            value={contactForm.email}
+            onChange={handleContactChange}
+            className="transition-all duration-200 focus:scale-105"
+            required
+          />
+          
+          <FormField
+            label="📱 Teléfono"
+            name="telefono"
+            type="tel"
+            placeholder="Ej: +54 11 1234-5678"
+            value={contactForm.telefono}
+            onChange={handleContactChange}
+            className="transition-all duration-200 focus:scale-105"
+            required
+          />
+          
+          <FormField
+            label="💬 Mensaje (opcional)"
+            name="mensaje"
+            type="textarea"
+            placeholder="Déjanos tu consulta o comentario sobre esta propiedad..."
+            value={contactForm.mensaje}
+            onChange={handleContactChange}
+            className="transition-all duration-200 focus:scale-105"
+            rows={3}
+          />
 
-      <div className="mt-8 flex flex-col sm:flex-row justify-end gap-3">
-        <Button
-          onClick={onClose}
-          variant="secondary"
-          className="bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-300 transition-all duration-200 hover:scale-105"
-        >
-          ❌ Cancelar
-        </Button>
-        <Button 
-          onClick={handleContactSubmit} 
-          disabled={loading || !contactForm.nombre || !contactForm.email || !contactForm.telefono}
-          className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white transition-all duration-200 hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {loading ? "📤 Enviando..." : "🚀 Enviar consulta"}
-        </Button>
+          <div className="mt-8 flex flex-col sm:flex-row justify-end gap-3">
+            <Button
+              type="button"
+              onClick={onClose}
+              variant="secondary"
+              className="bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-300 transition-all duration-200 hover:scale-105"
+            >
+              ❌ Cancelar
+            </Button>
+            <Button 
+              type="submit"
+              disabled={loading || !contactForm.nombre || !contactForm.email || !contactForm.telefono}
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white transition-all duration-200 hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? "📤 Enviando..." : "🚀 Enviar consulta"}
+            </Button>
+          </div>
+        </form>
       </div>
 
       {status && (

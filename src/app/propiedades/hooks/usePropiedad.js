@@ -151,36 +151,57 @@ export function usePropiedad() {
     setStatus("");
 
     try {
-      console.log("📤 Enviando formulario de contacto:", {
-        ...contactForm,
-        propiedadId: id,
-        propiedadTitulo: propiedad?.titulo,
+      // DATOS PARA ENVIAR AL BACKEND
+      const dataToSend = {
+        name: contactForm.nombre,
+        email: contactForm.email,
+        telefono: contactForm.telefono,
+        message: contactForm.mensaje || `Consulta sobre la propiedad: ${propiedad?.titulo || 'Propiedad'} (ID: ${id})`
+      };
+
+      console.log("📤 Enviando formulario de contacto al backend:", dataToSend);
+
+      // ENVIAR AL BACKEND REAL
+      const response = await fetch("https://inmobiliaria-back.onrender.com/api/contacto", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(dataToSend),
       });
 
-      // Simulamos el envío (aquí puedes conectar con tu backend)
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const result = await response.json();
+      console.log("📥 Respuesta del backend:", result);
 
-      // MENSAJE DE ÉXITO CLARO
-      setStatus(
-        "✅ ¡Mensaje enviado exitosamente! Nos contactaremos contigo pronto."
-      );
-
-      // Limpiar formulario
-      setContactForm({
-        nombre: "",
-        email: "",
-        telefono: "",
-        mensaje: "",
-      });
-
-      // Cerrar modal después de 3 segundos
-      setTimeout(() => {
-        setShowModal(false);
-        setStatus("");
-      }, 3000);
+      if (response.ok) {
+        // ÉXITO
+        setStatus("✅ ¡Mensaje enviado exitosamente! Nos contactaremos contigo pronto.");
+        
+        // Limpiar formulario
+        setContactForm({
+          nombre: "",
+          email: "",
+          telefono: "",
+          mensaje: "",
+        });
+        
+        // Cerrar modal después de 3 segundos
+        setTimeout(() => {
+          setShowModal(false);
+          setStatus("");
+        }, 3000);
+      } else {
+        // ERROR DEL SERVIDOR
+        setStatus(`❌ ${result.message || "Error al enviar el mensaje"}`);
+      }
     } catch (error) {
       console.error("Error al enviar contacto:", error);
-      setStatus("❌ Error al enviar el mensaje. Por favor intenta nuevamente.");
+      
+      if (error.name === 'TypeError' && error.message.includes('fetch')) {
+        setStatus("❌ Error de conexión. Verifica tu conexión a internet.");
+      } else {
+        setStatus("❌ Error al enviar el mensaje. Por favor intenta nuevamente.");
+      }
     } finally {
       setLoading(false);
     }
