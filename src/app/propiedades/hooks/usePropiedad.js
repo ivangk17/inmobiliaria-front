@@ -52,29 +52,67 @@ export function usePropiedad() {
     }
   };
 
-  // CORREGIDO: Crear allImages basado en la propiedad
+  // Función para obtener la URL correcta de la imagen
+  const getImageSrc = (img) => {
+    if (!img || typeof img !== "string") {
+      return "/propiedades/casa.png";
+    }
+    if (img.startsWith("https://res.cloudinary.com")) {
+      return img;
+    }
+    if (img.startsWith("/propiedades/")) {
+      return img;
+    }
+    if (img.startsWith("/uploads/")) {
+      const url = "https://inmobiliaria-back.onrender.com";
+      return `${url}${img}`;
+    }
+    return "/propiedades/casa.png";
+  };
+
+  // CREAR allImages con URLs procesadas
   const allImages = propiedad
-    ? [propiedad.imagen, ...(propiedad.imagenes || [])].filter(Boolean)
+    ? [
+        getImageSrc(propiedad.imagen),
+        ...(propiedad.imagenes || []).map((img) => getImageSrc(img)),
+      ].filter(Boolean)
     : [];
 
-  // FUNCIÓN PARA ABRIR EL MODAL
+  // FUNCIÓN PARA ABRIR EL MODAL CON DEBUG
   const openImageModal = (index) => {
-    console.log("Abriendo modal con índice:", index);
-    console.log("Imágenes disponibles:", allImages);
-    setCurrentImageIndex(index);
-    setShowImageModal(true);
+    console.log("🔍 DEBUGGING MODAL:");
+    console.log("Índice clickeado:", index);
+    console.log("Propiedad completa:", propiedad);
+    console.log("Imagen principal:", propiedad?.imagen);
+    console.log("Imágenes adicionales:", propiedad?.imagenes);
+    console.log("AllImages procesadas:", allImages);
+    console.log("URL de imagen en índice", index, ":", allImages[index]);
+
+    if (allImages.length > 0 && index >= 0 && index < allImages.length) {
+      setCurrentImageIndex(index);
+      setShowImageModal(true);
+      console.log("✅ Modal abierto con índice:", index);
+    } else {
+      console.error("❌ Error: Índice inválido o no hay imágenes");
+    }
   };
 
   const handlePrevImage = () => {
-    setCurrentImageIndex((prev) =>
-      prev === 0 ? allImages.length - 1 : prev - 1
-    );
+    const newIndex =
+      currentImageIndex === 0
+        ? allImages.length - 1
+        : currentImageIndex - 1;
+    console.log("Imagen anterior:", newIndex);
+    setCurrentImageIndex(newIndex);
   };
 
   const handleNextImage = () => {
-    setCurrentImageIndex((prev) =>
-      prev === allImages.length - 1 ? 0 : prev + 1
-    );
+    const newIndex =
+      currentImageIndex === allImages.length - 1
+        ? 0
+        : currentImageIndex + 1;
+    console.log("Imagen siguiente:", newIndex);
+    setCurrentImageIndex(newIndex);
   };
 
   const handleContactChange = (e) => {
@@ -92,7 +130,6 @@ export function usePropiedad() {
 
     try {
       // Aquí puedes enviar el formulario de contacto al backend
-      // Por ahora, simulamos el envío
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       setStatus("¡Mensaje enviado exitosamente!");

@@ -35,6 +35,7 @@ export default function PropiedadPage() {
     return <LoadingAndError loading={true} />;
   }
 
+  // Función para obtener URL de imagen (mantener consistencia)
   const getImageSrc = (img) => {
     if (!img || typeof img !== "string") {
       return "/propiedades/casa.png";
@@ -46,7 +47,7 @@ export default function PropiedadPage() {
       return img;
     }
     if (img.startsWith("/uploads/")) {
-      const url = "https://inmobiliaria-back.onrender.com/";
+      const url = "https://inmobiliaria-back.onrender.com";
       return `${url}${img}`;
     }
     return "/propiedades/casa.png";
@@ -58,7 +59,6 @@ export default function PropiedadPage() {
     const hasDOL = propiedad.precioDOL && propiedad.precioDOL > 0;
     const hasLegacyPrice = propiedad.precio && propiedad.precio > 0;
 
-    // Si no tiene ningún precio, mostrar "Consultar"
     if (!hasARG && !hasDOL && !hasLegacyPrice) {
       return (
         <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-6 rounded-2xl shadow-lg text-white">
@@ -106,6 +106,12 @@ export default function PropiedadPage() {
       </div>
     );
   };
+
+  console.log("🎬 Renderizando página con:", {
+    propiedad: !!propiedad,
+    allImages: allImages.length,
+    showImageModal,
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
@@ -179,7 +185,7 @@ export default function PropiedadPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Columna izquierda - Imágenes */}
           <div className="lg:col-span-2">
-            {/* Imagen principal - TAMAÑO REDUCIDO */}
+            {/* Imagen principal */}
             <div className="relative group mb-6">
               <img
                 alt="Propiedad"
@@ -188,7 +194,10 @@ export default function PropiedadPage() {
                 onError={(e) => {
                   e.target.src = "/propiedades/casa.png";
                 }}
-                onClick={() => openImageModal(0)}
+                onClick={() => {
+                  console.log("🖱️ Click en imagen principal");
+                  openImageModal(0);
+                }}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 rounded-2xl" />
               <div className="absolute top-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm font-medium">
@@ -213,7 +222,10 @@ export default function PropiedadPage() {
                         onError={(e) => {
                           e.target.src = "/propiedades/casa.png";
                         }}
-                        onClick={() => openImageModal(index + 1)}
+                        onClick={() => {
+                          console.log(`🖱️ Click en imagen adicional ${index + 1}`);
+                          openImageModal(index + 1);
+                        }}
                       />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 rounded-xl flex items-center justify-center">
                         <svg
@@ -235,7 +247,10 @@ export default function PropiedadPage() {
                   {propiedad.imagenes.length > 8 && (
                     <div
                       className="w-full h-24 md:h-32 bg-gray-100 rounded-xl shadow-md flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors"
-                      onClick={() => openImageModal(9)}
+                      onClick={() => {
+                        console.log("🖱️ Click en mostrar más imágenes");
+                        openImageModal(9);
+                      }}
                     >
                       <span className="text-gray-600 font-medium">
                         +{propiedad.imagenes.length - 8}

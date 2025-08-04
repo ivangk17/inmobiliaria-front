@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect } from "react";
+
 export default function ImageModal({
   isOpen,
   onClose,
@@ -6,31 +10,48 @@ export default function ImageModal({
   onPrev,
   onNext,
 }) {
-  if (!isOpen) return null;
+  console.log("🖼️ ImageModal props:", {
+    isOpen,
+    images,
+    currentIndex,
+    totalImages: images?.length,
+  });
 
-  const getImageSrc = (img) => {
-    if (!img || typeof img !== "string") {
-      return "/propiedades/casa.png";
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (!isOpen) return;
+
+      switch (e.key) {
+        case "Escape":
+          onClose();
+          break;
+        case "ArrowLeft":
+          onPrev();
+          break;
+        case "ArrowRight":
+          onNext();
+          break;
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
     }
-    // Manejar URLs de tipo blob (generadas por URL.createObjectURL)
-    if (img.startsWith("blob:")) {
-      return img;
-    }
-    // Manejar URLs de Cloudinary
-    if (img.startsWith("https://res.cloudinary.com")) {
-      return img;
-    }
-    // Manejar imágenes locales estáticas
-    if (img.startsWith("/propiedades/")) {
-      return img;
-    }
-    // Manejar imágenes antiguas del backend
-    if (img.startsWith("/uploads/")) {
-      const backendUrl = "https://inmobiliaria-back.onrender.com/";
-      return `${backendUrl}${img}`;
-    }
-    return "/propiedades/casa.png";
-  };
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen, onClose, onPrev, onNext]);
+
+  if (!isOpen || !images || images.length === 0) {
+    console.log("❌ Modal no se muestra:", { isOpen, images });
+    return null;
+  }
+
+  const currentImage = images[currentIndex];
+  console.log("📸 Imagen actual:", currentImage);
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -40,92 +61,92 @@ export default function ImageModal({
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90"
       onClick={handleBackdropClick}
     >
-      <div className="relative w-full max-w-4xl">
+      {/* Botón cerrar */}
+      <button
+        onClick={onClose}
+        className="absolute top-4 right-4 z-60 text-white hover:text-gray-300 transition-colors"
+      >
+        <svg
+          className="w-8 h-8"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+
+      {/* Navegación izquierda */}
+      {images.length > 1 && (
         <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-white hover:text-gray-300 focus:outline-none"
+          onClick={onPrev}
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 z-60 text-white hover:text-gray-300 transition-colors"
         >
           <svg
             className="w-8 h-8"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
           >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth="2"
-              d="M6 18L18 6M6 6l12 12"
+              d="M15 19l-7-7 7-7"
             />
           </svg>
         </button>
+      )}
+
+      {/* Imagen */}
+      <div className="max-w-4xl max-h-full p-4">
         <img
+          src={currentImage}
           alt={`Imagen ${currentIndex + 1}`}
-          className="w-full h-[70vh] object-contain rounded-lg"
-          src={getImageSrc(images[currentIndex])}
+          className="max-w-full max-h-full object-contain rounded-lg"
           onError={(e) => {
+            console.error("Error cargando imagen:", currentImage);
             e.target.src = "/propiedades/casa.png";
           }}
         />
-        {images.length > 1 && (
-          <>
-            <button
-              onClick={onPrev}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 focus:outline-none"
-              disabled={currentIndex === 0}
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
-            <button
-              onClick={onNext}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 focus:outline-none"
-              disabled={currentIndex === images.length - 1}
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
-              {images.map((_, index) => (
-                <span
-                  key={index}
-                  className={`h-3 w-3 rounded-full ${
-                    index === currentIndex ? "bg-white" : "bg-gray-400"
-                  }`}
-                />
-              ))}
-            </div>
-          </>
-        )}
       </div>
+
+      {/* Navegación derecha */}
+      {images.length > 1 && (
+        <button
+          onClick={onNext}
+          className="absolute right-4 top-1/2 transform -translate-y-1/2 z-60 text-white hover:text-gray-300 transition-colors"
+        >
+          <svg
+            className="w-8 h-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
+      )}
+
+      {/* Contador de imágenes */}
+      {images.length > 1 && (
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-50 text-white px-3 py-1 rounded-full text-sm">
+          {currentIndex + 1} / {images.length}
+        </div>
+      )}
     </div>
   );
 }
