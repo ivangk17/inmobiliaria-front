@@ -11,6 +11,19 @@ export default function ContactFormModal({
   loading,
   status,
 }) {
+  // Función para detectar si es un mensaje de éxito
+  const isSuccessMessage = (message) => {
+    if (!message) return false;
+    const lowerMessage = message.toLowerCase();
+    return lowerMessage.includes("éxito") || 
+           lowerMessage.includes("exito") || 
+           lowerMessage.includes("exitosamente") || 
+           lowerMessage.includes("enviado") ||
+           lowerMessage.includes("success");
+  };
+
+  const isSuccess = isSuccessMessage(status);
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} closeOnBackdropClick={false}>
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-t-lg -m-6 mb-4">
@@ -69,6 +82,7 @@ export default function ContactFormModal({
           value={contactForm.nombre}
           onChange={handleContactChange}
           className="transition-all duration-200 focus:scale-105"
+          required
         />
         
         <FormField
@@ -79,6 +93,7 @@ export default function ContactFormModal({
           value={contactForm.email}
           onChange={handleContactChange}
           className="transition-all duration-200 focus:scale-105"
+          required
         />
         
         <FormField
@@ -89,6 +104,18 @@ export default function ContactFormModal({
           value={contactForm.telefono}
           onChange={handleContactChange}
           className="transition-all duration-200 focus:scale-105"
+          required
+        />
+        
+        <FormField
+          label="💬 Mensaje (opcional)"
+          name="mensaje"
+          type="textarea"
+          placeholder="Déjanos tu consulta o comentario sobre esta propiedad..."
+          value={contactForm.mensaje}
+          onChange={handleContactChange}
+          className="transition-all duration-200 focus:scale-105"
+          rows={3}
         />
       </div>
 
@@ -102,22 +129,22 @@ export default function ContactFormModal({
         </Button>
         <Button 
           onClick={handleContactSubmit} 
-          disabled={loading}
-          className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white transition-all duration-200 hover:scale-105 shadow-lg"
+          disabled={loading || !contactForm.nombre || !contactForm.email || !contactForm.telefono}
+          className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white transition-all duration-200 hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? "📤 Enviando..." : "🚀 Enviar consulta"}
         </Button>
       </div>
 
       {status && (
-        <div className={`mt-6 p-4 rounded-lg border ${
-          status.includes("éxito") 
+        <div className={`mt-6 p-4 rounded-lg border animate-fade-in ${
+          isSuccess
             ? "bg-green-50 border-green-200 text-green-800" 
             : "bg-red-50 border-red-200 text-red-800"
         }`}>
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              {status.includes("éxito") ? (
+              {isSuccess ? (
                 <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
@@ -128,7 +155,9 @@ export default function ContactFormModal({
               )}
             </div>
             <div className="ml-3">
-              <p className="text-sm font-medium">{status}</p>
+              <p className="text-sm font-medium flex items-center gap-2">
+                {isSuccess ? "✅" : "❌"} {status}
+              </p>
             </div>
           </div>
         </div>

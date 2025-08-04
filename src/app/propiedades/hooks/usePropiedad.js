@@ -125,14 +125,47 @@ export function usePropiedad() {
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
+
+    // Validación básica
+    if (!contactForm.nombre.trim()) {
+      setStatus("❌ El nombre es obligatorio");
+      return;
+    }
+    if (!contactForm.email.trim()) {
+      setStatus("❌ El email es obligatorio");
+      return;
+    }
+    if (!contactForm.telefono.trim()) {
+      setStatus("❌ El teléfono es obligatorio");
+      return;
+    }
+
+    // Validación de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(contactForm.email)) {
+      setStatus("❌ Por favor ingresa un email válido");
+      return;
+    }
+
     setLoading(true);
     setStatus("");
 
     try {
-      // Aquí puedes enviar el formulario de contacto al backend
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      console.log("📤 Enviando formulario de contacto:", {
+        ...contactForm,
+        propiedadId: id,
+        propiedadTitulo: propiedad?.titulo,
+      });
 
-      setStatus("¡Mensaje enviado exitosamente!");
+      // Simulamos el envío (aquí puedes conectar con tu backend)
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
+      // MENSAJE DE ÉXITO CLARO
+      setStatus(
+        "✅ ¡Mensaje enviado exitosamente! Nos contactaremos contigo pronto."
+      );
+
+      // Limpiar formulario
       setContactForm({
         nombre: "",
         email: "",
@@ -140,12 +173,14 @@ export function usePropiedad() {
         mensaje: "",
       });
 
+      // Cerrar modal después de 3 segundos
       setTimeout(() => {
         setShowModal(false);
         setStatus("");
-      }, 2000);
+      }, 3000);
     } catch (error) {
-      setStatus("Error al enviar el mensaje. Intenta nuevamente.");
+      console.error("Error al enviar contacto:", error);
+      setStatus("❌ Error al enviar el mensaje. Por favor intenta nuevamente.");
     } finally {
       setLoading(false);
     }
