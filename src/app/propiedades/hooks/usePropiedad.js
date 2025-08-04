@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Swal from "sweetalert2";
 
@@ -20,43 +20,51 @@ export function usePropiedad() {
     mensaje: "",
   });
 
-  // Cargar la propiedad
   useEffect(() => {
-    const loadPropiedad = async () => {
-      try {
-        const response = await fetch(
-          `https://inmobiliaria-back.onrender.com/api/propiedades/listarPropiedades/${id}`
-        );
-
-        if (!response.ok) {
-          throw new Error("Error al cargar la propiedad");
-        }
-
-        const data = await response.json();
-        console.log("Propiedad cargada:", data); // Debug para ver los nuevos campos
-        setPropiedad(data);
-      } catch (error) {
-        console.error("Error al cargar la propiedad:", error);
-        Swal.fire({
-          title: "Error",
-          text: "No se pudo cargar la propiedad",
-          icon: "error",
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
-
     if (id) {
-      loadPropiedad();
+      fetchPropiedad();
     }
   }, [id]);
 
+  const fetchPropiedad = async () => {
+    setLoading(true);
+    try {
+      const response = await fetch(
+        `https://inmobiliaria-back.onrender.com/api/propiedades/listarPropiedades/${id}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Error al cargar la propiedad");
+      }
+
+      const data = await response.json();
+      console.log("Propiedad cargada:", data);
+      setPropiedad(data);
+    } catch (error) {
+      console.error("Error al cargar la propiedad:", error);
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo cargar la propiedad",
+        icon: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // CORREGIDO: Crear allImages basado en la propiedad
   const allImages = propiedad
     ? [propiedad.imagen, ...(propiedad.imagenes || [])].filter(Boolean)
     : [];
 
-  // Funciones para navegar en el carrusel
+  // FUNCIÓN PARA ABRIR EL MODAL
+  const openImageModal = (index) => {
+    console.log("Abriendo modal con índice:", index);
+    console.log("Imágenes disponibles:", allImages);
+    setCurrentImageIndex(index);
+    setShowImageModal(true);
+  };
+
   const handlePrevImage = () => {
     setCurrentImageIndex((prev) =>
       prev === 0 ? allImages.length - 1 : prev - 1
@@ -69,13 +77,6 @@ export function usePropiedad() {
     );
   };
 
-  // Función para abrir el modal del carrusel al hacer clic en una imagen
-  const openImageModal = (index) => {
-    setCurrentImageIndex(index);
-    setShowImageModal(true);
-  };
-
-  // Funciones para el formulario de contacto
   const handleContactChange = (e) => {
     const { name, value } = e.target;
     setContactForm((prev) => ({

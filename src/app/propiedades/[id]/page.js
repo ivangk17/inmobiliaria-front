@@ -179,11 +179,11 @@ export default function PropiedadPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Columna izquierda - Imágenes */}
           <div className="lg:col-span-2">
-            {/* Imagen principal */}
+            {/* Imagen principal - TAMAÑO REDUCIDO */}
             <div className="relative group mb-6">
               <img
                 alt="Propiedad"
-                className="w-full h-96 md:h-[500px] object-cover rounded-2xl shadow-lg cursor-pointer transition-transform duration-300 group-hover:scale-[1.02]"
+                className="w-full h-72 md:h-80 object-cover rounded-2xl shadow-lg cursor-pointer transition-transform duration-300 group-hover:scale-[1.02]"
                 src={getImageSrc(propiedad.imagen)}
                 onError={(e) => {
                   e.target.src = "/propiedades/casa.png";
@@ -318,27 +318,6 @@ export default function PropiedadPage() {
                 >
                   💬 Contactar Ahora
                 </Button>
-              </div>
-
-              {/* Información adicional */}
-              <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl shadow-lg p-6 text-white">
-                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                  ℹ️ Información
-                </h3>
-                <div className="space-y-2 text-sm">
-                  <p className="flex items-center gap-2">
-                    <span>🏢</span>
-                    <span>Tipo: {propiedad.tipo}</span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span>📅</span>
-                    <span>Publicado recientemente</span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span>✅</span>
-                    <span>Verificado por nuestro equipo</span>
-                  </p>
-                </div>
               </div>
             </div>
           </div>
