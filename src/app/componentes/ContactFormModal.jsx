@@ -24,14 +24,6 @@ export default function ContactFormModal({
 
   const isSuccess = isSuccessMessage(status);
 
-  console.log("🎯 ContactFormModal - Debug:", {
-    isOpen,
-    contactForm,
-    loading,
-    status,
-    isSuccess
-  });
-
   return (
     <Modal isOpen={isOpen} onClose={onClose} closeOnBackdropClick={false}>
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-t-lg -m-6 mb-4">

@@ -10,13 +10,6 @@ export default function ImageModal({
   onPrev,
   onNext,
 }) {
-  console.log("🖼️ ImageModal props:", {
-    isOpen,
-    images,
-    currentIndex,
-    totalImages: images?.length,
-  });
-
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!isOpen) return;
@@ -46,12 +39,10 @@ export default function ImageModal({
   }, [isOpen, onClose, onPrev, onNext]);
 
   if (!isOpen || !images || images.length === 0) {
-    console.log("❌ Modal no se muestra:", { isOpen, images });
     return null;
   }
 
   const currentImage = images[currentIndex];
-  console.log("📸 Imagen actual:", currentImage);
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -113,7 +104,6 @@ export default function ImageModal({
           alt={`Imagen ${currentIndex + 1}`}
           className="max-w-full max-h-full object-contain rounded-lg"
           onError={(e) => {
-            console.error("Error cargando imagen:", currentImage);
             e.target.src = "/propiedades/casa.png";
           }}
         />

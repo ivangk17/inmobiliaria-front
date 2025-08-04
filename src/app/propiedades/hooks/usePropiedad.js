@@ -38,7 +38,6 @@ export function usePropiedad() {
       }
 
       const data = await response.json();
-      console.log("Propiedad cargada:", data);
       setPropiedad(data);
     } catch (error) {
       console.error("Error al cargar la propiedad:", error);
@@ -78,22 +77,11 @@ export function usePropiedad() {
       ].filter(Boolean)
     : [];
 
-  // FUNCIÓN PARA ABRIR EL MODAL CON DEBUG
+  // FUNCIÓN PARA ABRIR EL MODAL
   const openImageModal = (index) => {
-    console.log("🔍 DEBUGGING MODAL:");
-    console.log("Índice clickeado:", index);
-    console.log("Propiedad completa:", propiedad);
-    console.log("Imagen principal:", propiedad?.imagen);
-    console.log("Imágenes adicionales:", propiedad?.imagenes);
-    console.log("AllImages procesadas:", allImages);
-    console.log("URL de imagen en índice", index, ":", allImages[index]);
-
     if (allImages.length > 0 && index >= 0 && index < allImages.length) {
       setCurrentImageIndex(index);
       setShowImageModal(true);
-      console.log("✅ Modal abierto con índice:", index);
-    } else {
-      console.error("❌ Error: Índice inválido o no hay imágenes");
     }
   };
 
@@ -102,7 +90,6 @@ export function usePropiedad() {
       currentImageIndex === 0
         ? allImages.length - 1
         : currentImageIndex - 1;
-    console.log("Imagen anterior:", newIndex);
     setCurrentImageIndex(newIndex);
   };
 
@@ -111,7 +98,6 @@ export function usePropiedad() {
       currentImageIndex === allImages.length - 1
         ? 0
         : currentImageIndex + 1;
-    console.log("Imagen siguiente:", newIndex);
     setCurrentImageIndex(newIndex);
   };
 
@@ -156,12 +142,10 @@ export function usePropiedad() {
         name: contactForm.nombre,
         email: contactForm.email,
         telefono: contactForm.telefono,
-        message: contactForm.mensaje || `Consulta sobre la propiedad: ${propiedad?.titulo || 'Propiedad'} (ID: ${id})`
+        message: contactForm.mensaje || `Consulta sobre la propiedad: ${propiedad?.titulo || 'Propiedad'}`
       };
 
-      console.log("📤 Enviando formulario de contacto al backend:", dataToSend);
-
-      // ENVIAR AL BACKEND REAL
+      // ENVIAR AL BACKEND
       const response = await fetch("https://inmobiliaria-back.onrender.com/api/contacto", {
         method: "POST",
         headers: {
@@ -171,7 +155,6 @@ export function usePropiedad() {
       });
 
       const result = await response.json();
-      console.log("📥 Respuesta del backend:", result);
 
       if (response.ok) {
         // ÉXITO

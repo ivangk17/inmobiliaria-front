@@ -179,13 +179,10 @@ export default function PropiedadPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Columna izquierda - Imágenes */}
           <div className="lg:col-span-2">
-            {/* Imagen principal - ÁREA CLICKEABLE MEJORADA */}
+            {/* Imagen principal */}
             <div
               className="relative group mb-6 cursor-pointer"
-              onClick={() => {
-                console.log("🖱️ Click en contenedor imagen principal");
-                openImageModal(0);
-              }}
+              onClick={() => openImageModal(0)}
             >
               <img
                 alt="Propiedad"
@@ -195,7 +192,6 @@ export default function PropiedadPage() {
                   e.target.src = "/propiedades/casa.png";
                 }}
               />
-              {/* OVERLAY CLICKEABLE */}
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 rounded-2xl flex items-center justify-center">
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50 text-white px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
                   <svg
@@ -220,7 +216,7 @@ export default function PropiedadPage() {
               </div>
             </div>
 
-            {/* Galería de imágenes adicionales - ÁREA CLICKEABLE MEJORADA */}
+            {/* Galería de imágenes adicionales */}
             {propiedad.imagenes && propiedad.imagenes.length > 0 && (
               <div className="mb-8">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
@@ -231,12 +227,7 @@ export default function PropiedadPage() {
                     <div
                       key={index}
                       className="relative group cursor-pointer"
-                      onClick={() => {
-                        console.log(
-                          `🖱️ Click en contenedor imagen adicional ${index + 1}`
-                        );
-                        openImageModal(index + 1);
-                      }}
+                      onClick={() => openImageModal(index + 1)}
                     >
                       <img
                         alt={`Imagen adicional ${index + 1}`}
@@ -246,7 +237,6 @@ export default function PropiedadPage() {
                           e.target.src = "/propiedades/casa.png";
                         }}
                       />
-                      {/* OVERLAY MEJORADO */}
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 rounded-xl flex items-center justify-center">
                         <svg
                           className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg"
@@ -267,10 +257,7 @@ export default function PropiedadPage() {
                   {propiedad.imagenes.length > 8 && (
                     <div
                       className="w-full h-24 md:h-32 bg-gray-100 rounded-xl shadow-md flex items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors"
-                      onClick={() => {
-                        console.log("🖱️ Click en mostrar más imágenes");
-                        openImageModal(9);
-                      }}
+                      onClick={() => openImageModal(9)}
                     >
                       <span className="text-gray-600 font-medium">
                         +{propiedad.imagenes.length - 8}
