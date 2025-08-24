@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Head from "next/head";
 
 // Hooks
 import { useInicio } from "./hooks/useInicio";
@@ -59,6 +60,21 @@ export default function PageInicio() {
 
   return (
     <>
+      {/* HEAD con meta tags mejorados */}
+      <Head>
+        <title>Inicio - Fiore j. Folino Propiedades | Inmobiliaria San Fernando</title>
+        <meta name="description" content="Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires. Más de 20 años de experiencia. Encuentra tu hogar ideal." />
+        <meta name="keywords" content="inmobiliaria, propiedades, venta, alquiler, San Fernando, Buenos Aires, casas, departamentos" />
+        <link rel="canonical" href="https://www.fiorejfolinopropiedades.ar/inicio" />
+        <meta property="og:title" content="Fiore j. Folino Propiedades - Inmobiliaria San Fernando" />
+        <meta property="og:description" content="Encuentra tu hogar ideal en San Fernando, Buenos Aires. Más de 20 años de experiencia en el mercado inmobiliario." />
+        <meta property="og:url" content="https://www.fiorejfolinopropiedades.ar/inicio" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Fiore j. Folino Propiedades - Inmobiliaria San Fernando" />
+        <meta name="twitter:description" content="Encuentra tu hogar ideal en San Fernando, Buenos Aires." />
+      </Head>
+
       {/* Schema.org JSON-LD para SEO */}
       <script
         type="application/ld+json"
@@ -68,7 +84,7 @@ export default function PageInicio() {
             "@type": "RealEstateAgent",
             "name": "Fiore j. Folino Propiedades",
             "description": "Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires",
-            "url": "https://www.fiorejfolinopropiedades.ar/",
+            "url": "https://www.fiorejfolinopropiedades.ar/inicio",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Constitución 1100",
@@ -357,12 +373,12 @@ export default function PageInicio() {
               </div>
             </div>
             
-              <Link 
-      href="/contacto" 
-      className="inline-block text-lg px-8 py-4 bg-white text-blue-600 hover:bg-gray-100 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all"
-    >
-      💬 Consulta Gratuita Ahora
-    </Link>
+            <Link 
+              href="/contacto" 
+              className="inline-block text-lg px-8 py-4 bg-white text-blue-600 hover:bg-gray-100 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all"
+            >
+              💬 Consulta Gratuita Ahora
+            </Link>
           </div>
         </section>
 

@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Head from "next/head"; 
 
 // Hooks
 import { useContacto } from "./hooks/useContacto";
 
 // Componentes
-import SectionHeader from "@/app/componentes/SectionHeader.jsx";
 import FormField from "@/app/componentes/FormField.jsx";
 import Button from "@/app/componentes/Button.jsx";
 import ContactInfo from "@/app/componentes/ContactInfo.jsx";
@@ -16,6 +16,21 @@ export default function ContactoPage() {
 
   return (
     <>
+      {/* HEAD con meta tags mejorados - AGREGAR ESTA SECCIÓN */}
+      <Head>
+        <title>Contacto - Fiore j. Folino Propiedades | Inmobiliaria San Fernando</title>
+        <meta name="description" content="Contacta con Fiore j. Folino Propiedades, tu inmobiliaria de confianza en San Fernando, Buenos Aires. Teléfono: 4746-2042. Consulta gratuita." />
+        <meta name="keywords" content="contacto, inmobiliaria, San Fernando, consulta gratuita, propiedades, Buenos Aires" />
+        <link rel="canonical" href="https://www.fiorejfolinopropiedades.ar/contacto" />
+        <meta property="og:title" content="Contacto - Fiore j. Folino Propiedades" />
+        <meta property="og:description" content="Contacta con nuestra inmobiliaria en San Fernando. Consulta gratuita y asesoramiento personalizado." />
+        <meta property="og:url" content="https://www.fiorejfolinopropiedades.ar/contacto" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Contacto - Fiore j. Folino Propiedades" />
+        <meta name="twitter:description" content="Contacta con nuestra inmobiliaria en San Fernando." />
+      </Head>
+
       {/* Schema.org JSON-LD para SEO */}
       <script
         type="application/ld+json"
@@ -151,13 +166,13 @@ export default function ContactoPage() {
           </div>
         </section>
 
-        {/* Main Contact Section - CON EL FORMULARIO COMPLETO */}
+        {/* Main Contact Section */}
         <section className="py-16 bg-gray-50" itemScope itemType="https://schema.org/ContactPoint">
           <div className="container px-5 mx-auto flex sm:flex-nowrap flex-wrap">
             {/* Sección del Mapa y Datos de Contacto */}
             <ContactInfo />
 
-            {/* Formulario de Contacto - AQUÍ ESTÁ TU FORMULARIO */}
+            {/* Formulario de Contacto */}
             <div className="lg:w-2/5 md:w-1/2 bg-white flex flex-col md:ml-auto w-full md:py-8 px-8 mt-8 md:mt-0 rounded-xl shadow-xl">
               <div className="mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">
