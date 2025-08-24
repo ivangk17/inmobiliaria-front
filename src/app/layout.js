@@ -15,8 +15,31 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Fiore j. Folino propiedades",
-  description: "Encuentra las mejores propiedades para comprar o alquilar",
+  title: "Fiore j. Folino Propiedades | Inmobiliaria San Fernando",
+  description: "Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires. Más de 20 años de experiencia.",
+  keywords: "inmobiliaria, propiedades, venta, alquiler, San Fernando, Buenos Aires, casas, departamentos",
+  authors: [{ name: "Fiore j. Folino Propiedades" }],
+  creator: "Fiore j. Folino Propiedades",
+  publisher: "Fiore j. Folino Propiedades",
+  openGraph: {
+    title: "Fiore j. Folino Propiedades | Inmobiliaria San Fernando",
+    description: "Encuentra las mejores propiedades para comprar o alquilar en San Fernando, Buenos Aires",
+    url: "https://www.fiorejfolinopropiedades.ar",
+    siteName: "Fiore j. Folino Propiedades",
+    locale: "es_AR",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -31,6 +54,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
+      <head>
+        <link rel="canonical" href="https://www.fiorejfolinopropiedades.ar" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#2563eb" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased light bg-gray-100`}>
         <AuthProvider>
           <Header /> 
