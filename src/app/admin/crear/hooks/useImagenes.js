@@ -64,9 +64,8 @@ export const useImagenes = () => {
     const file = e.target.files[0]; // Solo tomamos la primera imagen (ya que no usamos multiple)
     if (!file) return; // Si no se selecciona ninguna imagen, salimos
 
-    // Verificar el límite de 5 imágenes
-    if (imagenesAdicionales.length >= 5) {
-      setError("No puedes subir más de 5 imágenes adicionales");
+    if (imagenesAdicionales.length >= 10) {
+      setError("No puedes subir más de 10 imágenes adicionales");
       return;
     }
 
