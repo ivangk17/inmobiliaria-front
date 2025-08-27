@@ -185,8 +185,8 @@ export const useEditarPropiedad = () => {
           return `La imagen adicional ${i + 1} no debe exceder 5MB`;
         }
       }
-      if (imagenesAdicionales.length > 5) {
-        return "No puedes subir más de 5 imágenes adicionales";
+      if (imagenesAdicionales.length > 20) {
+        return "No puedes subir más de 20 imágenes adicionales";
       }
     }
 

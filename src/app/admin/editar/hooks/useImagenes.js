@@ -80,8 +80,8 @@ export const useImagenes = ({
     const file = e.target.files[0];
     if (!file) return;
 
-    if (imagenesAdicionales.length >= 10) {
-      setError("No puedes subir más de 10 imágenes adicionales");
+    if (imagenesAdicionales.length >= 20) {
+      setError("No puedes subir más de 20 imágenes adicionales");
       return;
     }
 
