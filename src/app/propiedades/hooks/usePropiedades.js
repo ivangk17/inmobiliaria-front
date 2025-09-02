@@ -69,7 +69,10 @@ export const usePropiedades = (filters) => {
 
         const data = await fetchPropiedades(apiFilters);
         let sortedData = [...data];
+
+        // NUEVO: Ordenamiento por defecto por tipo
         if (filters.sortBy) {
+          // Si hay filtro de ordenamiento específico, usarlo
           const [field, order] = filters.sortBy.split("-");
           sortedData.sort((a, b) => {
             if (field === "title") {
@@ -78,16 +81,40 @@ export const usePropiedades = (filters) => {
                 : b.titulo.localeCompare(a.titulo);
             }
             if (field === "price") {
-              // Cambiado de superficie a precio
-              const priceA = a.precio || 0; // Si precio es null, usar 0 para ordenar
+              const priceA = a.precio || 0;
               const priceB = b.precio || 0;
               return order === "asc"
                 ? priceA - priceB
                 : priceB - priceA;
             }
+            if (field === "type") {
+              const tipoA = a.tipo || '';
+              const tipoB = b.tipo || '';
+              return order === "asc"
+                ? tipoA.localeCompare(tipoB)
+                : tipoB.localeCompare(tipoA);
+            }
             return 0;
           });
+        } else {
+          // ORDENAMIENTO POR DEFECTO: Por tipo alfabéticamente
+          sortedData.sort((a, b) => {
+            const tipoA = a.tipo || '';
+            const tipoB = b.tipo || '';
+            
+            // Primero ordenar por tipo
+            const tipoComparison = tipoA.localeCompare(tipoB);
+            if (tipoComparison !== 0) {
+              return tipoComparison;
+            }
+            
+            // Si son del mismo tipo, ordenar por precio (menor a mayor)
+            const priceA = a.precio || 0;
+            const priceB = b.precio || 0;
+            return priceA - priceB;
+          });
         }
+
         setPropiedades(sortedData);
       } catch (error) {
         console.error("Error al cargar propiedades:", error);
