@@ -63,11 +63,11 @@ export default function PageInicio() {
       {/* HEAD con meta tags mejorados */}
       <Head>
         <title>Inicio - Fiore j. Folino Propiedades | Inmobiliaria San Fernando</title>
-        <meta name="description" content="Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires. Más de 20 años de experiencia. Encuentra tu hogar ideal." />
+        <meta name="description" content="Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires. Más de 50 años de experiencia. Encuentra tu hogar ideal." />
         <meta name="keywords" content="inmobiliaria, propiedades, venta, alquiler, San Fernando, Buenos Aires, casas, departamentos" />
         <link rel="canonical" href="https://www.fiorejfolinopropiedades.ar/inicio" />
         <meta property="og:title" content="Fiore j. Folino Propiedades - Inmobiliaria San Fernando" />
-        <meta property="og:description" content="Encuentra tu hogar ideal en San Fernando, Buenos Aires. Más de 20 años de experiencia en el mercado inmobiliario." />
+        <meta property="og:description" content="Encuentra tu hogar ideal en San Fernando, Buenos Aires. Más de 50 años de experiencia en el mercado inmobiliario." />
         <meta property="og:url" content="https://www.fiorejfolinopropiedades.ar/inicio" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -118,7 +118,7 @@ export default function PageInicio() {
                 itemProp="description"
               >
                 Especialistas en <strong>venta y alquiler de propiedades</strong> en Buenos Aires. 
-                Más de 20 años ayudando a familias a encontrar su hogar perfecto.
+                Más de 50 años ayudando a familias a encontrar su hogar perfecto.
               </p>
               
               {/* Call to Action destacado */}
@@ -296,12 +296,12 @@ export default function PageInicio() {
               </h2>
               <div itemProp="description">
                 <p className="mb-6 text-lg leading-relaxed text-gray-700">
-                  Con más de <strong>20 años de experiencia</strong> en el mercado inmobiliario de Buenos Aires, 
+                  Con más de <strong>50 años de experiencia</strong> en el mercado inmobiliario de Buenos Aires, 
                   nos especializamos en conectar a familias con su hogar ideal.
                 </p>
                 <ul className="mb-8 text-gray-700 space-y-2">
                   <li className="flex items-center">
-                    ✅ <span className="ml-2">Más de 20 años de experiencia</span>
+                    ✅ <span className="ml-2">Más de 50 años de experiencia</span>
                   </li>
                   <li className="flex items-center">
                     ✅ <span className="ml-2">Especialistas en Buenos Aires</span>

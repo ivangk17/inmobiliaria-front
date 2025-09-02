@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Fiore j. Folino Propiedades | Inmobiliaria San Fernando",
-  description: "Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires. Más de 20 años de experiencia.",
+  description: "Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires. Más de 50 años de experiencia.",
   keywords: "inmobiliaria, propiedades, venta, alquiler, San Fernando, Buenos Aires, casas, departamentos",
   authors: [{ name: "Fiore j. Folino Propiedades" }],
   creator: "Fiore j. Folino Propiedades",

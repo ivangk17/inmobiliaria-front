@@ -5,11 +5,11 @@ import PropiedadesContent from "./PropiedadesContent";
 // Metadatos para SEO
 export const metadata = {
   title: "Propiedades en Venta y Alquiler San Fernando - Fiore j. Folino | Inmobiliaria Buenos Aires",
-  description: "🏠 Descubre casas, departamentos y locales en San Fernando, Buenos Aires. +20 años de experiencia inmobiliaria. Propiedades verificadas. Consulta gratuita 📞 4746-2042",
+  description: "🏠 Descubre casas, departamentos y locales en San Fernando, Buenos Aires. +50 años de experiencia inmobiliaria. Propiedades verificadas. Consulta gratuita 📞 4746-2042",
   keywords: "propiedades San Fernando, casas venta San Fernando, departamentos alquiler Buenos Aires, terrenos venta, inmobiliaria San Fernando, Fiore Folino propiedades",
   openGraph: {
     title: "Propiedades en San Fernando - Fiore j. Folino Inmobiliaria",
-    description: "Encuentra tu hogar ideal en San Fernando, Buenos Aires. Más de 20 años conectando familias con su casa soñada.",
+    description: "Encuentra tu hogar ideal en San Fernando, Buenos Aires. Más de 50 años conectando familias con su casa soñada.",
     url: "https://www.fiorejfolinopropiedades.ar/propiedades",
     siteName: "Fiore j. Folino Propiedades",
     type: "website"

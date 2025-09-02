@@ -78,7 +78,7 @@ export default function ContactoPage() {
               itemProp="description"
             >
               Tu inmobiliaria de confianza en <strong>San Fernando, Buenos Aires</strong>. 
-              Más de 20 años ayudando a familias a encontrar su hogar ideal. 
+              Más de 50 años ayudando a familias a encontrar su hogar ideal. 
               <strong>Consulta gratuita</strong> y asesoramiento personalizado.
             </p>
             
@@ -254,7 +254,7 @@ export default function ContactoPage() {
               🏠 ¿Buscas Tu Hogar Ideal en Buenos Aires?
             </h2>
             <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Con más de 20 años de experiencia, somos expertos en el mercado inmobiliario de San Fernando y alrededores
+              Con más de 50 años de experiencia, somos expertos en el mercado inmobiliario de San Fernando y alrededores
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

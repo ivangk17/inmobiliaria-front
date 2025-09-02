@@ -27,7 +27,7 @@ export default function Footer() {
               </div>
               <p className="text-gray-300 text-sm leading-relaxed" itemProp="description">
                 <strong itemProp="name">Fiore j. Folino Propiedades</strong> - Tu inmobiliaria de confianza en San Fernando, Buenos Aires. 
-                Más de 20 años conectando familias con su hogar ideal.
+                Más de 50 años conectando familias con su hogar ideal.
               </p>
             </div>
 
