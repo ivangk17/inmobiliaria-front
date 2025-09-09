@@ -109,6 +109,48 @@ export function usePropiedad() {
     }));
   };
 
+  // NUEVA FUNCIÓN: Construir mensaje completo (agregar después de handleContactChange)
+  const construirMensajeCompleto = () => {
+    const mensajeUsuario = contactForm.mensaje?.trim();
+
+    // Información de la propiedad
+    let mensajePropiedad = `🏠 CONSULTA SOBRE PROPIEDAD:
+📍 ${propiedad?.titulo || "Propiedad sin título"}
+💰 Precio: ${obtenerPrecioFormateado()}
+📋 Tipo: ${propiedad?.tipo || "No especificado"}
+🌍 Ubicación: ${propiedad?.ubicacion || "No especificada"}
+🔗 ID: ${propiedad?.id || propiedad?._id || "No disponible"}
+
+---`;
+
+    // Combinar con mensaje del usuario
+    if (mensajeUsuario) {
+      return `${mensajePropiedad}
+
+💬 MENSAJE DEL CLIENTE:
+${mensajeUsuario}`;
+    } else {
+      return `${mensajePropiedad}
+
+💬 El cliente está interesado en esta propiedad y solicita más información.`;
+    }
+  };
+
+  // FUNCIÓN AUXILIAR: Obtener precio formateado
+  const obtenerPrecioFormateado = () => {
+    if (propiedad?.precioARG && propiedad?.precioDOL) {
+      return `$${propiedad.precioARG.toLocaleString()} ARS / U$S ${propiedad.precioDOL.toLocaleString()}`;
+    } else if (propiedad?.precioARG) {
+      return `$${propiedad.precioARG.toLocaleString()} ARS`;
+    } else if (propiedad?.precioDOL) {
+      return `U$S ${propiedad.precioDOL.toLocaleString()}`;
+    } else if (propiedad?.precio) {
+      return `$${propiedad.precio.toLocaleString()}`;
+    } else {
+      return "Consultar";
+    }
+  };
+
   const handleContactSubmit = async (e) => {
     e.preventDefault();
 
@@ -142,24 +184,29 @@ export function usePropiedad() {
         name: contactForm.nombre,
         email: contactForm.email,
         telefono: contactForm.telefono,
-        message: contactForm.mensaje || `Consulta sobre la propiedad: ${propiedad?.titulo || 'Propiedad'}`
+        message: construirMensajeCompleto(),
       };
 
       // ENVIAR AL BACKEND
-      const response = await fetch("https://inmobiliaria-back.onrender.com/api/contacto", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(dataToSend),
-      });
+      const response = await fetch(
+        "https://inmobiliaria-back.onrender.com/api/contacto",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(dataToSend),
+        }
+      );
 
       const result = await response.json();
 
       if (response.ok) {
         // ÉXITO
-        setStatus("✅ ¡Mensaje enviado exitosamente! Nos contactaremos contigo pronto.");
-        
+        setStatus(
+          "✅ ¡Mensaje enviado exitosamente! Nos contactaremos contigo pronto."
+        );
+
         // Limpiar formulario
         setContactForm({
           nombre: "",
@@ -167,7 +214,7 @@ export function usePropiedad() {
           telefono: "",
           mensaje: "",
         });
-        
+
         // Cerrar modal después de 3 segundos
         setTimeout(() => {
           setShowModal(false);
@@ -179,8 +226,8 @@ export function usePropiedad() {
       }
     } catch (error) {
       console.error("Error al enviar contacto:", error);
-      
-      if (error.name === 'TypeError' && error.message.includes('fetch')) {
+
+      if (error.name === "TypeError" && error.message.includes("fetch")) {
         setStatus("❌ Error de conexión. Verifica tu conexión a internet.");
       } else {
         setStatus("❌ Error al enviar el mensaje. Por favor intenta nuevamente.");

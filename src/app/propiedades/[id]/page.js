@@ -363,6 +363,7 @@ export default function PropiedadPage() {
         handleContactSubmit={handleContactSubmit}
         loading={loading}
         status={status}
+        propiedad={propiedad} // ← AGREGAR ESTA LÍNEA
       />
     </div>
   );

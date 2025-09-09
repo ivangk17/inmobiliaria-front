@@ -10,6 +10,7 @@ export default function ContactFormModal({
   handleContactSubmit,
   loading,
   status,
+  propiedad, // ← AGREGAR ESTA PROP
 }) {
   // Función para detectar si es un mensaje de éxito
   const isSuccessMessage = (message) => {
@@ -32,6 +33,20 @@ export default function ContactFormModal({
             <h2 className="text-2xl font-bold text-gray-900 mb-2">
               🏠 ¡Estás interesado en esta propiedad!
             </h2>
+            {/* AGREGAR: Mostrar info de la propiedad */}
+            {propiedad && (
+              <div className="bg-white p-3 rounded-lg border border-blue-200 mb-2">
+                <p className="text-sm font-semibold text-blue-800">
+                  📍 {propiedad.titulo}
+                </p>
+                <p className="text-xs text-blue-600">
+                  💰 {propiedad.precioARG ? `$${propiedad.precioARG.toLocaleString()} ARS` : 
+                       propiedad.precioDOL ? `U$S ${propiedad.precioDOL.toLocaleString()}` :
+                       propiedad.precio ? `$${propiedad.precio.toLocaleString()}` : 'Consultar'} | 
+                  📋 {propiedad.tipo}
+                </p>
+              </div>
+            )}
             <p className="text-gray-600">
               Completa tus datos y nos pondremos en contacto contigo lo antes posible
             </p>
