@@ -23,7 +23,10 @@ export const useFiltros = () => {
       tipo: searchParams.get("tipo") ? searchParams.get("tipo").split(",") : [],
       habitaciones: searchParams.get("habitaciones") ? searchParams.get("habitaciones").split(",") : [],
       banos: searchParams.get("banos") ? searchParams.get("banos").split(",") : [],
-  tipoOperacion: searchParams.get("tipoOperacion") ? searchParams.get("tipoOperacion").split(",") : [],
+      // Compatibilidad: preferir tipoOperacion, si no existe mapear desde enVenta (legacy)
+      tipoOperacion: (searchParams.get("tipoOperacion")
+        ? searchParams.get("tipoOperacion").split(",")
+        : (searchParams.get("enVenta") ? searchParams.get("enVenta").split(",").map(v => v === 'true' ? 'venta' : 'alquiler') : [])),
       superficieMin: searchParams.get("superficieMin") || "",
       superficieMax: searchParams.get("superficieMax") || "",
       sortBy: searchParams.get("sortBy") || "",

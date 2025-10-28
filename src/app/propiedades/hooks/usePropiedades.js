@@ -47,6 +47,14 @@ export const usePropiedades = (filters) => {
 
         if (filters.tipoOperacion && filters.tipoOperacion.length > 0) {
           apiFilters.tipoOperacion = filters.tipoOperacion.join(",");
+          // Compatibilidad con propiedades antiguas que usan enVenta boolean
+          // Si hay selecciones que correspondan a 'venta' o 'alquiler', enviar también enVenta (true/false)
+          const enVentaVals = filters.tipoOperacion
+            .filter(t => t === 'venta' || t === 'alquiler')
+            .map(t => (t === 'venta' ? 'true' : 'false'));
+          if (enVentaVals.length > 0) {
+            apiFilters.enVenta = enVentaVals.join(",");
+          }
         }
 
         if (filters.superficieMin) {

@@ -114,9 +114,15 @@ export default function PropertyCard({
               <p className="line-clamp-1">📏 {propiedad.superficie} m²</p>
             )}
             <p className="line-clamp-1">
-              {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'venta' && "💰 En venta"}
-              {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'alquiler' && "🏠 En alquiler"}
-              {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'fondo_comercio' && "🏬 Fondo de Comercio"}
+              {/* Mostrar según tipoOperacion si existe, si no usar el legacy enVenta boolean */}
+              {propiedad.tipoOperacion ? (
+                propiedad.tipoOperacion.toLowerCase() === 'venta' ? '💰 En venta' :
+                propiedad.tipoOperacion.toLowerCase() === 'alquiler' ? '🏠 En alquiler' :
+                propiedad.tipoOperacion.toLowerCase() === 'fondo_comercio' ? '🏬 Fondo de Comercio' : null
+              ) : (
+                // Legacy fallback
+                propiedad.enVenta !== undefined ? (propiedad.enVenta ? '💰 En venta' : '🏠 En alquiler') : null
+              )}
             </p>
             <p className="line-clamp-1">📍 {propiedad.ubicacion}</p>
           </div>

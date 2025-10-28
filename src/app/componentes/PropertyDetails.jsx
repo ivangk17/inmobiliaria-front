@@ -160,9 +160,13 @@ export default function PropertyDetails({ propiedad, activeTab, setActiveTab }) 
                   <div>
                     <p className="text-sm text-gray-500">Operación</p>
                     <p className="font-medium">
-                      {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'venta' && "En venta"}
-                      {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'alquiler' && "En alquiler"}
-                      {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'fondo_comercio' && "Fondo de Comercio"}
+                      {propiedad.tipoOperacion ? (
+                        propiedad.tipoOperacion.toLowerCase() === 'venta' ? 'En venta' :
+                        propiedad.tipoOperacion.toLowerCase() === 'alquiler' ? 'En alquiler' :
+                        propiedad.tipoOperacion.toLowerCase() === 'fondo_comercio' ? 'Fondo de Comercio' : null
+                      ) : (
+                        propiedad.enVenta !== undefined ? (propiedad.enVenta ? 'En venta' : 'En alquiler') : null
+                      )}
                     </p>
                   </div>
               </div>

@@ -38,7 +38,7 @@ export const useEditarPropiedad = () => {
           garage: data.garage || false,
           superficie: data.superficie !== undefined ? data.superficie.toString() : "",
           ubicacion: data.ubicacion || "",
-          tipoOperacion: data.tipoOperacion !== undefined ? String(data.tipoOperacion) : "venta",
+          tipoOperacion: data.tipoOperacion !== undefined ? String(data.tipoOperacion) : (data.enVenta !== undefined ? (data.enVenta ? 'venta' : 'alquiler') : 'venta'),
           descripcion: data.descripcion || "",
           destacada: data.destacada || false,
           // NUEVOS CAMPOS DE PRECIO

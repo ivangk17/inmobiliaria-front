@@ -143,14 +143,19 @@ export default function PropiedadPage() {
           <div className="flex items-center gap-3 mb-4">
             <span
               className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                propiedad.tipoOperacion && String(propiedad.tipoOperacion).toLowerCase() === 'venta'
+                (propiedad.tipoOperacion && String(propiedad.tipoOperacion).toLowerCase() === 'venta') || propiedad.enVenta === true
                   ? "bg-green-100 text-green-800"
                   : "bg-blue-100 text-blue-800"
               }`}
             >
-              {propiedad.tipoOperacion && String(propiedad.tipoOperacion).toLowerCase() === 'venta' && "🏷️ En Venta"}
-              {propiedad.tipoOperacion && String(propiedad.tipoOperacion).toLowerCase() === 'alquiler' && "🏠 En Alquiler"}
-              {propiedad.tipoOperacion && String(propiedad.tipoOperacion).toLowerCase() === 'fondo_comercio' && "🏬 Fondo de Comercio"}
+              {propiedad.tipoOperacion ? (
+                String(propiedad.tipoOperacion).toLowerCase() === 'venta' ? '🏷️ En Venta' :
+                String(propiedad.tipoOperacion).toLowerCase() === 'alquiler' ? '🏠 En Alquiler' :
+                String(propiedad.tipoOperacion).toLowerCase() === 'fondo_comercio' ? '🏬 Fondo de Comercio' : null
+              ) : (
+                // Legacy fallback
+                propiedad.enVenta !== undefined ? (propiedad.enVenta ? '🏷️ En Venta' : '🏠 En Alquiler') : null
+              )}
             </span>
             {propiedad.destacada && (
               <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">

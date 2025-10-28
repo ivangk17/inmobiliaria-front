@@ -88,7 +88,14 @@ export default function PropiedadesContent() {
     if (filters.tipo) params.set("tipo", filters.tipo);
     if (filters.habitaciones.length > 0) params.set("habitaciones", filters.habitaciones.join(","));
     if (filters.banos.length > 0) params.set("banos", filters.banos.join(","));
-  if (filters.tipoOperacion && filters.tipoOperacion.length > 0) params.set("tipoOperacion", filters.tipoOperacion.join(","));
+    if (filters.tipoOperacion && filters.tipoOperacion.length > 0) {
+      params.set("tipoOperacion", filters.tipoOperacion.join(","));
+      // Compatibilidad con URLs antiguas: añadir enVenta cuando corresponda
+      const enVentaVals = filters.tipoOperacion
+        .filter(t => t === 'venta' || t === 'alquiler')
+        .map(t => (t === 'venta' ? 'true' : 'false'));
+      if (enVentaVals.length > 0) params.set("enVenta", enVentaVals.join(","));
+    }
     if (filters.superficieMin) params.set("superficieMin", filters.superficieMin);
     if (filters.superficieMax) params.set("superficieMax", filters.superficieMax);
     if (filters.ubicacion) params.set("ubicacion", filters.ubicacion);
