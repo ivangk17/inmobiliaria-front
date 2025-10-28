@@ -9,7 +9,7 @@ export const useFiltros = () => {
     tipo: "",
     habitaciones: [],
     banos: [],
-    enVenta: [],
+    tipoOperacion: [],
     superficieMin: "",
     superficieMax: "",
     ubicacion: "",
@@ -23,7 +23,7 @@ export const useFiltros = () => {
       tipo: searchParams.get("tipo") || "",
       habitaciones: searchParams.get("habitaciones")?.split(",") || [],
       banos: searchParams.get("banos")?.split(",") || [],
-      enVenta: searchParams.get("enVenta")?.split(",") || [],
+  tipoOperacion: searchParams.get("tipoOperacion")?.split(",") || [],
       superficieMin: searchParams.get("superficieMin") || "",
       superficieMax: searchParams.get("superficieMax") || "",
       ubicacion: searchParams.get("ubicacion") || "",
@@ -67,18 +67,18 @@ export const useFiltros = () => {
     });
   };
 
-  const handleEnVentaChange = (valor) => {
+  const handleTipoOperacionChange = (valor) => {
     setFilters((prev) => {
-      const enVenta = Array.isArray(prev.enVenta) ? [...prev.enVenta] : [];
-      const index = enVenta.indexOf(valor);
-      
+      const tipoOperacion = Array.isArray(prev.tipoOperacion) ? [...prev.tipoOperacion] : [];
+      const index = tipoOperacion.indexOf(valor);
+
       if (index > -1) {
-        enVenta.splice(index, 1); // Remover si ya existe
+        tipoOperacion.splice(index, 1); // Remover si ya existe
       } else {
-        enVenta.push(valor); // Agregar si no existe
+        tipoOperacion.push(valor); // Agregar si no existe
       }
-      
-      return { ...prev, enVenta };
+
+      return { ...prev, tipoOperacion };
     });
   };
 
@@ -112,7 +112,7 @@ export const useFiltros = () => {
       tipo: "",
       habitaciones: [],
       banos: [],
-      enVenta: [],
+      tipoOperacion: [],
       superficieMin: "",
       superficieMax: "",
       ubicacion: "",
@@ -127,7 +127,7 @@ export const useFiltros = () => {
     handleTipoChange,
     handleHabitacionesChange,
     handleBanosChange,
-    handleEnVentaChange,
+  handleTipoOperacionChange,
     handleUbicacionChange,
     handleSuperficieMinChange,
     handleSuperficieMaxChange,

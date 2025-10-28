@@ -155,7 +155,7 @@ export default function FiltersSection({
                 <input
                   type="checkbox"
                   className="size-5 rounded border-gray-300"
-                  checked={filters.enVenta.includes(value)}
+                  checked={(filters.tipoOperacion || []).includes(value)}
                   onChange={() => handleEnVentaChange(value)}
                 />
                 <span className="text-sm font-medium text-gray-700">{label}</span>

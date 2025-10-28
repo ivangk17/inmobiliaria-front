@@ -45,8 +45,8 @@ export const usePropiedades = (filters) => {
           }
         }
 
-        if (filters.enVenta.length > 0) {
-          apiFilters.enVenta = filters.enVenta.join(",");
+        if (filters.tipoOperacion && filters.tipoOperacion.length > 0) {
+          apiFilters.tipoOperacion = filters.tipoOperacion.join(",");
         }
 
         if (filters.superficieMin) {

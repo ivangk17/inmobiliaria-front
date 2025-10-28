@@ -7,7 +7,7 @@ const initialFilters = {
   tipo: [],
   habitaciones: [],
   banos: [],
-  enVenta: [],
+  tipoOperacion: [],
   superficieMin: "",
   superficieMax: "",
   sortBy: "",
@@ -23,7 +23,7 @@ export const useFiltros = () => {
       tipo: searchParams.get("tipo") ? searchParams.get("tipo").split(",") : [],
       habitaciones: searchParams.get("habitaciones") ? searchParams.get("habitaciones").split(",") : [],
       banos: searchParams.get("banos") ? searchParams.get("banos").split(",") : [],
-      enVenta: searchParams.get("enVenta") ? searchParams.get("enVenta").split(",") : [],
+  tipoOperacion: searchParams.get("tipoOperacion") ? searchParams.get("tipoOperacion").split(",") : [],
       superficieMin: searchParams.get("superficieMin") || "",
       superficieMax: searchParams.get("superficieMax") || "",
       sortBy: searchParams.get("sortBy") || "",
@@ -60,12 +60,12 @@ export const useFiltros = () => {
     });
   }, []);
 
-  const handleEnVentaChange = useCallback((enVenta) => {
+  const handleTipoOperacionChange = useCallback((operacion) => {
     setFilters((prev) => {
-      const newEnVenta = prev.enVenta.includes(enVenta)
-        ? prev.enVenta.filter((e) => e !== enVenta)
-        : [...prev.enVenta, enVenta];
-      return { ...prev, enVenta: newEnVenta };
+      const newOperaciones = prev.tipoOperacion.includes(operacion)
+        ? prev.tipoOperacion.filter((e) => e !== operacion)
+        : [...prev.tipoOperacion, operacion];
+      return { ...prev, tipoOperacion: newOperaciones };
     });
   }, []);
 
@@ -99,7 +99,7 @@ export const useFiltros = () => {
     handleTipoChange,
     handleHabitacionesChange,
     handleBanosChange,
-    handleEnVentaChange,
+    handleTipoOperacionChange,
     handleUbicacionChange,
     handleSuperficieMinChange,
     handleSuperficieMaxChange,

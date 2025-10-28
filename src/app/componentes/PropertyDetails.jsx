@@ -155,14 +155,16 @@ export default function PropertyDetails({ propiedad, activeTab, setActiveTab }) 
               </div>
               <div className="flex items-center">
                 <span className="text-2xl mr-2">
-                  {propiedad.enVenta ? "💰" : "🏠"}
-                </span>
-                <div>
-                  <p className="text-sm text-gray-500">Operación</p>
-                  <p className="font-medium">
-                    {propiedad.enVenta ? "En venta" : "En alquiler"}
-                  </p>
-                </div>
+                    {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'venta' ? "💰" : propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'alquiler' ? "🏠" : "🏬"}
+                  </span>
+                  <div>
+                    <p className="text-sm text-gray-500">Operación</p>
+                    <p className="font-medium">
+                      {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'venta' && "En venta"}
+                      {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'alquiler' && "En alquiler"}
+                      {propiedad.tipoOperacion && propiedad.tipoOperacion.toLowerCase() === 'fondo_comercio' && "Fondo de Comercio"}
+                    </p>
+                  </div>
               </div>
             </div>
           </div>

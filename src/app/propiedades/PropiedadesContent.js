@@ -26,7 +26,7 @@ const url = "https://inmobiliaria-back.onrender.com/";
 
 export default function PropiedadesContent() {
   const { token } = useAuth();
-  const { filters, setFilters, handleTipoChange, handleHabitacionesChange, handleBanosChange, handleEnVentaChange, handleUbicacionChange, handleSuperficieMinChange, handleSuperficieMaxChange, handlePrecioMinChange, handlePrecioMaxChange, clearFilters } = useFiltros();
+  const { filters, setFilters, handleTipoChange, handleHabitacionesChange, handleBanosChange, handleTipoOperacionChange, handleUbicacionChange, handleSuperficieMinChange, handleSuperficieMaxChange, handlePrecioMinChange, handlePrecioMaxChange, clearFilters } = useFiltros();
   const { propiedades, setPropiedades, loading, error } = usePropiedades(filters);
   const { currentImageIndices, handleNextImage, handlePrevImage } = useCarrusel(propiedades);
   const { showFilters, setShowFilters } = useModals();
@@ -88,7 +88,7 @@ export default function PropiedadesContent() {
     if (filters.tipo) params.set("tipo", filters.tipo);
     if (filters.habitaciones.length > 0) params.set("habitaciones", filters.habitaciones.join(","));
     if (filters.banos.length > 0) params.set("banos", filters.banos.join(","));
-    if (filters.enVenta.length > 0) params.set("enVenta", filters.enVenta.join(","));
+  if (filters.tipoOperacion && filters.tipoOperacion.length > 0) params.set("tipoOperacion", filters.tipoOperacion.join(","));
     if (filters.superficieMin) params.set("superficieMin", filters.superficieMin);
     if (filters.superficieMax) params.set("superficieMax", filters.superficieMax);
     if (filters.ubicacion) params.set("ubicacion", filters.ubicacion);
@@ -167,8 +167,8 @@ export default function PropiedadesContent() {
     if (filters.tipo) activeFilters.push(filters.tipo);
     if (filters.ubicacion) activeFilters.push(`en ${filters.ubicacion}`);
     if (filters.habitaciones.length > 0) activeFilters.push(`${filters.habitaciones.join(', ')} habitaciones`);
-    if (filters.enVenta.length > 0) {
-      const estados = filters.enVenta.map(estado => estado === 'true' ? 'venta' : 'alquiler');
+    if (filters.tipoOperacion && filters.tipoOperacion.length > 0) {
+      const estados = filters.tipoOperacion.map(e => e);
       activeFilters.push(`en ${estados.join(' y ')}`);
     }
     return activeFilters.length > 0 ? ` - ${activeFilters.join(', ')}` : '';
@@ -208,7 +208,7 @@ export default function PropiedadesContent() {
                 handleTipoChange={handleTipoChange}
                 handleHabitacionesChange={handleHabitacionesChange}
                 handleBanosChange={handleBanosChange}
-                handleEnVentaChange={handleEnVentaChange}
+                handleEnVentaChange={handleTipoOperacionChange}
                 handleUbicacionChange={handleUbicacionChange}
                 handleSuperficieMinChange={handleSuperficieMinChange}
                 handleSuperficieMaxChange={handleSuperficieMaxChange}

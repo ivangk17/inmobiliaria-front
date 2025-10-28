@@ -57,11 +57,16 @@ export function useFormValidation() {
       newErrors.ubicacion = "La ubicación debe ser una cadena de texto y tener entre 3 y 50 caracteres";
     }
 
-    // Validar enVenta
-    if (formData.enVenta === undefined || formData.enVenta === null || formData.enVenta === "") {
-      newErrors.enVenta = "Debe especificar si está en venta o alquiler";
-    } else if (formData.enVenta !== "true" && formData.enVenta !== "false") {
-      newErrors.enVenta = "El estado de venta debe ser 'true' o 'false'";
+    // Validar tipoOperacion
+    if (formData.tipoOperacion === undefined || formData.tipoOperacion === null || formData.tipoOperacion === "") {
+      newErrors.tipoOperacion = "Debe especificar el tipo de operación (venta, alquiler o fondo_comercio)";
+    } else if (typeof formData.tipoOperacion !== "string") {
+      newErrors.tipoOperacion = "El tipo de operación debe ser una cadena de texto";
+    } else {
+      const valid = ["venta", "alquiler", "fondo_comercio"];
+      if (!valid.includes(formData.tipoOperacion.toLowerCase())) {
+        newErrors.tipoOperacion = "El tipo de operación debe ser: venta, alquiler o fondo_comercio";
+      }
     }
 
     // Validar descripción

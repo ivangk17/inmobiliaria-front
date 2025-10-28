@@ -52,7 +52,7 @@ export const useInicio = () => {
     if (filters.tipo) params.set("tipo", filters.tipo);
     if (filters.habitaciones) params.set("habitaciones", filters.habitaciones);
     if (filters.banos) params.set("banos", filters.banos);
-    if (filters.operacion) params.set("enVenta", filters.operacion === "venta" ? "true" : "false");
+  if (filters.operacion) params.set("tipoOperacion", filters.operacion);
 
     router.push(`/propiedades?${params.toString()}`);
   };

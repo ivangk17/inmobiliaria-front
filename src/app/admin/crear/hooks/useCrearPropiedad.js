@@ -15,7 +15,7 @@ const initialFormData = {
   precioARG: "",
   precioDOL: "",
   ubicacion: "",
-  enVenta: "",
+  tipoOperacion: "",
   descripcion: "",
 };
 
@@ -48,8 +48,8 @@ export function useCrearPropiedad() {
     if (!formData.habitaciones) errors.push("El número de habitaciones es requerido");
     if (!formData.banos) errors.push("El número de baños es requerido");
     if (!formData.superficie) errors.push("La superficie es requerida");
-    if (!formData.ubicacion.trim()) errors.push("La ubicación es requerida");
-    if (!formData.enVenta) errors.push("El tipo de operación es requerido");
+  if (!formData.ubicacion.trim()) errors.push("La ubicación es requerida");
+  if (!formData.tipoOperacion) errors.push("El tipo de operación es requerido");
 
     // Validar que al menos uno de los precios esté presente
     if (!formData.precioARG && !formData.precioDOL) {
@@ -89,9 +89,10 @@ export function useCrearPropiedad() {
       formDataToSend.append("ubicacion", formData.ubicacion);
       formDataToSend.append("descripcion", formData.descripcion);
       
-      // CONVERTIR enVenta a boolean
-      const enVentaBoolean = formData.enVenta === "true";
-      formDataToSend.append("enVenta", enVentaBoolean);
+      // Enviar tipo de operación como string (venta | alquiler | fondo_comercio)
+      if (formData.tipoOperacion) {
+        formDataToSend.append("tipoOperacion", String(formData.tipoOperacion).toLowerCase());
+      }
 
       // Campos de precio
       if (formData.precioARG) {
@@ -116,7 +117,7 @@ export function useCrearPropiedad() {
       console.log("Enviando datos:", {
         titulo: formData.titulo,
         tipo: formData.tipo,
-        enVenta: enVentaBoolean,
+        tipoOperacion: formData.tipoOperacion,
         precioARG: formData.precioARG,
         precioDOL: formData.precioDOL,
         hasImage: !!imagenPrincipal,
@@ -170,8 +171,8 @@ export function useCrearPropiedad() {
         timerProgressBar: true,
       });
 
-      // Resetear formulario
-      setFormData(initialFormData);
+  // Resetear formulario
+  setFormData(initialFormData);
 
       // REDIRECCIÓN CORREGIDA
       router.push("/propiedades");

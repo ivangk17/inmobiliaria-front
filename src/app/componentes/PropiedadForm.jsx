@@ -137,9 +137,9 @@ export default function PropiedadForm({
       />
       <FormField
         label="Operación"
-        name="enVenta"
+        name="tipoOperacion"
         type="select"
-        value={formData.enVenta}
+        value={formData.tipoOperacion}
         onChange={handleChange}
         options={estadoOptions}
         required

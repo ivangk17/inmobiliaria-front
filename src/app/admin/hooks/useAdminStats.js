@@ -46,8 +46,9 @@ export const useAdminStats = () => {
         const casas = data.filter((prop) => prop.tipo === "Casa").length;
         const departamentos = data.filter((prop) => prop.tipo === "Departamento").length;
         const terrenos = data.filter((prop) => prop.tipo === "Terreno").length;
-        const enVenta = data.filter((prop) => prop.enVenta).length;
-        const enAlquiler = data.filter((prop) => !prop.enVenta).length;
+  // Contar por tipoOperacion: 'venta', 'alquiler', 'fondo_comercio'
+  const enVenta = data.filter((prop) => prop.tipoOperacion && String(prop.tipoOperacion).toLowerCase() === "venta").length;
+  const enAlquiler = data.filter((prop) => prop.tipoOperacion && String(prop.tipoOperacion).toLowerCase() === "alquiler").length;
         const destacadas = data.filter((prop) => prop.destacada).length;
 
         setStats({

@@ -38,7 +38,7 @@ export const useEditarPropiedad = () => {
           garage: data.garage || false,
           superficie: data.superficie !== undefined ? data.superficie.toString() : "",
           ubicacion: data.ubicacion || "",
-          enVenta: data.enVenta !== undefined ? data.enVenta.toString() : "true",
+          tipoOperacion: data.tipoOperacion !== undefined ? String(data.tipoOperacion) : "venta",
           descripcion: data.descripcion || "",
           destacada: data.destacada || false,
           // NUEVOS CAMPOS DE PRECIO
@@ -103,10 +103,10 @@ export const useEditarPropiedad = () => {
       errors.push("La ubicación debe tener entre 3 y 60 caracteres");
     }
 
-    if (formData.enVenta === undefined || formData.enVenta === "" || formData.enVenta === null) {
-      errors.push("Debe especificar si está en venta o alquiler");
-    } else if (formData.enVenta !== "true" && formData.enVenta !== "false") {
-      errors.push("El estado de venta debe ser 'true' o 'false'");
+    if (formData.tipoOperacion === undefined || formData.tipoOperacion === "" || formData.tipoOperacion === null) {
+      errors.push("Debe especificar el tipo de operación (venta, alquiler o fondo_comercio)");
+    } else if (typeof formData.tipoOperacion !== 'string' || !["venta","alquiler","fondo_comercio"].includes(formData.tipoOperacion.toLowerCase())) {
+      errors.push("El tipo de operación debe ser: venta, alquiler o fondo_comercio");
     }
 
     if (formData.descripcion && (formData.descripcion.length < 10 || formData.descripcion.length > 500)) {
@@ -220,7 +220,7 @@ export const useEditarPropiedad = () => {
     data.append("garage", formData.garage);
     data.append("superficie", formData.superficie);
     data.append("ubicacion", formData.ubicacion);
-    data.append("enVenta", formData.enVenta);
+  data.append("tipoOperacion", formData.tipoOperacion);
     data.append("descripcion", formData.descripcion);
     data.append("destacada", formData.destacada);
     
