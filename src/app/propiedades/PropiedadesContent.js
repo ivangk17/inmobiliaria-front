@@ -208,7 +208,7 @@ export default function PropiedadesContent() {
                 handleTipoChange={handleTipoChange}
                 handleHabitacionesChange={handleHabitacionesChange}
                 handleBanosChange={handleBanosChange}
-                handleEnVentaChange={handleTipoOperacionChange}
+                handleTipoOperacionChange={handleTipoOperacionChange}
                 handleUbicacionChange={handleUbicacionChange}
                 handleSuperficieMinChange={handleSuperficieMinChange}
                 handleSuperficieMaxChange={handleSuperficieMaxChange}

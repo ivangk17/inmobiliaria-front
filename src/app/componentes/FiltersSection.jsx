@@ -6,7 +6,7 @@ export default function FiltersSection({
   handleTipoChange,
   handleHabitacionesChange,
   handleBanosChange,
-  handleEnVentaChange,
+  handleTipoOperacionChange,
   handleUbicacionChange,
   handleSuperficieMinChange,
   handleSuperficieMaxChange,
@@ -156,7 +156,7 @@ export default function FiltersSection({
                   type="checkbox"
                   className="size-5 rounded border-gray-300"
                   checked={(filters.tipoOperacion || []).includes(value)}
-                  onChange={() => handleEnVentaChange(value)}
+                  onChange={() => handleTipoOperacionChange(value)}
                 />
                 <span className="text-sm font-medium text-gray-700">{label}</span>
               </label>

@@ -11,6 +11,7 @@ export const tiposPropiedad = [
 export const habitacionesOptions = [1, 2, 3, 4, "5+"];
 export const banosOptions = [1, 2, 3, 4, "5+"];
 export const estadoOptions = [
-  { value: "true", label: "En venta" },
-  { value: "false", label: "En alquiler" },
+  { value: "venta", label: "En venta" },
+  { value: "alquiler", label: "En alquiler" },
+  { value: "fondo_comercio", label: "Fondo de Comercio" },
 ];
