@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+﻿import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/app/componentes/Header";
 import Footer from "@/app/componentes/Footer";
@@ -69,3 +69,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+

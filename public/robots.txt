@@ -1,14 +1,9 @@
 # *
 User-agent: *
 Allow: /
-Disallow: /favicon.ico
-Disallow: /favicon-16x16.png
-Disallow: /favicon-32x32.png
-Disallow: /apple-touch-icon.png
-Disallow: /site.webmanifest
 
 # Host
-Host: https://www.fiorejfolinopropiedades.ar
+Host: https://fiorejfolinopropiedades.ar
 
 # Sitemaps
-Sitemap: https://www.fiorejfolinopropiedades.ar/sitemap.xml
+Sitemap: https://fiorejfolinopropiedades.ar/sitemap.xml
