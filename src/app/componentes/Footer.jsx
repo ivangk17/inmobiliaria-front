@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -34,13 +34,15 @@ export default function Footer() {
             {/* Columna 2: Contacto */}
             <div className="text-center md:text-left">
               <h3 className="text-lg font-semibold mb-4 text-blue-400">📞 Contacto</h3>
-              <div className="space-y-2 text-sm text-gray-300" itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                <p className="flex items-center justify-center md:justify-start">
-                  <span className="mr-2">📍</span>
-                  <span itemProp="streetAddress">Constitución 1100</span>, 
-                  <span itemProp="addressLocality"> San Fernando</span>, 
-                  <span itemProp="addressRegion"> Buenos Aires</span>
-                </p>
+              <div className="space-y-2 text-sm text-gray-300">
+                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                  <p className="flex items-center justify-center md:justify-start">
+                    <span className="mr-2">📍</span>
+                    <span itemProp="streetAddress">Constitución 1100</span>, 
+                    <span itemProp="addressLocality"> San Fernando</span>, 
+                    <span itemProp="addressRegion"> Buenos Aires</span>
+                  </p>
+                </div>
                 <p className="flex items-center justify-center md:justify-start">
                   <span className="mr-2">📞</span>
                   <a href="tel:47462042" className="hover:text-blue-400 transition" itemProp="telephone">
