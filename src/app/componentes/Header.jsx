@@ -31,17 +31,17 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto max-w-screen-xl px-4 sm:px-6">
-        <div className="flex h-[88px] items-center justify-between">
+        <div className="flex h-[90px] items-center justify-between">
 
           {/* Logo */}
           <Link href="/" className="flex-shrink-0" onClick={() => setIsOpen(false)}>
             <Image
               src="/logo.png"
               alt="Fiore j. Folino Propiedades"
-              width={260}
-              height={72}
-              className="h-[68px] w-auto object-contain"
+              width={240}
+              height={70}
               priority
+              style={{ width: "240px", height: "70px", objectFit: "contain" }}
             />
           </Link>
 
