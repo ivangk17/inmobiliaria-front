@@ -38,9 +38,9 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="Fiore j. Folino Propiedades"
-              width={180}
-              height={36}
-              className="h-9 w-auto object-contain"
+              width={220}
+              height={56}
+              className="h-14 w-auto object-contain"
               priority
             />
           </Link>
