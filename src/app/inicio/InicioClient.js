@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useInicio } from "./hooks/useInicio";
 import { useCarrusel } from "./hooks/useCarrusel";
 import LoadingAndError from "@/app/componentes/LoadingAndError";
@@ -226,16 +225,20 @@ export default function InicioClient() {
               </div>
             </div>
 
-            <div className="relative">
-              <div className="absolute -top-4 -left-4 w-full h-full border-2 border-[#b8860b]/20 rounded-lg pointer-events-none" />
-              <Image
-                src="/propiedades/casa2.jpg"
-                alt="Oficina de Fiore j. Folino Propiedades en San Fernando, Buenos Aires"
-                width={600}
-                height={480}
-                className="rounded-lg object-cover w-full h-80 lg:h-96 relative z-10"
-                loading="lazy"
-              />
+            <div className="bg-[#1a2e44] rounded-lg p-8 lg:p-10 flex flex-col gap-6">
+              {[
+                { value: "+50", label: "Años de trayectoria", sub: "Desde 1970 en el mercado" },
+                { value: "100%", label: "Propiedades verificadas", sub: "Proceso de control riguroso" },
+                { value: "San Fernando", label: "Zona de especialidad", sub: "y alrededores de Buenos Aires" },
+              ].map(({ value, label, sub }) => (
+                <div key={label} className="flex items-start gap-5 pb-6 border-b border-white/10 last:border-0 last:pb-0">
+                  <p className="font-display text-3xl font-bold text-[#d4a843] w-24 flex-shrink-0 leading-none pt-1">{value}</p>
+                  <div>
+                    <p className="font-body text-sm font-semibold text-white leading-snug">{label}</p>
+                    <p className="font-body text-xs text-white/45 mt-0.5">{sub}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
