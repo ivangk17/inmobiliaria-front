@@ -1,17 +1,22 @@
-﻿import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/app/componentes/Header";
 import Footer from "@/app/componentes/Footer";
 import { AuthProvider } from "@/context/AuthContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const displayFont = Playfair_Display({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bodyFont = DM_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -35,9 +40,9 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   icons: {
@@ -57,11 +62,11 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="canonical" href="https://www.fiorejfolinopropiedades.ar" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#2563eb" />
+        <meta name="theme-color" content="#1a2e44" />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased light bg-gray-100`}>
+      <body className={`${displayFont.variable} ${bodyFont.variable} antialiased`}>
         <AuthProvider>
-          <Header /> 
+          <Header />
           {children}
           <Footer />
         </AuthProvider>
@@ -69,4 +74,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-

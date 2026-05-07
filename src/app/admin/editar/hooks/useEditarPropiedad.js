@@ -28,8 +28,6 @@ export const useEditarPropiedad = () => {
 
       try {
         const data = await fetchPropiedad(id);
-        console.log("Datos cargados de la propiedad:", data); // Debug
-        
         setFormData({
           titulo: data.titulo || "",
           tipo: data.tipo || "",
@@ -85,13 +83,13 @@ export const useEditarPropiedad = () => {
     }
 
     const habitaciones = parseInt(formData.habitaciones);
-    if (isNaN(habitaciones) || habitaciones < 0 || habitaciones > 10) {
-      errors.push("El número de habitaciones debe estar entre 0 y 10");
+    if (isNaN(habitaciones) || habitaciones < 0 || habitaciones > 20) {
+      errors.push("El número de habitaciones debe estar entre 0 y 20");
     }
 
     const banos = parseInt(formData.banos);
-    if (isNaN(banos) || banos < 0 || banos > 10) {
-      errors.push("El número de baños debe estar entre 0 y 10");
+    if (isNaN(banos) || banos < 0 || banos > 20) {
+      errors.push("El número de baños debe estar entre 0 y 20");
     }
 
     const superficie = parseInt(formData.superficie);
@@ -136,17 +134,6 @@ export const useEditarPropiedad = () => {
       if (precioDOL < 0) {
         errors.push("El precio en USD no puede ser negativo");
       }
-    }
-
-    // VALIDACIÓN ACTUALIZADA: Permitir que todos los precios estén vacíos (mostrará "Consultar")
-    // Solo validar si hay al menos un precio cuando no están todos vacíos
-    const hasAnyPrice = (formData.precioARG && formData.precioARG !== "") || 
-                        (formData.precioDOL && formData.precioDOL !== "") || 
-                        (formData.precio && formData.precio !== "");
-    
-    if (!hasAnyPrice) {
-      // Permitir que no tenga precios - mostrará "Consultar"
-      console.log("No hay precios definidos - se mostrará 'Consultar'");
     }
 
     // Validación para precio legacy (opcional)

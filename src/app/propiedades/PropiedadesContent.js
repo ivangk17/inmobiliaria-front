@@ -21,8 +21,7 @@ import { deletePropiedad, toggleDestacada } from "./services/propiedadesService"
 // Utilidades
 import { tiposPropiedad, habitacionesOptions, banosOptions, estadoOptions } from "./utils/filtrosConfig";
 
-// URL base del backend
-const url = "https://inmobiliaria-back.onrender.com/";
+const legacyBackendUrl = process.env.NEXT_PUBLIC_URL_API?.split("/api")[0] ?? "";
 
 export default function PropiedadesContent() {
   const { token } = useAuth();
@@ -55,8 +54,8 @@ export default function PropiedadesContent() {
           "image": propiedad.imagen || "/propiedades/casa.png",
           "offers": {
             "@type": "Offer",
-            "priceCurrency": "ARS",
-            "price": propiedad.precio,
+            "priceCurrency": propiedad.precioARG ? "ARS" : "USD",
+            "price": propiedad.precioARG || propiedad.precioDOL,
             "availability": "https://schema.org/InStock",
             "seller": {
               "@type": "RealEstateAgent",
@@ -237,35 +236,28 @@ export default function PropiedadesContent() {
             <div className="w-full max-w-5xl">
               {loading ? (
                 <div className="text-center py-12" aria-live="polite">
-                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
-                  <p className="text-gray-600">Cargando propiedades disponibles...</p>
+                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#1a2e44] mb-4"></div>
+                  <p className="font-body text-[#78716c] text-sm">Cargando propiedades...</p>
                 </div>
               ) : error ? (
                 <div className="text-center py-12" role="alert">
-                  <p className="text-red-600 text-lg">{error}</p>
-                  <p className="text-gray-600 mt-2">Intenta recargar la página o contacta con nosotros</p>
+                  <p className="font-body text-[#1c1917] text-base">{error}</p>
+                  <p className="font-body text-[#78716c] text-sm mt-2">Intentá recargar la página o contactanos</p>
                 </div>
               ) : propiedades.length === 0 ? (
                 <div className="text-center py-12">
-                  <div className="text-6xl mb-4">🏠</div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                  <h3 className="font-display text-xl font-semibold text-[#1c1917] mb-2">
                     No se encontraron propiedades
                   </h3>
-                  <p className="text-gray-600 mb-6">
-                    No hay propiedades que coincidan con tus filtros de búsqueda{getActiveFiltersText()}.
+                  <p className="font-body text-[#78716c] text-sm mb-6">
+                    No hay propiedades que coincidan con los filtros activos{getActiveFiltersText()}.
                   </p>
-                  <div className="space-y-3">
-                    <button
-                      onClick={clearFilters}
-                      className="block mx-auto px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-                    >
-                      🔄 Limpiar Filtros
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onClick={clearFilters} className="btn-primary text-sm">
+                      Limpiar filtros
                     </button>
-                    <Link
-                      href="/contacto"
-                      className="block mx-auto text-blue-600 hover:text-blue-800 transition"
-                    >
-                      💬 Contáctanos para más opciones
+                    <Link href="/contacto" className="btn-secondary text-sm">
+                      Contáctanos para más opciones
                     </Link>
                   </div>
                 </div>
@@ -274,22 +266,18 @@ export default function PropiedadesContent() {
                   {/* Información de resultados */}
                   <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h2 className="text-lg font-semibold text-gray-900">
-                        {propiedades.length} {propiedades.length === 1 ? 'Propiedad Encontrada' : 'Propiedades Encontradas'}
+                      <h2 className="font-display text-lg font-semibold text-[#1c1917]">
+                        {propiedades.length} {propiedades.length === 1 ? 'Propiedad encontrada' : 'Propiedades encontradas'}
                         {getActiveFiltersText()}
                       </h2>
-                      <p className="text-sm text-gray-600 mt-1">
+                      <p className="font-body text-sm text-[#78716c] mt-1">
                         Propiedades verificadas en San Fernando y alrededores
                       </p>
                     </div>
-                    
-                    {/* Botón de contacto */}
+
                     <div className="mt-3 sm:mt-0">
-                      <Link
-                        href="/contacto"
-                        className="inline-flex items-center px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-                      >
-                        💬 Consulta Personalizada
+                      <Link href="/contacto" className="btn-secondary text-xs">
+                        Consulta personalizada
                       </Link>
                     </div>
                   </div>
@@ -322,7 +310,7 @@ export default function PropiedadesContent() {
                                 : img.startsWith("/propiedades/")
                                 ? img
                                 : img.startsWith("/uploads/")
-                                ? `${url}${img}`
+                                ? `${legacyBackendUrl}${img}`
                                 : "/propiedades/casa.png"
                             );
                           }
@@ -357,26 +345,20 @@ export default function PropiedadesContent() {
                     })}
                   </div>
 
-                  {/* Llamada a la acción al final */}
-                  <div className="mt-12 text-center bg-blue-50 rounded-xl p-8">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                      ¿No encontraste lo que buscas?
+                  {/* CTA final */}
+                  <div className="mt-12 text-center bg-[#f5f2ed] rounded-lg border border-[#e7e0d5] p-8">
+                    <h3 className="font-display text-xl font-semibold text-[#1c1917] mb-2">
+                      ¿No encontraste lo que buscás?
                     </h3>
-                    <p className="text-gray-600 mb-4">
+                    <p className="font-body text-[#78716c] text-sm mb-6">
                       Tenemos más propiedades disponibles. Contáctanos para una búsqueda personalizada.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                      <Link
-                        href="/contacto"
-                        className="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium"
-                      >
-                        💬 Consulta Gratuita
+                      <Link href="/contacto" className="btn-primary text-sm">
+                        Consulta gratuita
                       </Link>
-                      <a
-                        href="tel:47462042"
-                        className="inline-flex items-center justify-center px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition font-medium"
-                      >
-                        📞 Llamar: 4746-2042
+                      <a href="tel:47462042" className="btn-secondary text-sm">
+                        Llamar: 4746-2042
                       </a>
                     </div>
                   </div>

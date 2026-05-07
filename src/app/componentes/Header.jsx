@@ -2,110 +2,140 @@
 
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
 export default function Header() {
-  const { user, token, logout } = useAuth();
+  const { token, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
 
-  // Manejar el logout y redirigir
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const handleLogout = () => {
     logout();
     setIsOpen(false);
-    router.push("/"); // Redirigir al inicio después de cerrar sesión
+    router.push("/");
   };
 
   return (
-    <header className="bg-gray-100 text-gray-800 py-0 shadow-md h-[80px] flex items-center">
-  <div className="container mx-auto px-4 flex justify-between items-center">
-      <Link href="/" className="text-2xl font-bold flex items-center gap-2">
-      <Image
-            src="/logo.png" 
-            alt="Logo de Fiore j. Folino propiedades"
-            width={200} 
-            height={40} 
-            className="mr-2" 
-             />
-            
-        </Link>
+    <header
+      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_2px_20px_rgba(26,46,68,0.08)]" : "border-b border-[#e7e0d5]"
+      }`}
+    >
+      <div className="mx-auto max-w-screen-xl px-4 sm:px-6">
+        <div className="flex h-[72px] items-center justify-between">
 
-        {/* Botón de Menú para Móviles */}
-        <button
-          className="md:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
+          {/* Logo */}
+          <Link href="/" className="flex-shrink-0" onClick={() => setIsOpen(false)}>
+            <Image
+              src="/logo.png"
+              alt="Fiore j. Folino Propiedades"
+              width={180}
+              height={36}
+              className="h-9 w-auto object-contain"
+              priority
             />
-          </svg>
-        </button>
-
-        {/* Navegación */}
-        <nav
-          className={`${
-            isOpen ? "block" : "hidden"
-          } md:flex flex-col md:flex-row gap-4 md:gap-6 items-center absolute md:static top-16 left-0 w-full md:w-auto bg-indigo-600 md:bg-transparent p-6 md:p-0 shadow-md md:shadow-none z-10`}
-        >
-          <Link
-            href="/"
-            className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
-            onClick={() => setIsOpen(false)}
-          >
-            Inicio
-          </Link>
-          <Link
-            href="/propiedades"
-            className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
-            onClick={() => setIsOpen(false)}
-          >
-            Propiedades
-          </Link>
-          <Link
-            href="/contacto"
-            className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
-            onClick={() => setIsOpen(false)}
-          >
-            Contacto
           </Link>
 
-          {/* Opciones solo para usuarios autenticados */}
-          {token && (
-            <>
-              <Link
-                href="/admin"
-                className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                Panel de Administración
-              </Link>
-              <Link
-                href="/admin/crear"
-                className="block py-2 text-center hover:text-indigo-200 transition text-lg font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                Crear Propiedades
-              </Link>
-              <button
-                onClick={handleLogout}
-                className="block w-full py-2 px-4 mt-2 bg-red-600 rounded-lg hover:bg-red-700 transition text-lg font-medium"
-              >
-                Cerrar Sesión
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center gap-8">
+            <Link href="/" className="nav-link">Inicio</Link>
+            <Link href="/propiedades" className="nav-link">Propiedades</Link>
+            <Link href="/contacto" className="nav-link">Contacto</Link>
+
+            {token && (
+              <>
+                <Link href="/admin" className="nav-link">Panel</Link>
+                <Link href="/admin/crear" className="nav-link">Crear</Link>
+              </>
+            )}
+          </nav>
+
+          {/* Desktop CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            {token ? (
+              <button onClick={handleLogout} className="btn-secondary text-xs">
+                Cerrar sesión
               </button>
-            </>
-          )}
+            ) : (
+              <Link href="/contacto" className="btn-primary text-xs">
+                Consultar ahora
+              </Link>
+            )}
+          </div>
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden flex flex-col gap-1.5 p-1"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+          >
+            <span
+              className={`block h-0.5 w-6 bg-[#1a2e44] transition-all duration-300 ${
+                isOpen ? "translate-y-2 rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-6 bg-[#1a2e44] transition-all duration-300 ${
+                isOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-6 bg-[#1a2e44] transition-all duration-300 ${
+                isOpen ? "-translate-y-2 -rotate-45" : ""
+              }`}
+            />
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile drawer */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+          isOpen ? "max-h-96 border-t border-[#e7e0d5]" : "max-h-0"
+        }`}
+      >
+        <nav className="flex flex-col px-6 py-4 gap-1 bg-white">
+          {[
+            { href: "/", label: "Inicio" },
+            { href: "/propiedades", label: "Propiedades" },
+            { href: "/contacto", label: "Contacto" },
+            ...(token
+              ? [
+                  { href: "/admin", label: "Panel de Administración" },
+                  { href: "/admin/crear", label: "Crear Propiedad" },
+                ]
+              : []),
+          ].map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={() => setIsOpen(false)}
+              className="py-3 text-sm font-medium text-[#1c1917] border-b border-[#e7e0d5] last:border-0 hover:text-[#1a2e44] hover:pl-1 transition-all"
+            >
+              {label}
+            </Link>
+          ))}
+
+          <div className="pt-3">
+            {token ? (
+              <button onClick={handleLogout} className="btn-secondary w-full text-xs">
+                Cerrar sesión
+              </button>
+            ) : (
+              <Link href="/contacto" className="btn-primary w-full text-xs text-center" onClick={() => setIsOpen(false)}>
+                Consultar ahora
+              </Link>
+            )}
+          </div>
         </nav>
       </div>
     </header>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { crearPropiedad } from "../services/crearPropiedadService";
 import Swal from "sweetalert2";
 
 const initialFormData = {
@@ -48,10 +49,9 @@ export function useCrearPropiedad() {
     if (!formData.habitaciones) errors.push("El número de habitaciones es requerido");
     if (!formData.banos) errors.push("El número de baños es requerido");
     if (!formData.superficie) errors.push("La superficie es requerida");
-  if (!formData.ubicacion.trim()) errors.push("La ubicación es requerida");
-  if (!formData.tipoOperacion) errors.push("El tipo de operación es requerido");
+    if (!formData.ubicacion.trim()) errors.push("La ubicación es requerida");
+    if (!formData.tipoOperacion) errors.push("El tipo de operación es requerido");
 
-    // Validar que al menos uno de los precios esté presente
     if (!formData.precioARG && !formData.precioDOL) {
       errors.push("Debe ingresar al menos un precio (ARS o USD)");
     }
@@ -79,7 +79,6 @@ export function useCrearPropiedad() {
     try {
       const formDataToSend = new FormData();
 
-      // Campos básicos
       formDataToSend.append("titulo", formData.titulo);
       formDataToSend.append("tipo", formData.tipo);
       formDataToSend.append("habitaciones", formData.habitaciones);
@@ -88,24 +87,12 @@ export function useCrearPropiedad() {
       formDataToSend.append("superficie", formData.superficie);
       formDataToSend.append("ubicacion", formData.ubicacion);
       formDataToSend.append("descripcion", formData.descripcion);
-      
-      // Enviar tipo de operación como string (venta | alquiler | fondo_comercio)
-      if (formData.tipoOperacion) {
-        formDataToSend.append("tipoOperacion", String(formData.tipoOperacion).toLowerCase());
-      }
+      formDataToSend.append("tipoOperacion", String(formData.tipoOperacion).toLowerCase());
 
-      // Campos de precio
-      if (formData.precioARG) {
-        formDataToSend.append("precioARG", formData.precioARG);
-      }
-      if (formData.precioDOL) {
-        formDataToSend.append("precioDOL", formData.precioDOL);
-      }
+      if (formData.precioARG) formDataToSend.append("precioARG", formData.precioARG);
+      if (formData.precioDOL) formDataToSend.append("precioDOL", formData.precioDOL);
 
-      // Imágenes
-      if (imagenPrincipal) {
-        formDataToSend.append("imagenPrincipal", imagenPrincipal);
-      }
+      if (imagenPrincipal) formDataToSend.append("imagenPrincipal", imagenPrincipal);
 
       if (imagenesAdicionales && imagenesAdicionales.length > 0) {
         imagenesAdicionales.forEach((imagen) => {
@@ -113,56 +100,10 @@ export function useCrearPropiedad() {
         });
       }
 
-      // Debug: Ver qué se está enviando
-      console.log("Enviando datos:", {
-        titulo: formData.titulo,
-        tipo: formData.tipo,
-        tipoOperacion: formData.tipoOperacion,
-        precioARG: formData.precioARG,
-        precioDOL: formData.precioDOL,
-        hasImage: !!imagenPrincipal,
-        additionalImages: imagenesAdicionales?.length || 0
-      });
+      await crearPropiedad(formDataToSend, token);
 
-      // URL CORRECTA SEGÚN TU BACKEND
-      const response = await fetch("https://inmobiliaria-back.onrender.com/api/propiedades/crearPropiedad", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${token}`,
-        },
-        body: formDataToSend,
-      });
-
-      // Manejo correcto de la respuesta
-      let responseData;
-      const contentType = response.headers.get("content-type");
-      
-      if (contentType && contentType.includes("application/json")) {
-        responseData = await response.json();
-      } else {
-        responseData = await response.text();
-      }
-
-      if (!response.ok) {
-        let errorMessage = "Error al crear la propiedad";
-        
-        if (typeof responseData === 'object' && responseData.message) {
-          errorMessage = responseData.message;
-        } else if (typeof responseData === 'string') {
-          errorMessage = responseData;
-        } else {
-          errorMessage = `Error del servidor (${response.status}): ${response.statusText}`;
-        }
-        
-        console.error("Error response:", responseData);
-        throw new Error(errorMessage);
-      }
-
-      console.log("Propiedad creada exitosamente:", responseData);
-
-      // Mostrar mensaje de éxito
       await Swal.fire({
-        title: "¡Propiedad creada exitosamente! 🎉",
+        title: "¡Propiedad creada exitosamente!",
         text: "La propiedad ha sido agregada a tu catálogo.",
         icon: "success",
         confirmButtonColor: "#4f46e5",
@@ -171,20 +112,14 @@ export function useCrearPropiedad() {
         timerProgressBar: true,
       });
 
-  // Resetear formulario
-  setFormData(initialFormData);
-
-      // REDIRECCIÓN CORREGIDA
+      setFormData(initialFormData);
       router.push("/propiedades");
-      
     } catch (err) {
-      console.error("Error completo:", err);
-      let errorMessage = "Error al crear la propiedad. Intenta nuevamente.";
-      
-      if (err.message && err.message !== "Failed to fetch") {
-        errorMessage = err.message;
-      }
-      
+      const errorMessage =
+        err.message && err.message !== "Failed to fetch"
+          ? err.message
+          : "Error al crear la propiedad. Intenta nuevamente.";
+
       setError(errorMessage);
 
       Swal.fire({

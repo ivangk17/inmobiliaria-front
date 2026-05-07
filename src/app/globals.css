@@ -2,20 +2,214 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Design Tokens ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body:    "DM Sans", system-ui, sans-serif;
+
+  --color-navy:        #1a2e44;
+  --color-navy-dark:   #0f1e2e;
+  --color-gold:        #b8860b;
+  --color-gold-light:  #d4a843;
+  --color-bg:          #f5f2ed;
+  --color-surface:     #ffffff;
+  --color-text:        #1c1917;
+  --color-muted:       #78716c;
+  --color-border:      #e7e0d5;
+  --color-border-dark: #c8bfb2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Base ───────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  /* Inputs */
+  input, select, textarea {
+    font-family: var(--font-body);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Components ─────────────────────────────────────────────── */
+@layer components {
+
+  /* Property Card */
+  .property-card {
+    @apply bg-white rounded-lg overflow-hidden flex flex-col;
+    border: 1px solid var(--color-border);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    position: relative;
+  }
+
+  .property-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-gold);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.28s ease;
+    z-index: 1;
+  }
+
+  .property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(26, 46, 68, 0.12), 0 4px 12px rgba(26, 46, 68, 0.06);
+    border-color: var(--color-border-dark);
+  }
+
+  .property-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  /* Nav Link */
+  .nav-link {
+    @apply relative text-sm font-medium tracking-wide;
+    color: var(--color-text);
+    text-decoration: none;
+    padding-bottom: 2px;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1.5px;
+    background: var(--color-gold);
+    transition: width 0.25s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link:hover {
+    color: var(--color-navy);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium tracking-wide rounded;
+    background: var(--color-navy);
+    color: white;
+    border: 1.5px solid var(--color-navy);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    font-family: var(--font-body);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-navy-dark);
+    box-shadow: 0 4px 14px rgba(26, 46, 68, 0.25);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium tracking-wide rounded;
+    background: transparent;
+    color: var(--color-navy);
+    border: 1.5px solid var(--color-border-dark);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    font-family: var(--font-body);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-navy);
+    background: rgba(26, 46, 68, 0.04);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium tracking-wide rounded;
+    background: var(--color-gold);
+    color: white;
+    border: 1.5px solid var(--color-gold);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    font-family: var(--font-body);
+  }
+
+  .btn-gold:hover {
+    background: #9a7009;
+    box-shadow: 0 4px 14px rgba(184, 134, 11, 0.3);
+    transform: translateY(-1px);
+  }
+
+  /* Section heading */
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .section-eyebrow::before,
+  .section-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  /* Gold price badge */
+  .price-tag {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    letter-spacing: -0.01em;
+  }
+
+  /* Divider ornament */
+  .ornament-divider {
+    @apply flex items-center gap-4 my-6;
+    color: var(--color-border-dark);
+  }
+
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  /* Form input */
+  .form-input {
+    @apply w-full rounded border px-3 py-2 text-sm outline-none;
+    background: white;
+    border-color: var(--color-border);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-input:focus {
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px rgba(26, 46, 68, 0.08);
+  }
 }

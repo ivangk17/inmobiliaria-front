@@ -3,6 +3,87 @@ import ImageCarousel from "./ImageCarousel";
 import StyledLink from "./StyledLink";
 import Button from "./Button";
 
+const TIPO_LABELS = {
+  venta: "En Venta",
+  alquiler: "En Alquiler",
+  fondo_comercio: "Fondo de Comercio",
+};
+
+function TipoBadge({ propiedad }) {
+  const tipo = propiedad.tipoOperacion?.toLowerCase();
+  const label = TIPO_LABELS[tipo] ?? (propiedad.enVenta ? "En Venta" : "En Alquiler");
+  const isVenta = tipo === "venta" || propiedad.enVenta === true;
+
+  return (
+    <span
+      className={`absolute bottom-3 left-3 z-10 px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase rounded-sm ${
+        isVenta
+          ? "bg-[#1a2e44] text-white"
+          : tipo === "fondo_comercio"
+          ? "bg-[#78716c] text-white"
+          : "bg-white text-[#1a2e44] border border-[#e7e0d5]"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
+
+function PriceDisplay({ propiedad }) {
+  const hasARG = propiedad.precioARG && propiedad.precioARG > 0;
+  const hasDOL = propiedad.precioDOL && propiedad.precioDOL > 0;
+  const hasLegacy = propiedad.precio && propiedad.precio > 0;
+
+  if (!hasARG && !hasDOL && !hasLegacy) {
+    return <p className="price-tag text-[#78716c] italic">Consultar precio</p>;
+  }
+
+  return (
+    <div className="space-y-0.5">
+      {hasARG && (
+        <p className="price-tag">
+          ${propiedad.precioARG.toLocaleString("es-AR")}{" "}
+          <span className="text-xs font-normal text-[#78716c]">ARS</span>
+        </p>
+      )}
+      {hasDOL && (
+        <p className="price-tag">
+          U$S {propiedad.precioDOL.toLocaleString("es-AR")}{" "}
+          <span className="text-xs font-normal text-[#78716c]">USD</span>
+        </p>
+      )}
+      {hasLegacy && !hasARG && !hasDOL && (
+        <p className="price-tag">${propiedad.precio.toLocaleString("es-AR")}</p>
+      )}
+    </div>
+  );
+}
+
+function PropertyFeatures({ propiedad }) {
+  const features = [];
+  if (propiedad.habitaciones > 0)
+    features.push(`${propiedad.habitaciones} hab.`);
+  if (propiedad.banos > 0)
+    features.push(`${propiedad.banos} baño${propiedad.banos !== 1 ? "s" : ""}`);
+  if (propiedad.superficie > 0)
+    features.push(`${propiedad.superficie} m²`);
+  if (propiedad.garage)
+    features.push("Garage");
+
+  if (features.length === 0) return null;
+
+  return (
+    <p className="text-xs text-[#78716c] font-body mt-2 flex flex-wrap gap-x-2">
+      {features.map((f, i) => (
+        <span key={i} className="flex items-center gap-1">
+          {i > 0 && <span className="text-[#c8bfb2]">·</span>}
+          {f}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 export default function PropertyCard({
   propiedad,
   currentIndex,
@@ -13,152 +94,57 @@ export default function PropertyCard({
   onDelete,
   onToggleDestacada,
 }) {
-  // Función para renderizar los precios
-  const renderPrices = () => {
-    const hasARG = propiedad.precioARG && propiedad.precioARG > 0;
-    const hasDOL = propiedad.precioDOL && propiedad.precioDOL > 0;
-    const hasLegacyPrice = propiedad.precio && propiedad.precio > 0;
-
-    // Si no tiene ningún precio, mostrar "Consultar"
-    if (!hasARG && !hasDOL && !hasLegacyPrice) {
-      return (
-        <p className="text-lg font-bold text-blue-600 mt-2">💬 Consultar</p>
-      );
-    }
-
-    // Si tiene ambos precios
-    if (hasARG && hasDOL) {
-      return (
-        <div className="mt-2 space-y-1">
-          <p className="text-base font-bold text-green-600">
-            💰 ${propiedad.precioARG.toLocaleString("es-AR")} ARS
-          </p>
-          <p className="text-base font-bold text-blue-600">
-            💵 U$S {propiedad.precioDOL.toLocaleString("es-AR")} USD
-          </p>
-        </div>
-      );
-    }
-
-    // Si solo tiene precio en ARS
-    if (hasARG) {
-      return (
-        <p className="text-lg font-bold text-green-600 mt-2">
-          💰 ${propiedad.precioARG.toLocaleString("es-AR")} ARS
-        </p>
-      );
-    }
-
-    // Si solo tiene precio en USD
-    if (hasDOL) {
-      return (
-        <p className="text-lg font-bold text-blue-600 mt-2">
-          💵 U$S {propiedad.precioDOL.toLocaleString("es-AR")} USD
-        </p>
-      );
-    }
-
-    // Si solo tiene precio legacy
-    if (hasLegacyPrice) {
-      return (
-        <p className="text-lg font-bold text-green-600 mt-2">
-          💲 ${propiedad.precio.toLocaleString("es-AR")}
-        </p>
-      );
-    }
-
-    // Fallback
-    return (
-      <p className="text-lg font-bold text-blue-600 mt-2">💬 Consultar</p>
-    );
-  };
-
   return (
-    <div className="block rounded-lg shadow-md bg-white overflow-hidden hover:shadow-lg hover:scale-105 transition-transform relative flex flex-col">
-      <Link
-        href={`/propiedades/${propiedad._id}`}
-        className="flex flex-col flex-grow"
-      >
-        <ImageCarousel
-          images={images}
-          currentIndex={currentIndex}
-          onPrev={onPrevImage}
-          onNext={onNextImage}
-        />
-        <div className="p-4 flex flex-col flex-grow overflow-hidden">
-          <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">
+    <div className="property-card">
+      {/* Imagen */}
+      <Link href={`/propiedades/${propiedad._id}`} className="block relative">
+        <div className="relative h-[240px] overflow-hidden bg-[#e7e0d5]">
+          <ImageCarousel
+            images={images}
+            currentIndex={currentIndex}
+            onPrev={onPrevImage}
+            onNext={onNextImage}
+            altText={propiedad.titulo}
+          />
+          <TipoBadge propiedad={propiedad} />
+          {propiedad.destacada && (
+            <span className="absolute top-3 right-3 z-10 bg-[#b8860b] text-white text-[10px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded-sm">
+              Destacada
+            </span>
+          )}
+        </div>
+
+        {/* Info */}
+        <div className="p-4 pb-3">
+          <p className="text-[11px] font-medium tracking-wide uppercase text-[#78716c] mb-1 font-body truncate">
+            {propiedad.tipo} &mdash; {propiedad.ubicacion}
+          </p>
+          <h3 className="font-display text-[1.05rem] font-semibold text-[#1c1917] leading-snug line-clamp-2 mb-2">
             {propiedad.titulo}
           </h3>
-          <p className="text-sm text-gray-600 line-clamp-1">
-            {propiedad.tipo}
-          </p>
-
-          {/* SECCIÓN DE PRECIOS ACTUALIZADA */}
-          {renderPrices()}
-
-          <div className="mt-3 text-sm text-gray-500 space-y-1 flex-grow overflow-hidden">
-            {propiedad.habitaciones > 0 && (
-              <p className="line-clamp-1">
-                🏠 {propiedad.habitaciones} habitaciones
-              </p>
-            )}
-            {propiedad.banos > 0 && (
-              <p className="line-clamp-1">🛁 {propiedad.banos} baños</p>
-            )}
-            {propiedad.garage && (
-              <p className="line-clamp-1">
-                🚗 {propiedad.garage ? "Tiene garage" : "Sin garage"}
-              </p>
-            )}
-            {propiedad.superficie > 0 && (
-              <p className="line-clamp-1">📏 {propiedad.superficie} m²</p>
-            )}
-            <p className="line-clamp-1">
-              {/* Mostrar según tipoOperacion si existe, si no usar el legacy enVenta boolean */}
-              {propiedad.tipoOperacion ? (
-                propiedad.tipoOperacion.toLowerCase() === 'venta' ? '💰 En venta' :
-                propiedad.tipoOperacion.toLowerCase() === 'alquiler' ? '🏠 En alquiler' :
-                propiedad.tipoOperacion.toLowerCase() === 'fondo_comercio' ? '🏬 Fondo de Comercio' : null
-              ) : (
-                // Legacy fallback
-                propiedad.enVenta !== undefined ? (propiedad.enVenta ? '💰 En venta' : '🏠 En alquiler') : null
-              )}
-            </p>
-            <p className="line-clamp-1">📍 {propiedad.ubicacion}</p>
-          </div>
+          <PriceDisplay propiedad={propiedad} />
+          <PropertyFeatures propiedad={propiedad} />
         </div>
       </Link>
 
-      {/* Botones de administración */}
+      {/* Admin controls */}
       {token && onDelete && onToggleDestacada && (
-        <div className="p-4 flex flex-wrap gap-3 ml-2 justify-start">
-          <StyledLink href={`/admin/editar/${propiedad._id}`} variant="blue">
+        <div className="px-4 pb-4 flex flex-wrap gap-2 border-t border-[#e7e0d5] pt-3 mt-1">
+          <StyledLink href={`/admin/editar/${propiedad._id}`} variant="blue" className="text-xs px-3 py-1.5">
             Editar
           </StyledLink>
-          <Button
-            onClick={() => onDelete?.(propiedad._id)}
-            variant="danger"
-            disabled={!onDelete}
-          >
+          <Button onClick={() => onDelete?.(propiedad._id)} variant="danger" disabled={!onDelete} className="text-xs px-3 py-1.5">
             Eliminar
           </Button>
           <Button
-            onClick={() =>
-              onToggleDestacada?.(propiedad._id, propiedad.destacada)
-            }
+            onClick={() => onToggleDestacada?.(propiedad._id, propiedad.destacada)}
             variant={propiedad.destacada ? "warning" : "success"}
             disabled={!onToggleDestacada}
+            className="text-xs px-3 py-1.5"
           >
             {propiedad.destacada ? "Desmarcar" : "Destacar"}
           </Button>
         </div>
-      )}
-
-      {/* Badge de destacada */}
-      {propiedad.destacada && (
-        <span className="absolute top-2 right-2 bg-yellow-200 text-yellow-800 text-xs font-semibold px-2 py-1 rounded">
-          Destacada
-        </span>
       )}
     </div>
   );

@@ -13,12 +13,6 @@ export const usePropiedades = (filters) => {
         setLoading(true);
         const apiFilters = {};
 
-        if (filters.sortBy) {
-          const [field, order] = filters.sortBy.split("-");
-          apiFilters.sortField = field;
-          apiFilters.sortOrder = order;
-        }
-
         if (filters.tipo) {
           apiFilters.tipo = filters.tipo;
         }
@@ -47,14 +41,6 @@ export const usePropiedades = (filters) => {
 
         if (filters.tipoOperacion && filters.tipoOperacion.length > 0) {
           apiFilters.tipoOperacion = filters.tipoOperacion.join(",");
-          // Compatibilidad con propiedades antiguas que usan enVenta boolean
-          // Si hay selecciones que correspondan a 'venta' o 'alquiler', enviar también enVenta (true/false)
-          const enVentaVals = filters.tipoOperacion
-            .filter(t => t === 'venta' || t === 'alquiler')
-            .map(t => (t === 'venta' ? 'true' : 'false'));
-          if (enVentaVals.length > 0) {
-            apiFilters.enVenta = enVentaVals.join(",");
-          }
         }
 
         if (filters.superficieMin) {
@@ -89,11 +75,9 @@ export const usePropiedades = (filters) => {
                 : b.titulo.localeCompare(a.titulo);
             }
             if (field === "price") {
-              const priceA = a.precio || 0;
-              const priceB = b.precio || 0;
-              return order === "asc"
-                ? priceA - priceB
-                : priceB - priceA;
+              const priceA = a.precioARG ?? a.precioDOL ?? 0;
+              const priceB = b.precioARG ?? b.precioDOL ?? 0;
+              return order === "asc" ? priceA - priceB : priceB - priceA;
             }
             if (field === "type") {
               const tipoA = a.tipo || '';
@@ -117,15 +101,14 @@ export const usePropiedades = (filters) => {
             }
             
             // Si son del mismo tipo, ordenar por precio (menor a mayor)
-            const priceA = a.precio || 0;
-            const priceB = b.precio || 0;
+            const priceA = a.precioARG ?? a.precioDOL ?? 0;
+            const priceB = b.precioARG ?? b.precioDOL ?? 0;
             return priceA - priceB;
           });
         }
 
         setPropiedades(sortedData);
       } catch (error) {
-        console.error("Error al cargar propiedades:", error);
         setError("Error al cargar las propiedades");
       } finally {
         setLoading(false);

@@ -20,62 +20,62 @@ export default function FiltersSection({
 }) {
   return (
     <>
+      {/* Mobile toggle */}
       <div className="lg:hidden mb-4 flex gap-2">
-        <Button
+        <button
           onClick={() => setShowFilters(!showFilters)}
-          className="flex items-center gap-2 w-full sm:w-auto"
+          className="btn-primary text-xs flex items-center gap-2 flex-1 sm:flex-none justify-center"
         >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
               d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 12.414V19a1 1 0 01-.447.894l-4 3A1 1 0 018 22v-9.586L3.293 6.707A1 1 0 013 6V4z"
             />
           </svg>
-          {showFilters ? "Ocultar Filtros" : "Mostrar Filtros"}
-        </Button>
-        <Button onClick={clearFilters} variant="secondary" className="w-full sm:w-auto">
-          Limpiar Filtros
-        </Button>
+          {showFilters ? "Ocultar filtros" : "Filtros"}
+        </button>
+        <button onClick={clearFilters} className="btn-secondary text-xs flex-1 sm:flex-none">
+          Limpiar
+        </button>
       </div>
+
+      {/* Panel */}
       <aside
         className={`${
           showFilters ? "block" : "hidden"
-        } lg:block space-y-4 bg-white p-7 rounded-lg shadow-md lg:shadow-none lg:p-2.5 mb-6 lg:mb-0 transition-all duration-300`}
+        } lg:block space-y-5 bg-white p-6 rounded-lg border border-[#e7e0d5] lg:border-0 lg:bg-transparent lg:p-2 mb-6 lg:mb-0`}
       >
         <div className="flex justify-between items-center">
-          <p className="block text-xs font-medium text-gray-900">Filtros</p>
+          <p className="font-body text-[11px] font-semibold uppercase tracking-wide text-[#78716c]">
+            Filtros
+          </p>
           <button
             onClick={clearFilters}
-            className="text-sm text-indigo-600 hover:text-indigo-800 hidden lg:block"
+            className="hidden lg:block font-body text-xs text-[#1a2e44] hover:text-[#b8860b] transition-colors"
           >
-            Limpiar Filtros
+            Limpiar todo
           </button>
         </div>
+
+        {/* Ubicación */}
         <div>
           <FormField
             label="Ubicación"
             name="ubicacion"
-            placeholder="Ej: San isidro"
+            placeholder="Ej: San Isidro"
             value={filters.ubicacion || ""}
             onChange={handleUbicacionChange}
           />
         </div>
+
+        {/* Tipo de propiedad */}
         <div>
-          <label htmlFor="tipo" className="block text-xs font-medium text-gray-700">
-            Tipo de Propiedad
+          <label htmlFor="tipo" className="block font-body text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-1">
+            Tipo de propiedad
           </label>
           <select
             id="tipo"
             name="tipo"
-            className="mt-1 w-full rounded border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            className="form-input"
             value={filters.tipo || ""}
             onChange={(e) => handleTipoChange(e.target.value)}
           >
@@ -86,9 +86,13 @@ export default function FiltersSection({
             ))}
           </select>
         </div>
+
+        {/* Superficie */}
         <div>
-          <p className="block text-xs font-medium text-gray-700">Superficie (m²)</p>
-          <div className="mt-2 flex gap-2">
+          <p className="font-body text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-1">
+            Superficie (m²)
+          </p>
+          <div className="flex gap-2">
             <FormField
               name="superficieMin"
               type="number"
@@ -109,37 +113,44 @@ export default function FiltersSection({
             />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-9">
+
+        {/* Habitaciones + Baños */}
+        <div className="grid grid-cols-2 gap-6">
           <div>
-            <p className="block text-xs font-medium text-gray-700">Habitaciones</p>
-            <div className="mt-1 space-y-2">
+            <p className="font-body text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-2">
+              Habitaciones
+            </p>
+            <div className="space-y-2">
               {habitacionesOptions.map((n) => (
-                <label key={n} className="flex items-center gap-2">
+                <label key={n} className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
-                    className="h-5 w-5 rounded border-gray-300 flex-shrink-0"
+                    className="h-4 w-4 rounded border-[#e7e0d5] accent-[#1a2e44] flex-shrink-0"
                     checked={filters.habitaciones.includes(n.toString())}
                     onChange={() => handleHabitacionesChange(n.toString())}
                   />
-                  <span className="text-sm font-medium text-gray-700 whitespace-nowrap">
-                    {n} habitación{n !== 1 ? "es" : ""}
+                  <span className="font-body text-xs text-[#1c1917] whitespace-nowrap">
+                    {n} hab.
                   </span>
                 </label>
               ))}
             </div>
           </div>
+
           <div>
-            <p className="block text-xs font-medium text-gray-700">Baños</p>
-            <div className="mt-1 space-y-2">
+            <p className="font-body text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-2">
+              Baños
+            </p>
+            <div className="space-y-2">
               {banosOptions.map((n) => (
-                <label key={n} className="flex items-center gap-2">
+                <label key={n} className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
-                    className="h-5 w-5 rounded border-gray-300 flex-shrink-0"
+                    className="h-4 w-4 rounded border-[#e7e0d5] accent-[#1a2e44] flex-shrink-0"
                     checked={filters.banos.includes(n.toString())}
                     onChange={() => handleBanosChange(n.toString())}
                   />
-                  <span className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                  <span className="font-body text-xs text-[#1c1917] whitespace-nowrap">
                     {n} baño{n !== 1 ? "s" : ""}
                   </span>
                 </label>
@@ -147,30 +158,32 @@ export default function FiltersSection({
             </div>
           </div>
         </div>
+
+        {/* Operación */}
         <div>
-          <p className="block text-xs font-medium text-gray-700">Operacion</p>
-          <div className="mt-1 space-y-2">
+          <p className="font-body text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-2">
+            Operación
+          </p>
+          <div className="space-y-2">
             {estadoOptions.map(({ value, label }) => (
-              <label key={value} className="flex items-center gap-2">
+              <label key={value} className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="size-5 rounded border-gray-300"
+                  className="h-4 w-4 rounded border-[#e7e0d5] accent-[#1a2e44]"
                   checked={(filters.tipoOperacion || []).includes(value)}
                   onChange={() => handleTipoOperacionChange(value)}
                 />
-                <span className="text-sm font-medium text-gray-700">{label}</span>
+                <span className="font-body text-xs text-[#1c1917]">{label}</span>
               </label>
             ))}
           </div>
         </div>
-        <div className="lg:hidden mt-4">
-          <Button
-            onClick={() => setShowFilters(false)}
-            variant="secondary"
-            className="w-full"
-          >
-            Cerrar Filtros
-          </Button>
+
+        {/* Mobile close */}
+        <div className="lg:hidden pt-2">
+          <button onClick={() => setShowFilters(false)} className="btn-secondary w-full text-xs">
+            Cerrar filtros
+          </button>
         </div>
       </aside>
     </>
