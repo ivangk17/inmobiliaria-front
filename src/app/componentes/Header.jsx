@@ -38,10 +38,10 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="Fiore j. Folino Propiedades"
-              width={180}
-              height={90}
+              width={200}
+              height={40}
+              className="mr-2"
               priority
-              style={{ width: "180px", height: "90px", objectFit: "contain" }}
             />
           </Link>
 
