@@ -15,6 +15,12 @@ const nextConfig = {
         destination: '/inicio',
         permanent: true,
       },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'fiorejfolinopropiedades.ar' }],
+        destination: 'https://www.fiorejfolinopropiedades.ar/:path*',
+        permanent: true,
+      },
     ]
   },
   async headers() {

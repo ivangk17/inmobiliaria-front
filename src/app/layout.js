@@ -60,7 +60,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <head>
-        <link rel="canonical" href="https://www.fiorejfolinopropiedades.ar" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#1a2e44" />
       </head>

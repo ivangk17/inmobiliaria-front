@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import PropiedadClient from "./PropiedadClient";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API;
@@ -53,6 +54,17 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function PropiedadPage() {
-  return <PropiedadClient />;
+export default async function PropiedadPage({ params }) {
+  const res = await fetch(
+    `${BACKEND_URL}/propiedades/listarPropiedades/${params.id}`,
+    { next: { revalidate: 3600 } }
+  );
+
+  if (!res.ok) {
+    notFound();
+  }
+
+  const propiedad = await res.json();
+
+  return <PropiedadClient propiedadInicial={propiedad} />;
 }

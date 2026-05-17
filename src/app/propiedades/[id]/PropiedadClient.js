@@ -84,13 +84,13 @@ function FeatureGrid({ propiedad }) {
   );
 }
 
-export default function PropiedadClient() {
+export default function PropiedadClient({ propiedadInicial }) {
   const {
     propiedad, activeTab, setActiveTab, showModal, setShowModal,
     contactForm, loading, status, showImageModal, setShowImageModal,
     currentImageIndex, allImages, handlePrevImage, handleNextImage,
     openImageModal, handleContactChange, handleContactSubmit,
-  } = usePropiedad();
+  } = usePropiedad(propiedadInicial);
 
   if (!propiedad) return <LoadingAndError loading={true} />;
 

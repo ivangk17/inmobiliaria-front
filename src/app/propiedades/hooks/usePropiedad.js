@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Swal from "sweetalert2";
 
-export function usePropiedad() {
+export function usePropiedad(propiedadInicial) {
   const { id } = useParams();
-  const [propiedad, setPropiedad] = useState(null);
+  const [propiedad, setPropiedad] = useState(propiedadInicial ?? null);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("detalles");
   const [showModal, setShowModal] = useState(false);
@@ -21,7 +21,8 @@ export function usePropiedad() {
   });
 
   useEffect(() => {
-    if (id) {
+    // Solo fetchear si no se recibió dato del server (navegación client-side)
+    if (!propiedadInicial && id) {
       fetchPropiedad();
     }
   }, [id]);
@@ -32,6 +33,12 @@ export function usePropiedad() {
       const response = await fetch(
         `https://inmobiliaria-back.onrender.com/api/propiedades/listarPropiedades/${id}`
       );
+
+      if (response.status === 404 || response.status === 400) {
+        // Propiedad no encontrada: redirigir a página 404
+        window.location.href = "/404";
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Error al cargar la propiedad");
