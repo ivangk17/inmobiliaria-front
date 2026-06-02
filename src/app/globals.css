@@ -2,21 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Design Tokens ─────────────────────────────────────────── */
+/* ─── Design Tokens ─────────────────────────────────────────────
+   Rediseño: paleta alineada al logo (azul acero) sobre navy.
+   Se conservan TODOS los nombres de clase usados por los componentes
+   (btn-primary, btn-secondary, btn-gold, section-eyebrow, property-card,
+   nav-link, price-tag, form-input) — solo cambia el aspecto.
+   ──────────────────────────────────────────────────────────────── */
 :root {
   --font-display: "Playfair Display", Georgia, serif;
   --font-body:    "DM Sans", system-ui, sans-serif;
 
   --color-navy:        #1a2e44;
   --color-navy-dark:   #0f1e2e;
-  --color-gold:        #b8860b;
-  --color-gold-light:  #d4a843;
-  --color-bg:          #f5f2ed;
+
+  /* Acento de marca (azul del logo) — reemplaza al dorado anterior */
+  --color-accent:      #1f6fa8;
+  --color-accent-dark: #195a8a;
+
+  /* Aliases retro-compatibles: el código viejo que use estos tokens
+     seguirá funcionando, ahora en azul. */
+  --color-gold:        #1f6fa8;
+  --color-gold-light:  #2a82c4;
+
+  --color-bg:          #f6f3ee;
   --color-surface:     #ffffff;
   --color-text:        #1c1917;
-  --color-muted:       #78716c;
+  --color-muted:       #736b63;
   --color-border:      #e7e0d5;
-  --color-border-dark: #c8bfb2;
+  --color-border-dark: #cabfb0;
 }
 
 /* ─── Base ───────────────────────────────────────────────────── */
@@ -38,7 +51,6 @@
     letter-spacing: -0.01em;
   }
 
-  /* Inputs */
   input, select, textarea {
     font-family: var(--font-body);
   }
@@ -49,34 +61,16 @@
 
   /* Property Card */
   .property-card {
-    @apply bg-white rounded-lg overflow-hidden flex flex-col;
+    @apply bg-white rounded-xl overflow-hidden flex flex-col;
     border: 1px solid var(--color-border);
     transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     position: relative;
   }
 
-  .property-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: var(--color-gold);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.28s ease;
-    z-index: 1;
-  }
-
   .property-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 40px rgba(26, 46, 68, 0.12), 0 4px 12px rgba(26, 46, 68, 0.06);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 44px rgba(26, 46, 68, 0.14), 0 4px 12px rgba(26, 46, 68, 0.06);
     border-color: var(--color-border-dark);
-  }
-
-  .property-card:hover::before {
-    transform: scaleY(1);
   }
 
   /* Nav Link */
@@ -91,10 +85,10 @@
     content: '';
     position: absolute;
     left: 0;
-    bottom: -2px;
+    bottom: -3px;
     width: 0;
-    height: 1.5px;
-    background: var(--color-gold);
+    height: 2px;
+    background: var(--color-accent);
     transition: width 0.25s ease;
   }
 
@@ -109,7 +103,7 @@
 
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium tracking-wide rounded;
+    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold tracking-wide rounded-lg;
     background: var(--color-navy);
     color: white;
     border: 1.5px solid var(--color-navy);
@@ -119,12 +113,12 @@
 
   .btn-primary:hover {
     background: var(--color-navy-dark);
-    box-shadow: 0 4px 14px rgba(26, 46, 68, 0.25);
-    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(26, 46, 68, 0.28);
+    transform: translateY(-2px);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium tracking-wide rounded;
+    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold tracking-wide rounded-lg;
     background: transparent;
     color: var(--color-navy);
     border: 1.5px solid var(--color-border-dark);
@@ -134,53 +128,54 @@
 
   .btn-secondary:hover {
     border-color: var(--color-navy);
-    background: rgba(26, 46, 68, 0.04);
-    transform: translateY(-1px);
+    background: rgba(26, 46, 68, 0.05);
+    transform: translateY(-2px);
   }
 
+  /* btn-gold se mantiene por compatibilidad, ahora en azul de marca */
   .btn-gold {
-    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium tracking-wide rounded;
-    background: var(--color-gold);
+    @apply inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold tracking-wide rounded-lg;
+    background: var(--color-accent);
     color: white;
-    border: 1.5px solid var(--color-gold);
+    border: 1.5px solid var(--color-accent);
     transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     font-family: var(--font-body);
   }
 
   .btn-gold:hover {
-    background: #9a7009;
-    box-shadow: 0 4px 14px rgba(184, 134, 11, 0.3);
-    transform: translateY(-1px);
+    background: var(--color-accent-dark);
+    box-shadow: 0 10px 24px rgba(31, 111, 168, 0.32);
+    transform: translateY(-2px);
   }
 
   /* Section heading */
   .section-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-family: var(--font-body);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   .section-eyebrow::before,
   .section-eyebrow::after {
     content: '';
     display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--color-gold);
+    width: 26px;
+    height: 1.5px;
+    background: var(--color-accent);
   }
 
-  /* Gold price badge */
+  /* Price badge */
   .price-tag {
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--color-gold);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-navy);
     letter-spacing: -0.01em;
   }
 
@@ -200,7 +195,7 @@
 
   /* Form input */
   .form-input {
-    @apply w-full rounded border px-3 py-2 text-sm outline-none;
+    @apply w-full rounded-lg border px-3 py-2 text-sm outline-none;
     background: white;
     border-color: var(--color-border);
     color: var(--color-text);
@@ -209,7 +204,7 @@
   }
 
   .form-input:focus {
-    border-color: var(--color-navy);
-    box-shadow: 0 0 0 3px rgba(26, 46, 68, 0.08);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(31, 111, 168, 0.12);
   }
 }

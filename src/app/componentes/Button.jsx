@@ -12,10 +12,10 @@ export default function Button({
   const variants = {
     primary:  "bg-[#1a2e44] text-white hover:bg-[#0f1e2e]",
     secondary: "bg-transparent text-[#1a2e44] border border-[#c8bfb2] hover:border-[#1a2e44] hover:bg-[#1a2e44]/[0.04]",
-    danger:   "bg-red-600 text-white hover:bg-red-700",
-    success:  "bg-green-600 text-white hover:bg-green-700",
-    warning:  "bg-[#b8860b] text-white hover:bg-[#9a7009]",
-    blue:     "bg-[#1a2e44] text-white hover:bg-[#0f1e2e]",
+    danger:   "bg-[#b4452e] text-white hover:bg-[#9a3826]",
+    success:  "bg-[#1f6fa8] text-white hover:bg-[#195a8a]",
+    warning:  "bg-[#c79a3e] text-white hover:bg-[#ad8431]",
+    blue:     "bg-[#1f6fa8] text-white hover:bg-[#195a8a]",
   };
 
   const sizes = {
