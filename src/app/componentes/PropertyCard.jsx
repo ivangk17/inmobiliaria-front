@@ -16,12 +16,12 @@ function TipoBadge({ propiedad }) {
 
   return (
     <span
-      className={`absolute bottom-3 left-3 z-10 px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase rounded-full ${
+      className={`absolute bottom-3 left-3 z-10 px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase rounded-sm ${
         isVenta
-          ? "bg-[#1f6fa8] text-white"
+          ? "bg-[#1a2e44] text-white"
           : tipo === "fondo_comercio"
           ? "bg-[#78716c] text-white"
-          : "bg-[#1a2e44] text-white"
+          : "bg-white text-[#1a2e44] border border-[#e7e0d5]"
       }`}
     >
       {label}
@@ -73,7 +73,7 @@ function PropertyFeatures({ propiedad }) {
   if (features.length === 0) return null;
 
   return (
-    <p className="text-xs text-[#78716c] font-body mt-3 pt-3 border-t border-[#e7e0d5] flex flex-wrap gap-x-2">
+    <p className="text-xs text-[#78716c] font-body mt-2 flex flex-wrap gap-x-2">
       {features.map((f, i) => (
         <span key={i} className="flex items-center gap-1">
           {i > 0 && <span className="text-[#c8bfb2]">·</span>}
@@ -108,15 +108,15 @@ export default function PropertyCard({
           />
           <TipoBadge propiedad={propiedad} />
           {propiedad.destacada && (
-            <span className="absolute top-3 right-3 z-10 bg-[#1f6fa8] text-white text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full">
+            <span className="absolute top-3 right-3 z-10 bg-[#b8860b] text-white text-[10px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded-sm">
               Destacada
             </span>
           )}
         </div>
 
         {/* Info */}
-        <div className="p-5 pb-4">
-          <p className="text-[11px] font-semibold tracking-wide uppercase text-[#78716c] mb-1 font-body truncate">
+        <div className="p-4 pb-3">
+          <p className="text-[11px] font-medium tracking-wide uppercase text-[#78716c] mb-1 font-body truncate">
             {propiedad.tipo} &mdash; {propiedad.ubicacion}
           </p>
           <h3 className="font-display text-[1.05rem] font-semibold text-[#1c1917] leading-snug line-clamp-2 mb-2">
@@ -129,7 +129,7 @@ export default function PropertyCard({
 
       {/* Admin controls */}
       {token && onDelete && onToggleDestacada && (
-        <div className="px-5 pb-5 flex flex-wrap gap-2 border-t border-[#e7e0d5] pt-3 mt-1">
+        <div className="px-4 pb-4 flex flex-wrap gap-2 border-t border-[#e7e0d5] pt-3 mt-1">
           <StyledLink href={`/admin/editar/${propiedad._id}`} variant="blue" className="text-xs px-3 py-1.5">
             Editar
           </StyledLink>

@@ -41,109 +41,97 @@ export default function InicioClient() {
       }) }} />
 
       {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        {/* Fondo de marca (navy + brillo azul + textura sutil) */}
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            background:
-              "radial-gradient(65% 85% at 88% 8%, rgba(31,111,168,.34), transparent 58%), linear-gradient(120deg, #22405d 0%, #1a2e44 50%, #0f1e2e 100%)",
-          }}
+      <section className="relative overflow-hidden bg-[#f0ece4]">
+        {/* Fondo decorativo */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{ backgroundImage: "repeating-linear-gradient(45deg, #1a2e44 0, #1a2e44 1px, transparent 0, transparent 50%)", backgroundSize: "24px 24px" }}
         />
-        <div
-          className="absolute inset-0 z-[1] pointer-events-none"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0, rgba(255,255,255,.035) 1px, transparent 0, transparent 26px)",
-          }}
-        />
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#e8e2d8]/60 to-transparent pointer-events-none" />
 
-        <div className="relative z-[2] mx-auto max-w-screen-xl px-6 pt-24 pb-36 sm:pt-28">
-          <div className="max-w-2xl">
-            <p className="section-eyebrow mb-6 !text-white [&::before]:!bg-white/70 [&::after]:!bg-white/70">
-              Más de 50 años en San Fernando
-            </p>
+        <div className="relative mx-auto max-w-screen-xl px-6 py-20 sm:py-28 lg:py-36">
+          <div className="max-w-2xl animate-fade-up">
+            <p className="section-eyebrow mb-6">50 años de trayectoria</p>
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] mb-6">
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-[#1c1917] leading-[1.05] mb-6">
               Encontrá tu{" "}
-              <em className="not-italic relative whitespace-nowrap">
+              <em className="not-italic text-[#1a2e44] relative">
                 hogar ideal
-                <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-[#1f6fa8] rounded-full" />
+                <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-[#b8860b] rounded-full" />
               </em>
               {" "}en Buenos Aires
             </h1>
 
-            <p className="font-body text-lg text-white/80 leading-relaxed mb-8 max-w-lg">
-              Especialistas en <strong className="text-white font-semibold">venta y alquiler</strong> en San Fernando
-              y zona norte. Asesoramiento personalizado y propiedades verificadas desde 1970.
+            <p className="font-body text-lg text-[#78716c] leading-relaxed mb-8 max-w-lg">
+              Especialistas en <strong className="text-[#1c1917] font-semibold">venta y alquiler</strong> en San Fernando
+              y alrededores. Asesoramiento personalizado desde 1970.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/propiedades" className="inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-semibold bg-white text-[#1a2e44] transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(0,0,0,.18)]">
+            <div className="flex flex-col sm:flex-row gap-3 animate-fade-up-2">
+              <Link href="/propiedades" className="btn-primary">
                 Ver propiedades
               </Link>
-              <Link href="/contacto" className="inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-semibold bg-transparent text-white border border-white/50 transition hover:border-white hover:bg-white/10">
+              <Link href="/contacto" className="btn-secondary">
                 Consulta gratuita
               </Link>
             </div>
           </div>
-        </div>
 
-        {/* Search bar (flotante, superpuesta) */}
-        <div className="relative z-[2] mx-auto max-w-screen-xl px-6 -mt-24">
-          <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-[#e7e0d5] shadow-[0_18px_50px_rgba(26,46,68,.16)] p-5">
-            <p className="font-display text-base font-semibold text-[#1c1917] mb-4">Búsqueda rápida</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <div className="col-span-2 sm:col-span-1 lg:col-span-2">
-                <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#736b63] mb-1">Ubicación</label>
-                <input
-                  className="form-input"
-                  name="ubicacion"
-                  placeholder="San Fernando, Beccar, Victoria..."
-                  value={filters.ubicacion || ""}
-                  onChange={handleInputChange}
-                />
+          {/* Search bar */}
+          <div className="mt-14 animate-fade-up-3">
+            <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-[#e7e0d5] shadow-[0_4px_24px_rgba(26,46,68,0.07)] p-5">
+              <p className="font-display text-base font-semibold text-[#1c1917] mb-4">Búsqueda rápida</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div className="col-span-2 sm:col-span-1 lg:col-span-2">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-1">Ubicación</label>
+                  <input
+                    className="form-input"
+                    name="ubicacion"
+                    placeholder="San Fernando, Vicente López..."
+                    value={filters.ubicacion || ""}
+                    onChange={handleInputChange}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-1">Tipo</label>
+                  <select className="form-input" name="tipo" value={filters.tipo || ""} onChange={handleInputChange}>
+                    {tiposPropiedad.map(({ value, label, disabled }) => (
+                      <option key={value} value={value} disabled={disabled}>{label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-1">Habitaciones</label>
+                  <input className="form-input" name="habitaciones" type="number" min="1" placeholder="Ej: 3" value={filters.habitaciones || ""} onChange={handleInputChange} />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#78716c] mb-1">Operación</label>
+                  <select className="form-input" name="operacion" value={filters.operacion || ""} onChange={handleInputChange}>
+                    {operacionOptions.map(({ value, label, disabled }) => (
+                      <option key={value} value={value} disabled={disabled}>{label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex items-end">
+                  <button type="submit" className="btn-primary w-full">Buscar</button>
+                </div>
               </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#736b63] mb-1">Tipo</label>
-                <select className="form-input" name="tipo" value={filters.tipo || ""} onChange={handleInputChange}>
-                  {tiposPropiedad.map(({ value, label, disabled }) => (
-                    <option key={value} value={value} disabled={disabled}>{label}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#736b63] mb-1">Habitaciones</label>
-                <input className="form-input" name="habitaciones" type="number" min="1" placeholder="Ej: 3" value={filters.habitaciones || ""} onChange={handleInputChange} />
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wide text-[#736b63] mb-1">Operación</label>
-                <select className="form-input" name="operacion" value={filters.operacion || ""} onChange={handleInputChange}>
-                  {operacionOptions.map(({ value, label, disabled }) => (
-                    <option key={value} value={value} disabled={disabled}>{label}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="flex items-end">
-                <button type="submit" className="btn-primary w-full justify-center">Buscar</button>
-              </div>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
       </section>
 
       {/* ── Stats bar ────────────────────────────────────────── */}
       <section className="bg-[#1a2e44] text-white">
         <div className="mx-auto max-w-screen-xl px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+          <div className="grid grid-cols-3 divide-x divide-white/10">
             {[
-              { value: "+50", label: "Años de trayectoria" },
+              { value: "+50", label: "Años de experiencia" },
               { value: "100%", label: "Propiedades verificadas" },
               { value: "San Fernando", label: "Zona de especialidad" },
             ].map(({ value, label }) => (
-              <div key={label} className="py-7 text-center">
-                <p className="font-display text-2xl font-bold text-white">{value}</p>
-                <p className="font-body text-xs text-white/60 mt-1 tracking-wide">{label}</p>
+              <div key={label} className="py-5 text-center">
+                <p className="font-display text-2xl font-bold text-[#d4a843]">{value}</p>
+                <p className="font-body text-xs text-white/60 mt-0.5 tracking-wide">{label}</p>
               </div>
             ))}
           </div>
@@ -151,23 +139,23 @@ export default function InicioClient() {
       </section>
 
       {/* ── Propiedades Destacadas ──────────────────────────── */}
-      <section className="py-20 bg-[#f6f3ee]">
+      <section className="py-20 bg-[#f5f2ed]">
         <div className="mx-auto max-w-screen-xl px-6">
           <div className="text-center mb-12">
-            <p className="section-eyebrow mb-4 justify-center">Selección especial</p>
+            <p className="section-eyebrow mb-4">Selección especial</p>
             <h2 className="font-display text-4xl font-bold text-[#1c1917] mb-3">
               Propiedades Destacadas
             </h2>
-            <p className="font-body text-[#736b63] max-w-xl mx-auto text-sm leading-relaxed">
-              Una selección cuidada de las mejores oportunidades disponibles en San Fernando y alrededores.
+            <p className="font-body text-[#78716c] max-w-xl mx-auto text-sm leading-relaxed">
+              Una selección cuidadosa de las mejores opciones disponibles en San Fernando y alrededores.
             </p>
           </div>
 
-          <LoadingAndError loading={loadingDestacadas} error={errorDestacadas} loadingClassName="text-center text-[#736b63] py-12" errorClassName="text-center text-red-600 py-12" />
+          <LoadingAndError loading={loadingDestacadas} error={errorDestacadas} loadingClassName="text-center text-[#78716c] py-12" errorClassName="text-center text-red-600 py-12" />
 
           {propiedadesDestacadas.length === 0 && !loadingDestacadas && !errorDestacadas && (
             <div className="text-center py-12">
-              <p className="font-body text-[#736b63] mb-4">Próximamente nuevas propiedades destacadas</p>
+              <p className="font-body text-[#78716c] mb-4">Próximamente nuevas propiedades destacadas</p>
               <Link href="/propiedades" className="btn-primary">Ver todas las propiedades</Link>
             </div>
           )}
@@ -207,24 +195,24 @@ export default function InicioClient() {
               <p className="section-eyebrow mb-5">Quiénes somos</p>
               <h2 className="font-display text-4xl font-bold text-[#1c1917] leading-tight mb-6">
                 Fiore j. Folino Propiedades,{" "}
-                <em className="text-[#1f6fa8]">tu inmobiliaria de confianza</em>
+                <em className="text-[#1a2e44]">tu inmobiliaria de confianza</em>
               </h2>
-              <p className="font-body text-[#736b63] leading-relaxed mb-6 text-sm">
+              <p className="font-body text-[#78716c] leading-relaxed mb-6 text-sm">
                 Con más de <strong className="text-[#1c1917]">50 años de experiencia</strong> en el mercado
-                inmobiliario de Buenos Aires, conectamos familias con su hogar ideal.
+                inmobiliario de Buenos Aires, nos especializamos en conectar familias con su hogar ideal.
                 Cada propiedad que gestionamos pasa por un riguroso proceso de verificación.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  "Más de 50 años de trayectoria en zona norte",
+                  "Más de 50 años de trayectoria en Buenos Aires",
                   "Atención personalizada en cada etapa",
                   "Propiedades verificadas y asesoramiento legal",
                   "Zona de especialidad: San Fernando y alrededores",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 font-body text-sm text-[#1c1917]">
-                    <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-[#1f6fa8] flex items-center justify-center">
-                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-                        <path d="M5 12l5 5 9-9" />
+                    <span className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-[#b8860b]/15 flex items-center justify-center">
+                      <svg className="w-2.5 h-2.5 text-[#b8860b]" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                     </span>
                     {item}
@@ -237,14 +225,14 @@ export default function InicioClient() {
               </div>
             </div>
 
-            <div className="bg-[#1a2e44] rounded-2xl p-8 lg:p-10 flex flex-col gap-6">
+            <div className="bg-[#1a2e44] rounded-lg p-8 lg:p-10 flex flex-col gap-6">
               {[
                 { value: "+50", label: "Años de trayectoria", sub: "Desde 1970 en el mercado" },
                 { value: "100%", label: "Propiedades verificadas", sub: "Proceso de control riguroso" },
                 { value: "San Fernando", label: "Zona de especialidad", sub: "y alrededores de Buenos Aires" },
               ].map(({ value, label, sub }) => (
                 <div key={label} className="flex items-start gap-5 pb-6 border-b border-white/10 last:border-0 last:pb-0">
-                  <p className="font-display text-3xl font-bold text-[#3b8fc9] w-24 flex-shrink-0 leading-none pt-1">{value}</p>
+                  <p className="font-display text-3xl font-bold text-[#d4a843] w-24 flex-shrink-0 leading-none pt-1">{value}</p>
                   <div>
                     <p className="font-body text-sm font-semibold text-white leading-snug">{label}</p>
                     <p className="font-body text-xs text-white/45 mt-0.5">{sub}</p>
@@ -258,32 +246,34 @@ export default function InicioClient() {
 
       {/* ── CTA Final ───────────────────────────────────────── */}
       <section className="py-20 bg-[#1a2e44] relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(90% 140% at 100% 0%, rgba(31,111,168,.4), transparent 60%)", opacity: 0.7 }}
+        <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
+          style={{ backgroundImage: "repeating-linear-gradient(-45deg, #ffffff 0, #ffffff 1px, transparent 0, transparent 50%)", backgroundSize: "20px 20px" }}
         />
         <div className="relative mx-auto max-w-screen-xl px-6 text-center">
-          <p className="section-eyebrow mb-5 justify-center">Estamos para ayudarte</p>
+          <p className="section-eyebrow text-[#d4a843] mb-5" style={{ "--tw-ring-color": "#d4a843" }}>
+            Estamos para ayudarte
+          </p>
           <h2 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
-            ¿Buscás tu próxima propiedad?
+            ¿Necesitás encontrar tu propiedad ideal?
           </h2>
           <p className="font-body text-white/60 mb-10 max-w-xl mx-auto text-sm leading-relaxed">
-            Contactanos hoy. Nuestro equipo te guía en cada paso del proceso, sin compromiso.
+            Contáctanos hoy. Nuestro equipo te guiará en cada paso del proceso, sin compromiso.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl mx-auto mb-10">
             {[
-              { title: "Visitanos", desc: "Constitución 1100, San Fernando" },
-              { title: "Llamanos", desc: "4746-2042 / 4744-5787" },
-              { title: "Escribinos", desc: "Fiorefolino_inmobiliaria@hotmail.com" },
-            ].map(({ title, desc }) => (
-              <div key={title} className="rounded-xl border border-white/10 bg-white/[0.06] p-5">
+              { icon: "📍", title: "Visitanos", desc: "Constitución 1100, San Fernando" },
+              { icon: "📞", title: "Llamanos", desc: "4746-2042 / 47445787" },
+              { icon: "📧", title: "Escribinos", desc: "Fiorefolino_inmobiliaria@hotmail.com" },
+            ].map(({ icon, title, desc }) => (
+              <div key={title} className="text-center">
+                <p className="text-2xl mb-1">{icon}</p>
                 <p className="font-body text-sm font-semibold text-white mb-0.5">{title}</p>
-                <p className="font-body text-xs text-white/55 break-words">{desc}</p>
+                <p className="font-body text-xs text-white/50">{desc}</p>
               </div>
             ))}
           </div>
           <Link href="/contacto" className="btn-gold">
-            Solicitar consulta gratuita
+            Consulta gratuita ahora
           </Link>
         </div>
       </section>

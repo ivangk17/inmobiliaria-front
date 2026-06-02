@@ -103,11 +103,11 @@ export default function PropiedadForm({
         min="0"
         max="10000"
       />
-
+      
       {/* CAMPOS DE PRECIO */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <FormField
-          label="Precio en Pesos Argentinos (ARS)"
+          label="💰 Precio en Pesos Argentinos (ARS)"
           name="precioARG"
           type="number"
           value={formData.precioARG}
@@ -117,7 +117,7 @@ export default function PropiedadForm({
           min="0"
         />
         <FormField
-          label="Precio en Dólares (USD)"
+          label="💵 Precio en Dólares (USD)"
           name="precioDOL"
           type="number"
           value={formData.precioDOL}
@@ -170,7 +170,7 @@ export default function PropiedadForm({
           <button
             type="button"
             onClick={handleRemoveImagenPrincipal}
-            className="absolute top-2 right-2 bg-[#b4452e] text-white text-sm w-6 h-6 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+            className="absolute top-2 right-2 bg-red-600 text-white text-sm w-6 h-6 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
           >
             ✕
           </button>
@@ -200,7 +200,7 @@ export default function PropiedadForm({
               <button
                 type="button"
                 onClick={() => handleRemoveImagenAdicional(index)}
-                className="absolute top-1 right-1 bg-[#b4452e] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                className="absolute top-1 right-1 bg-red-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200"
               >
                 ✕
               </button>
@@ -209,7 +209,7 @@ export default function PropiedadForm({
         </div>
       )}
 
-      <Button type="submit" disabled={loading} className="w-full btn-primary justify-center py-3">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? "Procesando..." : submitText}
       </Button>
     </form>

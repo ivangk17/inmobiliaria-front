@@ -25,32 +25,28 @@ function PriceBlock({ propiedad }) {
   const fmt = (n) => n.toLocaleString("es-AR");
 
   return (
-    <div className="bg-[#1a2e44] rounded-lg p-6 text-white relative overflow-hidden">
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(90% 120% at 100% 0%, rgba(31,111,168,.4), transparent 60%)" }}
-      />
-      <p className="relative font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50 mb-3">
+    <div className="bg-[#1a2e44] rounded-lg p-6 text-white">
+      <p className="font-body text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50 mb-3">
         Precio
       </p>
       {!hasARG && !hasDOL && !hasLegacy ? (
-        <p className="relative font-display text-2xl font-bold text-white">Consultar</p>
+        <p className="font-display text-2xl font-bold text-[#d4a843]">Consultar</p>
       ) : (
-        <div className="relative space-y-1">
+        <div className="space-y-1">
           {hasARG && (
-            <p className="font-display text-2xl font-bold text-white">
+            <p className="font-display text-2xl font-bold text-[#d4a843]">
               ${fmt(propiedad.precioARG)}{" "}
               <span className="text-sm font-body font-normal text-white/50">ARS</span>
             </p>
           )}
           {hasDOL && (
-            <p className="font-display text-2xl font-bold text-white">
+            <p className="font-display text-2xl font-bold text-[#d4a843]">
               U$S {fmt(propiedad.precioDOL)}{" "}
               <span className="text-sm font-body font-normal text-white/50">USD</span>
             </p>
           )}
           {hasLegacy && (
-            <p className="font-display text-2xl font-bold text-white">
+            <p className="font-display text-2xl font-bold text-[#d4a843]">
               ${fmt(propiedad.precio)}
             </p>
           )}
@@ -159,14 +155,14 @@ export default function PropiedadClient({ propiedadInicial }) {
           <div className="mb-8">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span
-                className={`font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${
-                  isVenta ? "bg-[#1f6fa8] text-white" : "bg-[#1a2e44] text-white"
+                className={`font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-sm ${
+                  isVenta ? "bg-[#1a2e44] text-white" : "bg-white text-[#1a2e44] border border-[#e7e0d5]"
                 }`}
               >
                 {tipoLabel}
               </span>
               {propiedad.destacada && (
-                <span className="font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[#c79a3e] text-white">
+                <span className="font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-sm bg-[#b8860b] text-white">
                   Destacada
                 </span>
               )}
@@ -175,7 +171,7 @@ export default function PropiedadClient({ propiedadInicial }) {
               {propiedad.titulo}
             </h1>
             <div className="flex items-center gap-1.5 font-body text-sm text-[#78716c]">
-              <svg className="w-4 h-4 flex-shrink-0 text-[#1f6fa8]" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
               </svg>
               <span>{propiedad.ubicacion}</span>
@@ -200,7 +196,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                 />
                 <div className="absolute inset-0 bg-[#1a2e44]/0 group-hover:bg-[#1a2e44]/10 transition-colors duration-300" />
                 {allImages.length > 1 && (
-                  <div className="absolute bottom-4 right-4 bg-[#1a2e44]/70 text-white font-body text-xs px-3 py-1 rounded-md backdrop-blur-sm">
+                  <div className="absolute bottom-4 right-4 bg-[#1a2e44]/70 text-white font-body text-xs px-3 py-1 rounded-sm backdrop-blur-sm">
                     {allImages.length} fotos
                   </div>
                 )}
@@ -212,7 +208,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                   {propiedad.imagenes.slice(0, 7).map((img, i) => (
                     <div
                       key={i}
-                      className="relative cursor-pointer rounded-md overflow-hidden border border-[#e7e0d5] group"
+                      className="relative cursor-pointer rounded overflow-hidden border border-[#e7e0d5] group"
                       onClick={() => openImageModal(i + 1)}
                     >
                       <img
@@ -226,7 +222,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                   ))}
                   {propiedad.imagenes.length > 7 && (
                     <div
-                      className="relative cursor-pointer rounded-md border border-[#e7e0d5] bg-[#f5f2ed] flex items-center justify-center h-20 hover:bg-[#ede8df] transition-colors"
+                      className="relative cursor-pointer rounded border border-[#e7e0d5] bg-[#f5f2ed] flex items-center justify-center h-20 hover:bg-[#ede8df] transition-colors"
                       onClick={() => openImageModal(8)}
                     >
                       <span className="font-body text-sm text-[#78716c] font-medium">+{propiedad.imagenes.length - 7}</span>
@@ -244,7 +240,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                       onClick={() => setActiveTab(tab)}
                       className={`flex-1 py-3.5 font-body text-sm font-medium transition-colors capitalize ${
                         activeTab === tab
-                          ? "text-[#1a2e44] border-b-2 border-[#1f6fa8] -mb-px"
+                          ? "text-[#1a2e44] border-b-2 border-[#b8860b] -mb-px"
                           : "text-[#78716c] hover:text-[#1c1917]"
                       }`}
                     >
@@ -264,7 +260,7 @@ export default function PropiedadClient({ propiedadInicial }) {
 
                   {activeTab === "ubicacion" && (
                     <div className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-[#1f6fa8] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="w-5 h-5 text-[#b8860b] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                       </svg>
                       <div>
@@ -306,7 +302,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                 </div>
 
                 <div className="bg-[#f5f2ed] rounded-lg border border-[#e7e0d5] p-5">
-                  <p className="font-body text-xs font-semibold uppercase tracking-wide text-[#1f6fa8] mb-3">
+                  <p className="font-body text-xs font-semibold uppercase tracking-wide text-[#b8860b] mb-3">
                     Nuestra oficina
                   </p>
                   <p className="font-body text-sm text-[#1c1917]">Constitución 1100, San Fernando</p>

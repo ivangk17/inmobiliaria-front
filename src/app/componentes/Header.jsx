@@ -26,23 +26,21 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-[0_2px_20px_rgba(26,46,68,0.08)]"
-          : "bg-white/90 backdrop-blur-md border-b border-[#e7e0d5]"
+      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_2px_20px_rgba(26,46,68,0.08)]" : "border-b border-[#e7e0d5]"
       }`}
     >
       <div className="mx-auto max-w-screen-xl px-4 sm:px-6">
-        <div className="flex h-[88px] items-center justify-between">
+        <div className="flex h-[120px] items-center justify-between">
 
-          {/* Logo — usar el recortado /logo-trim.png (sin margen transparente) */}
+          {/* Logo */}
           <Link href="/" className="flex-shrink-0" onClick={() => setIsOpen(false)}>
             <Image
-              src="/logo-trim.png"
+              src="/logo.png"
               alt="Fiore j. Folino Propiedades"
-              width={234}
-              height={64}
-              className="h-14 w-auto"
+              width={200}
+              height={40}
+              className="mr-2"
               priority
             />
           </Link>
@@ -69,7 +67,7 @@ export default function Header() {
               </button>
             ) : (
               <Link href="/contacto" className="btn-primary text-xs">
-                Contacto
+                Consultar ahora
               </Link>
             )}
           </div>
@@ -121,7 +119,7 @@ export default function Header() {
               key={href}
               href={href}
               onClick={() => setIsOpen(false)}
-              className="py-3 text-sm font-medium text-[#1c1917] border-b border-[#e7e0d5] last:border-0 hover:text-[#1f6fa8] hover:pl-1 transition-all"
+              className="py-3 text-sm font-medium text-[#1c1917] border-b border-[#e7e0d5] last:border-0 hover:text-[#1a2e44] hover:pl-1 transition-all"
             >
               {label}
             </Link>
@@ -134,7 +132,7 @@ export default function Header() {
               </button>
             ) : (
               <Link href="/contacto" className="btn-primary w-full text-xs text-center" onClick={() => setIsOpen(false)}>
-                Contacto
+                Consultar ahora
               </Link>
             )}
           </div>

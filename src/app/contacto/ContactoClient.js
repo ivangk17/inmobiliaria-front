@@ -52,10 +52,10 @@ export default function ContactoClient() {
             }}
           />
           <div className="relative mx-auto max-w-screen-xl px-6 py-20 sm:py-24 text-center">
-            <p className="section-eyebrow mb-5 justify-center">Estamos para ayudarte</p>
+            <p className="section-eyebrow mb-5">Estamos para ayudarte</p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1c1917] leading-tight mb-5">
               Contactá con{" "}
-              <em className="not-italic text-[#1f6fa8]">Fiore j. Folino</em>
+              <em className="not-italic text-[#1a2e44]">Fiore j. Folino</em>
             </h1>
             <p className="font-body text-[#78716c] max-w-xl mx-auto text-base leading-relaxed mb-8">
               Tu inmobiliaria de confianza en <strong className="text-[#1c1917]">San Fernando, Buenos Aires</strong>.
@@ -91,8 +91,8 @@ export default function ContactoClient() {
                   label: "Teléfonos",
                   content: (
                     <div className="space-y-1">
-                      <a href="tel:47462042" className="block font-body text-sm text-[#1a2e44] hover:text-[#1f6fa8] transition-colors font-medium">4746-2042</a>
-                      <a href="tel:47445787" className="block font-body text-sm text-[#1a2e44] hover:text-[#1f6fa8] transition-colors font-medium">47445787</a>
+                      <a href="tel:47462042" className="block font-body text-sm text-[#1a2e44] hover:text-[#b8860b] transition-colors font-medium">4746-2042</a>
+                      <a href="tel:47445787" className="block font-body text-sm text-[#1a2e44] hover:text-[#b8860b] transition-colors font-medium">47445787</a>
                     </div>
                   ),
                 },
@@ -102,7 +102,7 @@ export default function ContactoClient() {
                     <>
                       <a
                         href="mailto:Fiorefolino_inmobiliaria@hotmail.com"
-                        className="font-body text-sm text-[#1a2e44] hover:text-[#1f6fa8] transition-colors break-all font-medium"
+                        className="font-body text-sm text-[#1a2e44] hover:text-[#b8860b] transition-colors break-all font-medium"
                       >
                         Fiorefolino_inmobiliaria@hotmail.com
                       </a>
@@ -115,7 +115,7 @@ export default function ContactoClient() {
                   key={label}
                   className="p-6 bg-[#f5f2ed] rounded-lg border border-[#e7e0d5]"
                 >
-                  <p className="font-display text-xs font-semibold tracking-[0.12em] uppercase text-[#1f6fa8] mb-3">
+                  <p className="font-display text-xs font-semibold tracking-[0.12em] uppercase text-[#b8860b] mb-3">
                     {label}
                   </p>
                   {content}
@@ -216,11 +216,14 @@ export default function ContactoClient() {
         {/* ── CTA ──────────────────────────────────────────────── */}
         <section className="py-16 bg-[#1a2e44] relative overflow-hidden">
           <div
-            className="absolute inset-0 pointer-events-none"
-            style={{ background: "radial-gradient(90% 140% at 100% 0%, rgba(31,111,168,.4), transparent 60%)", opacity: 0.7 }}
+            className="absolute inset-0 opacity-[0.04] pointer-events-none"
+            style={{
+              backgroundImage: "repeating-linear-gradient(-45deg, #ffffff 0, #ffffff 1px, transparent 0, transparent 50%)",
+              backgroundSize: "20px 20px",
+            }}
           />
           <div className="relative mx-auto max-w-screen-xl px-6 text-center">
-            <p className="section-eyebrow mb-5 justify-center !text-[#3b8fc9] [&::before]:!bg-[#3b8fc9] [&::after]:!bg-[#3b8fc9]">
+            <p className="section-eyebrow text-[#d4a843] mb-5" style={{ "--tw-ring-color": "#d4a843" }}>
               Catálogo disponible
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
