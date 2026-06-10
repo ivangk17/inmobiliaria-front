@@ -8,9 +8,12 @@ export const usePropiedades = (filters) => {
 
   // Fetch properties whenever filters change
   useEffect(() => {
+    let cancelled = false;
+
     const loadPropiedades = async () => {
       try {
         setLoading(true);
+        setError(null);
         const apiFilters = {};
 
         if (filters.tipo) {
@@ -107,14 +110,19 @@ export const usePropiedades = (filters) => {
           });
         }
 
-        setPropiedades(sortedData);
+        if (!cancelled) setPropiedades(sortedData);
       } catch (error) {
-        setError("Error al cargar las propiedades");
+        if (!cancelled) setError("Error al cargar las propiedades");
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
     loadPropiedades();
+
+    // Evita pisar el estado con respuestas viejas si los filtros cambian rápido
+    return () => {
+      cancelled = true;
+    };
   }, [filters]);
 
   return {

@@ -4,22 +4,53 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext();
 
+// Devuelve el timestamp de expiración (en ms) del JWT, o null si no se puede leer
+function getTokenExpiration(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return typeof payload.exp === "number" ? payload.exp * 1000 : null;
+  } catch {
+    return null;
+  }
+}
+
+function isTokenExpired(token) {
+  const exp = getTokenExpiration(token);
+  return exp !== null && exp <= Date.now();
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
-  const [isLoading, setIsLoading] = useState(true); 
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    
-    const storedToken = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
+    try {
+      const storedToken = localStorage.getItem("token");
+      const storedUser = localStorage.getItem("user");
 
-    if (storedToken && storedUser) {
-      setToken(storedToken);
-      setUser(JSON.parse(storedUser));
+      if (storedToken && storedUser && !isTokenExpired(storedToken)) {
+        setToken(storedToken);
+        setUser(JSON.parse(storedUser));
+      } else {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+      }
+    } catch {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
     }
-    setIsLoading(false); 
+    setIsLoading(false);
   }, []);
+
+  // Cerrar sesión automáticamente cuando el token expira
+  useEffect(() => {
+    if (!token) return;
+    const exp = getTokenExpiration(token);
+    if (exp === null) return;
+    const timeout = setTimeout(() => logout(), Math.max(exp - Date.now(), 0));
+    return () => clearTimeout(timeout);
+  }, [token]);
 
   const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
 
