@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-export const useInicio = () => {
+// `destacadasIniciales` viene del Server Component. Si llegó, no se refetchea:
+// solo se pide en cliente cuando el server no pudo traerlas (backend dormido).
+export const useInicio = (destacadasIniciales = null) => {
   const router = useRouter();
   const [filters, setFilters] = useState({
     ubicacion: "",
@@ -10,31 +12,38 @@ export const useInicio = () => {
     banos: "",
     operacion: "",
   });
-  const [propiedadesDestacadas, setPropiedadesDestacadas] = useState([]);
-  const [loadingDestacadas, setLoadingDestacadas] = useState(true);
+  const [propiedadesDestacadas, setPropiedadesDestacadas] = useState(
+    destacadasIniciales ?? []
+  );
+  const [loadingDestacadas, setLoadingDestacadas] = useState(!destacadasIniciales);
   const [errorDestacadas, setErrorDestacadas] = useState(null);
   const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API;
 
-
   useEffect(() => {
+    if (destacadasIniciales) return;
+
+    let cancelled = false;
     const fetchDestacadas = async () => {
       try {
         setLoadingDestacadas(true);
         const response = await fetch(`${BACKEND_URL}/propiedades/destacadas`);
-                if (!response.ok) {
+        if (!response.ok) {
           throw new Error("Error al cargar las propiedades destacadas");
         }
         const data = await response.json();
-        setPropiedadesDestacadas(data);
+        if (!cancelled) setPropiedadesDestacadas(data);
       } catch (err) {
-        setErrorDestacadas(err.message);
+        if (!cancelled) setErrorDestacadas(err.message);
       } finally {
-        setLoadingDestacadas(false);
+        if (!cancelled) setLoadingDestacadas(false);
       }
     };
 
     fetchDestacadas();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [destacadasIniciales, BACKEND_URL]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -52,7 +61,7 @@ export const useInicio = () => {
     if (filters.tipo) params.set("tipo", filters.tipo);
     if (filters.habitaciones) params.set("habitaciones", filters.habitaciones);
     if (filters.banos) params.set("banos", filters.banos);
-  if (filters.operacion) params.set("tipoOperacion", filters.operacion);
+    if (filters.operacion) params.set("tipoOperacion", filters.operacion);
 
     router.push(`/propiedades?${params.toString()}`);
   };

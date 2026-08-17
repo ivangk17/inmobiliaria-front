@@ -4,14 +4,19 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext();
 
-// Devuelve el timestamp de expiración (en ms) del JWT, o null si no se puede leer
-function getTokenExpiration(token) {
+// Payload del JWT, o null si el token no tiene forma de JWT legible
+function getTokenPayload(token) {
   try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return typeof payload.exp === "number" ? payload.exp * 1000 : null;
+    return JSON.parse(atob(token.split(".")[1]));
   } catch {
     return null;
   }
+}
+
+// Devuelve el timestamp de expiración (en ms) del JWT, o null si no se puede leer
+function getTokenExpiration(token) {
+  const payload = getTokenPayload(token);
+  return typeof payload?.exp === "number" ? payload.exp * 1000 : null;
 }
 
 function isTokenExpired(token) {
@@ -29,9 +34,16 @@ export function AuthProvider({ children }) {
       const storedToken = localStorage.getItem("token");
       const storedUser = localStorage.getItem("user");
 
-      if (storedToken && storedUser && !isTokenExpired(storedToken)) {
+      // Un token que no es un JWT legible no se acepta, y el user se parsea
+      // ANTES de tocar el estado: si no, un user corrupto dejaba la sesión
+      // activa en memoria aunque se limpiara localStorage.
+      const tokenUsable =
+        storedToken && getTokenPayload(storedToken) !== null && !isTokenExpired(storedToken);
+
+      if (tokenUsable && storedUser) {
+        const parsedUser = JSON.parse(storedUser);
         setToken(storedToken);
-        setUser(JSON.parse(storedUser));
+        setUser(parsedUser);
       } else {
         localStorage.removeItem("token");
         localStorage.removeItem("user");

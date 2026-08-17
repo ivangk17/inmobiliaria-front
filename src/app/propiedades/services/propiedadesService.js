@@ -1,17 +1,27 @@
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API
 
-// Obtener todas las propiedades con filtros opcionales
-export const fetchPropiedades = async (filters = {}) => {
+// Obtener todas las propiedades. `apiQuery` es el query string que espera el
+// backend, ya armado por filtrosToApiQuery().
+// Devuelve el array de propiedades: el backend responde paginado
+// ({ items, total, page }) y acá se desenvuelve, así los consumidores
+// (usePropiedades, etc.) siguen viendo un array plano. Se acepta también el
+// array plano viejo para no depender del orden de deploy front/back.
+//
+// ⚠️ PAGINACIÓN: el backend limita a 50 por página y acá se pide solo la
+// primera. Con ~18 propiedades no se nota, pero al pasar de 50 el catálogo
+// queda truncado en silencio y hace falta paginación real en la UI
+// (leer `total`/`page` y navegar). No está implementado.
+export const fetchPropiedades = async (apiQuery = "") => {
   try {
-    const queryParams = new URLSearchParams(filters).toString();
-    const url = `${BACKEND_URL}/propiedades/propiedadesfiltros?${queryParams}`;
+    const url = `${BACKEND_URL}/propiedades/propiedadesfiltros?${apiQuery}`;
     const res = await fetch(url);
     if (!res.ok) {
       const errorData = await res.json();
       throw new Error(errorData.message || `Error en la respuesta: ${res.status}`);
     }
-    return await res.json();
+    const data = await res.json();
+    return Array.isArray(data) ? data : data.items ?? [];
   } catch (error) {
     throw new Error(error.message || "Error al cargar las propiedades");
   }

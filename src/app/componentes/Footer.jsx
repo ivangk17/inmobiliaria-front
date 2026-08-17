@@ -100,10 +100,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="font-body text-xs text-white/35">
+          <p className="font-body text-xs text-white/60">
             © {new Date().getFullYear()} <span itemProp="name">Fiore j. Folino Propiedades</span>. Todos los derechos reservados.
           </p>
-          <p className="font-body text-xs text-white/30">
+          <p className="font-body text-xs text-white/60">
             Inmobiliaria matriculada · San Fernando, Buenos Aires
           </p>
         </div>

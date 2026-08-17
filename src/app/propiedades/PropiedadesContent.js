@@ -3,11 +3,9 @@
 // Hooks
 import { useAuth } from "@/context/AuthContext";
 import { usePropiedades } from "./hooks/usePropiedades";
-import { useCarrusel } from "./hooks/useCarrusel";
+import { useCarrusel } from "@/lib/useCarrusel";
 import { useFiltros } from "./hooks/useFiltros";
 import { useModals } from "./hooks/useModals";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
 
 // Componentes
 import Link from "next/link";
@@ -25,14 +23,12 @@ import { tiposPropiedad, habitacionesOptions, banosOptions, estadoOptions } from
 
 const legacyBackendUrl = process.env.NEXT_PUBLIC_URL_API?.split("/api")[0] ?? "";
 
-export default function PropiedadesContent() {
+export default function PropiedadesContent({ propiedadesIniciales = null }) {
   const { token } = useAuth();
-  const { filters, setFilters, handleTipoChange, handleHabitacionesChange, handleBanosChange, handleTipoOperacionChange, handleUbicacionChange, handleSuperficieMinChange, handleSuperficieMaxChange, handlePrecioMinChange, handlePrecioMaxChange, clearFilters } = useFiltros();
-  const { propiedades, setPropiedades, loading, error } = usePropiedades(filters);
+  const { filters, filtersKey, filtersUI, handleTipoChange, handleHabitacionesChange, handleBanosChange, handleTipoOperacionChange, handleUbicacionChange, handleSuperficieMinChange, handleSuperficieMaxChange, handlePrecioMinChange, handlePrecioMaxChange, clearFilters } = useFiltros();
+  const { propiedades, setPropiedades, loading, error } = usePropiedades(filters, filtersKey, propiedadesIniciales);
   const { currentImageIndices, handleNextImage, handlePrevImage } = useCarrusel(propiedades);
   const { showFilters, setShowFilters } = useModals();
-  const router = useRouter();
-  const searchParams = useSearchParams();
 
   // Generar Schema.org para la lista de propiedades
   const generatePropertyListSchema = () => {
@@ -81,30 +77,6 @@ export default function PropiedadesContent() {
       }))
     };
   };
-
-  // Actualizar la URL cuando cambian los filtros
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (filters.sortBy) params.set("sortBy", filters.sortBy);
-    if (filters.tipo) params.set("tipo", filters.tipo);
-    if (filters.habitaciones.length > 0) params.set("habitaciones", filters.habitaciones.join(","));
-    if (filters.banos.length > 0) params.set("banos", filters.banos.join(","));
-    if (filters.tipoOperacion && filters.tipoOperacion.length > 0) {
-      params.set("tipoOperacion", filters.tipoOperacion.join(","));
-      // Compatibilidad con URLs antiguas: añadir enVenta cuando corresponda
-      const enVentaVals = filters.tipoOperacion
-        .filter(t => t === 'venta' || t === 'alquiler')
-        .map(t => (t === 'venta' ? 'true' : 'false'));
-      if (enVentaVals.length > 0) params.set("enVenta", enVentaVals.join(","));
-    }
-    if (filters.superficieMin) params.set("superficieMin", filters.superficieMin);
-    if (filters.superficieMax) params.set("superficieMax", filters.superficieMax);
-    if (filters.ubicacion) params.set("ubicacion", filters.ubicacion);
-    if (filters.precioMin) params.set("precioMin", filters.precioMin);
-    if (filters.precioMax) params.set("precioMax", filters.precioMax);
-
-    router.push(`/propiedades?${params.toString()}`, { scroll: false });
-  }, [filters, router]);
 
   const handleDelete = async (id) => {
     const result = await Swal.fire({
@@ -212,7 +184,7 @@ export default function PropiedadesContent() {
           <div className="lg:col-span-1 -ml-6">
             <aside aria-label="Filtros de búsqueda">
               <FiltersSection
-                filters={filters}
+                filters={filtersUI}
                 handleTipoChange={handleTipoChange}
                 handleHabitacionesChange={handleHabitacionesChange}
                 handleBanosChange={handleBanosChange}
@@ -341,6 +313,7 @@ export default function PropiedadesContent() {
                             token={token}
                             onDelete={handleDelete}
                             onToggleDestacada={handleToggleDestacada}
+                            priority={index === 0}
                           />
                         </div>
                       );

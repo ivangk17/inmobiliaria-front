@@ -1,3 +1,4 @@
+import Image from "next/image";
 import FormField from "./FormField";
 import Button from "./Button";
 
@@ -161,10 +162,15 @@ export default function PropiedadForm({
       />
       {imagenPrincipalPreview && (
         <div className="mt-2 relative group inline-block w-48 h-48 overflow-hidden rounded-lg">
-          <img
+          <Image
             src={imagenPrincipalPreview}
             alt="Vista previa de la imagen principal"
-            className="w-full h-full object-cover cursor-pointer"
+            fill
+            sizes="192px"
+            // Las previews recién elegidas son blob:, que el optimizador de
+            // Next no puede procesar.
+            unoptimized
+            className="object-cover cursor-pointer"
             onClick={() => openModal(imagenPrincipalPreview, 0)}
           />
           <button
@@ -191,10 +197,13 @@ export default function PropiedadForm({
               key={index}
               className="relative group w-24 h-24 overflow-hidden rounded-lg"
             >
-              <img
+              <Image
                 src={preview}
                 alt={`Vista previa de la imagen adicional ${index + 1}`}
-                className="w-full h-full object-cover cursor-pointer"
+                fill
+                sizes="96px"
+                unoptimized
+                className="object-cover cursor-pointer"
                 onClick={() => openModal(preview, index + (imagenPrincipalPreview ? 1 : 0))}
               />
               <button

@@ -3,6 +3,11 @@
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Swal from "sweetalert2";
+import { enviarMensajeContacto } from "../services/propiedadesService";
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API;
+// Las imágenes legacy /uploads/ las sirve el backend, no la API: quitar /api.
+const LEGACY_UPLOADS_URL = BACKEND_URL?.split("/api")[0] ?? "";
 
 export function usePropiedad(propiedadInicial) {
   const { id } = useParams();
@@ -31,7 +36,7 @@ export function usePropiedad(propiedadInicial) {
     setLoading(true);
     try {
       const response = await fetch(
-        `https://inmobiliaria-back.onrender.com/api/propiedades/listarPropiedades/${id}`
+        `${BACKEND_URL}/propiedades/listarPropiedades/${id}`
       );
 
       if (response.status === 404 || response.status === 400) {
@@ -70,8 +75,7 @@ export function usePropiedad(propiedadInicial) {
       return img;
     }
     if (img.startsWith("/uploads/")) {
-      const url = "https://inmobiliaria-back.onrender.com";
-      return `${url}${img}`;
+      return `${LEGACY_UPLOADS_URL}${img}`;
     }
     return "/propiedades/casa.png";
   };
@@ -186,59 +190,35 @@ ${mensajeUsuario}`;
     setStatus("");
 
     try {
-      // DATOS PARA ENVIAR AL BACKEND
-      const dataToSend = {
+      await enviarMensajeContacto({
         name: contactForm.nombre,
         email: contactForm.email,
         telefono: contactForm.telefono,
         message: construirMensajeCompleto(),
-      };
+      });
 
-      // ENVIAR AL BACKEND
-      const response = await fetch(
-        "https://inmobiliaria-back.onrender.com/api/contacto",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(dataToSend),
-        }
+      setStatus(
+        "✅ ¡Mensaje enviado exitosamente! Nos contactaremos contigo pronto."
       );
 
-      const result = await response.json();
+      // Limpiar formulario
+      setContactForm({
+        nombre: "",
+        email: "",
+        telefono: "",
+        mensaje: "",
+      });
 
-      if (response.ok) {
-        // ÉXITO
-        setStatus(
-          "✅ ¡Mensaje enviado exitosamente! Nos contactaremos contigo pronto."
-        );
-
-        // Limpiar formulario
-        setContactForm({
-          nombre: "",
-          email: "",
-          telefono: "",
-          mensaje: "",
-        });
-
-        // Cerrar modal después de 3 segundos
-        setTimeout(() => {
-          setShowModal(false);
-          setStatus("");
-        }, 3000);
-      } else {
-        // ERROR DEL SERVIDOR
-        setStatus(`❌ ${result.message || "Error al enviar el mensaje"}`);
-      }
+      // Cerrar modal después de 3 segundos
+      setTimeout(() => {
+        setShowModal(false);
+        setStatus("");
+      }, 3000);
     } catch (error) {
       console.error("Error al enviar contacto:", error);
 
-      if (error.name === "TypeError" && error.message.includes("fetch")) {
-        setStatus("❌ Error de conexión. Verifica tu conexión a internet.");
-      } else {
-        setStatus("❌ Error al enviar el mensaje. Por favor intenta nuevamente.");
-      }
+      // El servicio normaliza el mensaje del backend en error.message
+      setStatus(`❌ ${error.message || "Error al enviar el mensaje. Por favor intenta nuevamente."}`);
     } finally {
       setLoading(false);
     }

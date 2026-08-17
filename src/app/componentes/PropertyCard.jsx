@@ -93,6 +93,7 @@ export default function PropertyCard({
   token,
   onDelete,
   onToggleDestacada,
+  priority = false,
 }) {
   return (
     <div className="property-card">
@@ -105,6 +106,7 @@ export default function PropertyCard({
             onPrev={onPrevImage}
             onNext={onNextImage}
             altText={propiedad.titulo}
+            priority={priority}
           />
           <TipoBadge propiedad={propiedad} />
           {propiedad.destacada && (

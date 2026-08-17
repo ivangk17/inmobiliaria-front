@@ -15,7 +15,12 @@ export const fetchPropiedades = async (token) => {
       throw new Error("Error al cargar las propiedades");
     }
 
-    return await res.json();
+    // Respuesta paginada del backend: { items, total, page }.
+    // ⚠️ PAGINACIÓN: límite de 50 por página, se pide solo la primera. Las
+    // stats del admin van a quedar cortas cuando haya más de 50 propiedades
+    // (usar `total`, o paginar). No está implementado.
+    const data = await res.json();
+    return Array.isArray(data) ? data : data.items ?? [];
   } catch (err) {
     throw new Error(err.message || "Error al cargar las propiedades");
   }

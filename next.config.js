@@ -11,6 +11,12 @@ const nextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
       },
+      // Imágenes legacy servidas por el backend en /uploads/. Sin esto,
+      // next/image las rechaza con 400.
+      {
+        protocol: "https",
+        hostname: new URL(process.env.NEXT_PUBLIC_URL_API ?? "https://inmobiliaria-back.onrender.com").hostname,
+      },
     ],
   },
   async redirects() {

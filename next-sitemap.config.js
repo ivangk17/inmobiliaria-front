@@ -15,7 +15,12 @@ module.exports = {
         'https://inmobiliaria-back.onrender.com/api/propiedades/listarPropiedades'
       );
       if (!res.ok) return [];
-      const propiedades = await res.json();
+      // Respuesta paginada del backend: { items, total, page }.
+      // ⚠️ PAGINACIÓN: límite de 50 por página, se pide solo la primera. Al
+      // pasar de 50 propiedades el sitemap va a quedar incompleto: hay que
+      // recorrer las páginas usando `total`. No está implementado.
+      const data = await res.json();
+      const propiedades = Array.isArray(data) ? data : data.items ?? [];
 
       return propiedades.map((prop) => ({
         loc: `/propiedades/${prop._id}`,

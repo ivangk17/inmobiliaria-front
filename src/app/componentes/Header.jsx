@@ -79,6 +79,8 @@ export default function Header() {
             className="md:hidden flex flex-col gap-1.5 p-1"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isOpen}
+            aria-controls="menu-movil"
           >
             <span
               className={`block h-0.5 w-6 bg-[#1a2e44] transition-all duration-300 ${
@@ -99,8 +101,12 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer — `inert` cuando está cerrado: sin él, los links siguen
+          siendo tabulables aunque no se vean */}
       <div
+        id="menu-movil"
+        inert={!isOpen}
+        aria-hidden={!isOpen}
         className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
           isOpen ? "max-h-96 border-t border-[#e7e0d5]" : "max-h-0"
         }`}

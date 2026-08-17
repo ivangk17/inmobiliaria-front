@@ -205,6 +205,24 @@
 
   .form-input:focus {
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgba(31, 111, 168, 0.12);
+    box-shadow: 0 0 0 3px rgba(31, 111, 168, 0.45);
+  }
+
+  /* Foco visible por teclado. Sin esto los botones de marca no muestran
+     ningún indicador al tabular. */
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .btn-gold:focus-visible,
+  .nav-link:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Sobre fondo navy el azul de marca no contrasta: se usa blanco */
+  .bg-\[\#1a2e44\] .btn-primary:focus-visible,
+  footer .btn-primary:focus-visible,
+  footer .nav-link:focus-visible {
+    outline-color: #ffffff;
   }
 }

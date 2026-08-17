@@ -5,6 +5,7 @@ import LoadingAndError from "@/app/componentes/LoadingAndError";
 import ImageModal from "@/app/componentes/ImageModal";
 import ContactFormModal from "@/app/componentes/ContactFormModal";
 import Link from "next/link";
+import Image from "next/image";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/jsonLd";
 
@@ -194,12 +195,16 @@ export default function PropiedadClient({ propiedadInicial }) {
                 className="relative cursor-pointer rounded-lg overflow-hidden border border-[#e7e0d5] group"
                 onClick={() => openImageModal(0)}
               >
-                <img
-                  src={getImageSrc(propiedad.imagen)}
-                  alt={`${propiedad.titulo} - imagen principal`}
-                  className="w-full h-72 md:h-96 object-cover transition-transform duration-500 group-hover:scale-105"
-                  onError={(e) => { e.target.src = "/propiedades/casa.png"; }}
-                />
+                <div className="relative w-full h-72 md:h-96">
+                  <Image
+                    src={getImageSrc(propiedad.imagen)}
+                    alt={`${propiedad.titulo} - imagen principal`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    priority
+                  />
+                </div>
                 <div className="absolute inset-0 bg-[#1a2e44]/0 group-hover:bg-[#1a2e44]/10 transition-colors duration-300" />
                 {allImages.length > 1 && (
                   <div className="absolute bottom-4 right-4 bg-[#1a2e44]/70 text-white font-body text-xs px-3 py-1 rounded-md backdrop-blur-sm">
@@ -217,13 +222,15 @@ export default function PropiedadClient({ propiedadInicial }) {
                       className="relative cursor-pointer rounded-md overflow-hidden border border-[#e7e0d5] group"
                       onClick={() => openImageModal(i + 1)}
                     >
-                      <img
-                        src={getImageSrc(img)}
-                        alt={`${propiedad.titulo} - imagen ${i + 2}`}
-                        className="w-full h-20 object-cover transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                        onError={(e) => { e.target.src = "/propiedades/casa.png"; }}
-                      />
+                      <div className="relative w-full h-20">
+                        <Image
+                          src={getImageSrc(img)}
+                          alt={`${propiedad.titulo} - imagen ${i + 2}`}
+                          fill
+                          sizes="(max-width: 640px) 33vw, 160px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
                     </div>
                   ))}
                   {propiedad.imagenes.length > 7 && (

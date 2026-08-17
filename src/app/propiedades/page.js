@@ -1,6 +1,34 @@
 import { Suspense } from "react";
 import PropiedadesContent from "./PropiedadesContent";
 import { SITE_URL } from "@/lib/site";
+import { parseFiltros, filtrosToApiQuery, ordenarPropiedades } from "./utils/filtros";
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API;
+
+// El catálogo se resuelve en el server para que salga en el HTML inicial.
+// Se pide ya filtrado según la URL: así un link compartido con filtros llega
+// renderizado y el cliente no tiene que rehacer el fetch al hidratar.
+// Si el backend no responde devolvemos null y el cliente reintenta.
+//
+// ⚠️ PAGINACIÓN: la respuesta es { items, total, page } con límite de 50 por
+// página y acá se pide solo la primera. Con ~18 propiedades alcanza; al pasar
+// de 50 el catálogo se trunca sin aviso y hay que implementar paginación real
+// en la UI. No está implementado.
+async function getPropiedades(filtros) {
+  try {
+    const res = await fetch(
+      `${BACKEND_URL}/propiedades/propiedadesfiltros?${filtrosToApiQuery(filtros)}`,
+      { next: { revalidate: 300 }, signal: AbortSignal.timeout(8000) }
+    );
+    if (!res.ok) return null;
+    // Se acepta el array plano viejo además de { items }: así no importa el
+    // orden en que se deployen front y back.
+    const data = await res.json();
+    return ordenarPropiedades(Array.isArray(data) ? data : data.items ?? [], filtros.sortBy);
+  } catch {
+    return null;
+  }
+}
 
 export const metadata = {
   title: "Propiedades en Venta y Alquiler San Fernando - Fiore j. Folino | Inmobiliaria Buenos Aires",
@@ -24,7 +52,13 @@ export const metadata = {
   },
 };
 
-export default function PropiedadesPage() {
+export default async function PropiedadesPage({ searchParams }) {
+  // Leer searchParams vuelve la ruta dinámica: es lo que permite renderizar el
+  // listado en el server (con useSearchParams en el cliente, Next se saltea el
+  // subárbol del Suspense al prerenderizar y el HTML sale vacío).
+  const filtros = parseFiltros(new URLSearchParams(await searchParams).toString());
+  const propiedadesIniciales = await getPropiedades(filtros);
+
   return (
     <>
       <script
@@ -70,7 +104,7 @@ export default function PropiedadesPage() {
             </div>
           }
         >
-          <PropiedadesContent />
+          <PropiedadesContent propiedadesIniciales={propiedadesIniciales} />
         </Suspense>
       </div>
     </>

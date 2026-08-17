@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 export default function ImageModal({
   isOpen,
@@ -10,39 +12,30 @@ export default function ImageModal({
   onPrev,
   onNext,
 }) {
+  const contenedorRef = useRef(null);
+  const [fallidas, setFallidas] = useState({});
+
+  // Escape, bloqueo de scroll, foco atrapado y devuelto al cerrar
+  useFocusTrap(isOpen, onClose, contenedorRef);
+
+  // Navegación con flechas (propia de la galería)
   useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e) => {
-      if (!isOpen) return;
-
-      switch (e.key) {
-        case "Escape":
-          onClose();
-          break;
-        case "ArrowLeft":
-          onPrev();
-          break;
-        case "ArrowRight":
-          onNext();
-          break;
-      }
+      if (e.key === "ArrowLeft") onPrev();
+      if (e.key === "ArrowRight") onNext();
     };
-
-    if (isOpen) {
-      document.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen, onClose, onPrev, onNext]);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onPrev, onNext]);
 
   if (!isOpen || !images || images.length === 0) {
     return null;
   }
 
-  const currentImage = images[currentIndex];
+  const currentImage = fallidas[currentIndex]
+    ? "/propiedades/casa.png"
+    : images[currentIndex];
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -52,12 +45,18 @@ export default function ImageModal({
 
   return (
     <div
+      ref={contenedorRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Galería de imágenes, ${currentIndex + 1} de ${images.length}`}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90"
       onClick={handleBackdropClick}
     >
       {/* Botón cerrar */}
       <button
         onClick={onClose}
+        aria-label="Cerrar galería"
         className="absolute top-4 right-4 z-60 text-white hover:text-gray-300 transition-colors"
       >
         <svg
@@ -65,6 +64,7 @@ export default function ImageModal({
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -79,6 +79,7 @@ export default function ImageModal({
       {images.length > 1 && (
         <button
           onClick={onPrev}
+          aria-label="Imagen anterior"
           className="absolute left-4 top-1/2 transform -translate-y-1/2 z-60 text-white hover:text-gray-300 transition-colors"
         >
           <svg
@@ -86,6 +87,7 @@ export default function ImageModal({
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -98,14 +100,14 @@ export default function ImageModal({
       )}
 
       {/* Imagen */}
-      <div className="max-w-4xl max-h-full p-4">
-        <img
+      <div className="relative w-full h-full max-w-4xl max-h-[85vh] m-4">
+        <Image
           src={currentImage}
-          alt={`Imagen ${currentIndex + 1}`}
-          className="max-w-full max-h-full object-contain rounded-lg"
-          onError={(e) => {
-            e.target.src = "/propiedades/casa.png";
-          }}
+          alt={`Imagen ${currentIndex + 1} de ${images.length}`}
+          fill
+          sizes="(max-width: 896px) 100vw, 896px"
+          className="object-contain rounded-lg"
+          onError={() => setFallidas((prev) => ({ ...prev, [currentIndex]: true }))}
         />
       </div>
 
@@ -113,6 +115,7 @@ export default function ImageModal({
       {images.length > 1 && (
         <button
           onClick={onNext}
+          aria-label="Imagen siguiente"
           className="absolute right-4 top-1/2 transform -translate-y-1/2 z-60 text-white hover:text-gray-300 transition-colors"
         >
           <svg
@@ -120,6 +123,7 @@ export default function ImageModal({
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -133,7 +137,10 @@ export default function ImageModal({
 
       {/* Contador de imágenes */}
       {images.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-50 text-white px-3 py-1 rounded-full text-sm">
+        <div
+          aria-live="polite"
+          className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-50 text-white px-3 py-1 rounded-full text-sm"
+        >
           {currentIndex + 1} / {images.length}
         </div>
       )}

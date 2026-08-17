@@ -8,7 +8,7 @@ export async function generateMetadata({ params }) {
   try {
     const res = await fetch(
       `${BACKEND_URL}/propiedades/listarPropiedades/${params.id}`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) throw new Error("Not found");
 
@@ -56,16 +56,22 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function PropiedadPage({ params }) {
-  const res = await fetch(
-    `${BACKEND_URL}/propiedades/listarPropiedades/${params.id}`,
-    { next: { revalidate: 3600 } }
-  );
+  let propiedad;
 
-  if (!res.ok) {
+  // Sin timeout, un backend dormido (Render free) deja la request colgada; sin
+  // try/catch, un error de red devuelve 500 en vez de 404.
+  try {
+    const res = await fetch(
+      `${BACKEND_URL}/propiedades/listarPropiedades/${params.id}`,
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) }
+    );
+    if (!res.ok) notFound();
+    propiedad = await res.json();
+  } catch (error) {
+    // notFound() lanza una excepción propia de Next: no hay que tragarla
+    if (error?.digest === "NEXT_NOT_FOUND") throw error;
     notFound();
   }
-
-  const propiedad = await res.json();
 
   return <PropiedadClient propiedadInicial={propiedad} />;
 }

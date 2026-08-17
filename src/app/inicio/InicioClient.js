@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useInicio } from "./hooks/useInicio";
-import { useCarrusel } from "./hooks/useCarrusel";
+import { useCarrusel } from "@/lib/useCarrusel";
 import LoadingAndError from "@/app/componentes/LoadingAndError";
 import PropertyCard from "@/app/componentes/PropertyCard";
 import { tiposPropiedad, operacionOptions } from "./utils/filtrosConfig";
@@ -22,8 +22,8 @@ function getImages(propiedad) {
   return images;
 }
 
-export default function InicioClient() {
-  const { filters, propiedadesDestacadas, loadingDestacadas, errorDestacadas, handleInputChange, handleSubmit } = useInicio();
+export default function InicioClient({ destacadasIniciales = null }) {
+  const { filters, propiedadesDestacadas, loadingDestacadas, errorDestacadas, handleInputChange, handleSubmit } = useInicio(destacadasIniciales);
   const { currentImageIndices, handleNextImage, handlePrevImage } = useCarrusel(propiedadesDestacadas);
 
   return (
@@ -174,7 +174,7 @@ export default function InicioClient() {
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {propiedadesDestacadas.map((propiedad) => {
+            {propiedadesDestacadas.map((propiedad, index) => {
               const images = getImages(propiedad);
               const currentIndex = currentImageIndices[propiedad._id] || 0;
               return (
@@ -185,6 +185,7 @@ export default function InicioClient() {
                   currentIndex={currentIndex}
                   onPrevImage={(e) => { e.preventDefault(); handlePrevImage(propiedad._id, images.length); }}
                   onNextImage={(e) => { e.preventDefault(); handleNextImage(propiedad._id, images.length); }}
+                  priority={index === 0}
                 />
               );
             })}

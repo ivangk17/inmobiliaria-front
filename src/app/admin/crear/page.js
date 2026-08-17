@@ -2,7 +2,7 @@
 
 // Hooks
 import { useCrearPropiedad } from "./hooks/useCrearPropiedad";
-import { useImagenes } from "./hooks/useImagenes";
+import { useImagenes } from "@/app/admin/hooks/useImagenes";
 
 // Componentes
 import ProtectedRoute from "@/app/componentes/ProtectedRoute";
