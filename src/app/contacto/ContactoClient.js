@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useContacto } from "./hooks/useContacto";
 import FormField from "@/app/componentes/FormField.jsx";
 import Button from "@/app/componentes/Button.jsx";
+import { SITE_URL } from "@/lib/site";
 
 export default function ContactoClient() {
   const { formData, loading, status, handleChange, handleSubmit } = useContacto();
@@ -19,7 +20,7 @@ export default function ContactoClient() {
             "@type": "ContactPage",
             "name": "Contacto - Fiore j. Folino Propiedades",
             "description": "Contacta con Fiore j. Folino Propiedades, tu inmobiliaria de confianza en San Fernando, Buenos Aires.",
-            "url": "https://www.fiorejfolinopropiedades.ar/contacto",
+            "url": `${SITE_URL}/contacto`,
             "mainEntity": {
               "@type": "RealEstateAgent",
               "name": "Fiore j. Folino Propiedades",
@@ -33,7 +34,7 @@ export default function ContactoClient() {
               },
               "telephone": ["+54-11-4746-2042", "+54-11-4744-5787"],
               "email": "Fiorefolino_inmobiliaria@hotmail.com",
-              "url": "https://www.fiorejfolinopropiedades.ar/",
+              "url": `${SITE_URL}/`,
               "openingHours": ["Mo-Fr 09:00-18:00", "Sa 09:00-13:00"],
               "areaServed": "Buenos Aires, Argentina"
             }

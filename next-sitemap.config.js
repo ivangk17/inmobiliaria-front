@@ -1,7 +1,13 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://www.fiorejfolinopropiedades.ar',
-  generateRobotsTxt: false,
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.fiorejfolinopropiedades.com.ar',
+  generateRobotsTxt: true,
+  robotsTxtOptions: {
+    policies: [
+      { userAgent: '*', allow: '/', disallow: ['/admin/', '/propiedades?*'] },
+    ],
+  },
   exclude: ['/admin', '/admin/*'],
   additionalPaths: async () => {
     try {

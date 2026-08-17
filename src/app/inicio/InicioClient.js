@@ -6,6 +6,7 @@ import { useCarrusel } from "./hooks/useCarrusel";
 import LoadingAndError from "@/app/componentes/LoadingAndError";
 import PropertyCard from "@/app/componentes/PropertyCard";
 import { tiposPropiedad, operacionOptions } from "./utils/filtrosConfig";
+import { SITE_URL } from "@/lib/site";
 
 function getImages(propiedad) {
   const images = [];
@@ -33,7 +34,7 @@ export default function InicioClient() {
         "@type": "RealEstateAgent",
         "name": "Fiore j. Folino Propiedades",
         "description": "Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires",
-        "url": "https://www.fiorejfolinopropiedades.ar",
+        "url": SITE_URL,
         "address": { "@type": "PostalAddress", "streetAddress": "Constitución 1100", "addressLocality": "San Fernando", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
         "telephone": ["4746-2042", "47445787"],
         "email": "Fiorefolino_inmobiliaria@hotmail.com",

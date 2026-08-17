@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/app/componentes/Header";
 import Footer from "@/app/componentes/Footer";
 import { AuthProvider } from "@/context/AuthContext";
+import { SITE_URL } from "@/lib/site";
 
 const displayFont = Playfair_Display({
   variable: "--font-display",
@@ -20,6 +21,7 @@ const bodyFont = DM_Sans({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Fiore j. Folino Propiedades | Inmobiliaria San Fernando",
   description: "Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires. Más de 50 años de experiencia.",
   keywords: "inmobiliaria, propiedades, venta, alquiler, San Fernando, Buenos Aires, casas, departamentos",
@@ -29,10 +31,11 @@ export const metadata = {
   openGraph: {
     title: "Fiore j. Folino Propiedades | Inmobiliaria San Fernando",
     description: "Encuentra las mejores propiedades para comprar o alquilar en San Fernando, Buenos Aires",
-    url: "https://www.fiorejfolinopropiedades.ar",
+    url: SITE_URL,
     siteName: "Fiore j. Folino Propiedades",
     locale: "es_AR",
     type: "website",
+    images: ["/logo.png"],
   },
   robots: {
     index: true,

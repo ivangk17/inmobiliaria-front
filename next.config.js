@@ -1,3 +1,8 @@
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.fiorejfolinopropiedades.com.ar';
+const SITE_HOST = new URL(SITE_URL).host;            // www.dominio
+const APEX_HOST = SITE_HOST.replace(/^www\./, '');   // dominio
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -17,8 +22,8 @@ const nextConfig = {
       },
       {
         source: '/:path*',
-        has: [{ type: 'host', value: 'fiorejfolinopropiedades.ar' }],
-        destination: 'https://www.fiorejfolinopropiedades.ar/:path*',
+        has: [{ type: 'host', value: APEX_HOST }],
+        destination: `${SITE_URL}/:path*`,
         permanent: true,
       },
     ]
@@ -67,6 +72,17 @@ const nextConfig = {
           {
             key: 'X-Robots-Tag',
             value: 'index, follow',
+          },
+        ],
+      },
+      // Va después del catch-all a propósito: la última regla que matchea
+      // gana para una misma cabecera. El panel no debe indexarse.
+      {
+        source: '/admin/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
           },
         ],
       },

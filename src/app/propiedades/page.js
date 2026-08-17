@@ -1,19 +1,21 @@
 import { Suspense } from "react";
 import PropiedadesContent from "./PropiedadesContent";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata = {
   title: "Propiedades en Venta y Alquiler San Fernando - Fiore j. Folino | Inmobiliaria Buenos Aires",
   description: "Casas, departamentos y locales en San Fernando, Buenos Aires. Más de 50 años de experiencia. Propiedades verificadas. Consulta gratuita: 4746-2042",
   keywords: "propiedades San Fernando, casas venta San Fernando, departamentos alquiler Buenos Aires, terrenos venta, inmobiliaria San Fernando, Fiore Folino propiedades",
   alternates: {
-    canonical: "https://www.fiorejfolinopropiedades.ar/propiedades",
+    canonical: `${SITE_URL}/propiedades`,
   },
   openGraph: {
     title: "Propiedades en San Fernando - Fiore j. Folino Inmobiliaria",
     description: "Encontrá tu hogar ideal en San Fernando, Buenos Aires. Más de 50 años conectando familias con su casa soñada.",
-    url: "https://www.fiorejfolinopropiedades.ar/propiedades",
+    url: `${SITE_URL}/propiedades`,
     siteName: "Fiore j. Folino Propiedades",
     type: "website",
+    images: ["/logo.png"],
   },
   twitter: {
     card: "summary_large_image",
@@ -33,7 +35,7 @@ export default function PropiedadesPage() {
             "@type": "RealEstateListingPage",
             "name": "Propiedades en Venta y Alquiler - San Fernando, Buenos Aires",
             "description": "Casas, departamentos y terrenos en San Fernando, Buenos Aires.",
-            "url": "https://www.fiorejfolinopropiedades.ar/propiedades",
+            "url": `${SITE_URL}/propiedades`,
             "provider": {
               "@type": "RealEstateAgent",
               "name": "Fiore j. Folino Propiedades",

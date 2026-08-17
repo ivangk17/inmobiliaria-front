@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -114,13 +115,13 @@ export default function Footer() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            "@id": "https://www.fiorejfolinopropiedades.ar/#organization",
+            "@id": `${SITE_URL}/#organization`,
             "name": "Fiore j. Folino Propiedades",
             "alternateName": "Fiore Folino Inmobiliaria",
             "description": "Inmobiliaria especializada en venta y alquiler de propiedades en San Fernando, Buenos Aires",
-            "url": "https://www.fiorejfolinopropiedades.ar/",
-            "logo": "https://www.fiorejfolinopropiedades.ar/logo.png",
-            "image": "https://www.fiorejfolinopropiedades.ar/logo.png",
+            "url": `${SITE_URL}/`,
+            "logo": `${SITE_URL}/logo.png`,
+            "image": `${SITE_URL}/logo.png`,
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Constitución 1100",
@@ -143,7 +144,7 @@ export default function Footer() {
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Venta de Propiedades" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Alquiler de Propiedades" } }
             ],
-            "sameAs": ["https://www.fiorejfolinopropiedades.ar/"]
+            "sameAs": [`${SITE_URL}/`]
           })
         }}
       />

@@ -5,6 +5,8 @@ import LoadingAndError from "@/app/componentes/LoadingAndError";
 import ImageModal from "@/app/componentes/ImageModal";
 import ContactFormModal from "@/app/componentes/ContactFormModal";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
+import { jsonLd } from "@/lib/jsonLd";
 
 function getImageSrc(img) {
   if (!img || typeof img !== "string") return "/propiedades/casa.png";
@@ -110,12 +112,12 @@ export default function PropiedadClient({ propiedadInicial }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "RealEstateListing",
             "name": propiedad.titulo,
             "description": propiedad.descripcion || `${propiedad.tipo} en ${propiedad.ubicacion}`,
-            "url": `https://www.fiorejfolinopropiedades.ar/propiedades/${propiedad._id}`,
+            "url": `${SITE_URL}/propiedades/${propiedad._id}`,
             "image": propiedad.imagen || "/propiedades/casa.png",
             "address": {
               "@type": "PostalAddress",

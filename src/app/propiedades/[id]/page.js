@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import PropiedadClient from "./PropiedadClient";
+import { SITE_URL } from "@/lib/site";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API;
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }) {
       `${propiedad.tipo} en ${propiedad.ubicacion}. ${propiedad.habitaciones} habitaciones, ${propiedad.banos} baños, ${propiedad.superficie} m². ${precio}.`;
 
     const title = `${propiedad.titulo} | ${propiedad.tipo} en ${propiedad.ubicacion} - Fiore j. Folino`;
-    const url = `https://www.fiorejfolinopropiedades.ar/propiedades/${params.id}`;
+    const url = `${SITE_URL}/propiedades/${params.id}`;
 
     return {
       title,

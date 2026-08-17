@@ -14,6 +14,8 @@ import Link from "next/link";
 import Swal from "sweetalert2";
 import PropertyCard from "@/app/componentes/PropertyCard";
 import FiltersSection from "@/app/componentes/FiltersSection";
+import { SITE_URL } from "@/lib/site";
+import { jsonLd } from "@/lib/jsonLd";
 
 // Servicios
 import { deletePropiedad, toggleDestacada } from "./services/propiedadesService";
@@ -47,10 +49,10 @@ export default function PropiedadesContent() {
         "position": index + 1,
         "item": {
           "@type": "RealEstateListing",
-          "@id": `https://www.fiorejfolinopropiedades.ar/propiedades/${propiedad._id}`,
+          "@id": `${SITE_URL}/propiedades/${propiedad._id}`,
           "name": `${propiedad.tipo} en ${propiedad.ubicacion}`,
           "description": propiedad.descripcion || `${propiedad.tipo} de ${propiedad.habitaciones} habitaciones en ${propiedad.ubicacion}`,
-          "url": `https://www.fiorejfolinopropiedades.ar/propiedades/${propiedad._id}`,
+          "url": `${SITE_URL}/propiedades/${propiedad._id}`,
           "image": propiedad.imagen || "/propiedades/casa.png",
           "offers": {
             "@type": "Offer",
@@ -189,7 +191,7 @@ export default function PropiedadesContent() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(propertyListSchema)
+            __html: jsonLd(propertyListSchema)
           }}
         />
       )}
@@ -297,7 +299,7 @@ export default function PropiedadesContent() {
                             : propiedad.imagen.startsWith("/propiedades/")
                             ? propiedad.imagen
                             : propiedad.imagen.startsWith("/uploads/")
-                            ? `${url}${propiedad.imagen}`
+                            ? `${legacyBackendUrl}${propiedad.imagen}`
                             : "/propiedades/casa.png"
                         );
                       }

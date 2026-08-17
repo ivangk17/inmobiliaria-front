@@ -1,10 +1,11 @@
+# *
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /propiedades?*
 
 # Host
-Host: https://www.fiorejfolinopropiedades.ar
+Host: https://www.fiorejfolinopropiedades.com.ar
 
 # Sitemaps
-Sitemap: https://www.fiorejfolinopropiedades.ar/sitemap.xml
+Sitemap: https://www.fiorejfolinopropiedades.com.ar/sitemap.xml
