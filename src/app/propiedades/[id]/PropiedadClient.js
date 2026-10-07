@@ -28,7 +28,7 @@ function PriceBlock({ propiedad }) {
   const fmt = (n) => n.toLocaleString("es-AR");
 
   return (
-    <div className="bg-[#1a2e44] rounded-lg p-6 text-white relative overflow-hidden">
+    <div className="bg-[#0f1e2e] rounded-2xl p-6 text-white relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ background: "radial-gradient(90% 120% at 100% 0%, rgba(31,111,168,.4), transparent 60%)" }}
@@ -37,23 +37,23 @@ function PriceBlock({ propiedad }) {
         Precio
       </p>
       {!hasARG && !hasDOL && !hasLegacy ? (
-        <p className="relative font-display text-2xl font-bold text-white">Consultar</p>
+        <p className="relative font-display text-3xl font-semibold text-white [font-variant-numeric:tabular-nums]">Consultar</p>
       ) : (
         <div className="relative space-y-1">
           {hasARG && (
-            <p className="font-display text-2xl font-bold text-white">
+            <p className="font-display text-3xl font-semibold text-white [font-variant-numeric:tabular-nums]">
               ${fmt(propiedad.precioARG)}{" "}
               <span className="text-sm font-body font-normal text-white/50">ARS</span>
             </p>
           )}
           {hasDOL && (
-            <p className="font-display text-2xl font-bold text-white">
+            <p className="font-display text-3xl font-semibold text-white [font-variant-numeric:tabular-nums]">
               U$S {fmt(propiedad.precioDOL)}{" "}
               <span className="text-sm font-body font-normal text-white/50">USD</span>
             </p>
           )}
           {hasLegacy && (
-            <p className="font-display text-2xl font-bold text-white">
+            <p className="font-display text-3xl font-semibold text-white [font-variant-numeric:tabular-nums]">
               ${fmt(propiedad.precio)}
             </p>
           )}
@@ -82,7 +82,7 @@ function FeatureGrid({ propiedad }) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
       {features.map(({ label, value }) => (
-        <div key={label} className="bg-[#f5f2ed] rounded-lg p-4 border border-[#e7e0d5]">
+        <div key={label} className="bg-[#f6f3ee] rounded-xl p-4">
           <p className="font-body text-[10px] font-semibold uppercase tracking-wide text-[#78716c] mb-1">{label}</p>
           <p className="font-body text-sm font-semibold text-[#1c1917]">{value}</p>
         </div>
@@ -162,19 +162,19 @@ export default function PropiedadClient({ propiedadInicial }) {
           <div className="mb-8">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span
-                className={`font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${
+                className={`font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-md ${
                   isVenta ? "bg-[#1f6fa8] text-white" : "bg-[#1a2e44] text-white"
                 }`}
               >
                 {tipoLabel}
               </span>
               {propiedad.destacada && (
-                <span className="font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[#c79a3e] text-white">
+                <span className="font-body text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-md bg-white text-[#1a2e44] ring-1 ring-[#e7e0d5]">
                   Destacada
                 </span>
               )}
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1c1917] leading-tight mb-2">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#1c1917] leading-[1.05] mb-3">
               {propiedad.titulo}
             </h1>
             <div className="flex items-center gap-1.5 font-body text-sm text-[#78716c]">
@@ -192,10 +192,10 @@ export default function PropiedadClient({ propiedadInicial }) {
             <div className="lg:col-span-2 space-y-6">
               {/* Main image */}
               <div
-                className="relative cursor-pointer rounded-lg overflow-hidden border border-[#e7e0d5] group"
+                className="relative cursor-pointer rounded-2xl overflow-hidden group"
                 onClick={() => openImageModal(0)}
               >
-                <div className="relative w-full h-72 md:h-96">
+                <div className="relative w-full aspect-[4/3] md:aspect-[16/10]">
                   <Image
                     src={getImageSrc(propiedad.imagen)}
                     alt={`${propiedad.titulo} - imagen principal`}
@@ -219,10 +219,10 @@ export default function PropiedadClient({ propiedadInicial }) {
                   {propiedad.imagenes.slice(0, 7).map((img, i) => (
                     <div
                       key={i}
-                      className="relative cursor-pointer rounded-md overflow-hidden border border-[#e7e0d5] group"
+                      className="relative cursor-pointer rounded-xl overflow-hidden group"
                       onClick={() => openImageModal(i + 1)}
                     >
-                      <div className="relative w-full h-20">
+                      <div className="relative w-full aspect-[4/3]">
                         <Image
                           src={getImageSrc(img)}
                           alt={`${propiedad.titulo} - imagen ${i + 2}`}
@@ -235,7 +235,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                   ))}
                   {propiedad.imagenes.length > 7 && (
                     <div
-                      className="relative cursor-pointer rounded-md border border-[#e7e0d5] bg-[#f5f2ed] flex items-center justify-center h-20 hover:bg-[#ede8df] transition-colors"
+                      className="relative cursor-pointer rounded-xl bg-[#ece6dc] flex items-center justify-center aspect-[4/3] hover:bg-[#e3dbcf] transition-colors"
                       onClick={() => openImageModal(8)}
                     >
                       <span className="font-body text-sm text-[#78716c] font-medium">+{propiedad.imagenes.length - 7}</span>
@@ -245,7 +245,7 @@ export default function PropiedadClient({ propiedadInicial }) {
               )}
 
               {/* Tabs */}
-              <div className="bg-white rounded-lg border border-[#e7e0d5]">
+              <div className="bg-white rounded-2xl ring-1 ring-[#1a2e44]/[0.06]">
                 <div className="flex border-b border-[#e7e0d5]">
                   {["detalles", "descripcion", "ubicacion"].map((tab) => (
                     <button
@@ -257,7 +257,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                           : "text-[#78716c] hover:text-[#1c1917]"
                       }`}
                     >
-                      {tab === "descripcion" ? "Descripción" : tab.charAt(0).toUpperCase() + tab.slice(1)}
+                      {{ detalles: "Detalles", descripcion: "Descripción", ubicacion: "Ubicación" }[tab]}
                     </button>
                   ))}
                 </div>
@@ -288,10 +288,10 @@ export default function PropiedadClient({ propiedadInicial }) {
 
             {/* ── Right: Sidebar ───────────────────────────────── */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24 space-y-4">
+              <div className="sticky top-28 space-y-4">
                 <PriceBlock propiedad={propiedad} />
 
-                <div className="bg-white rounded-lg border border-[#e7e0d5] p-5">
+                <div className="bg-white rounded-2xl ring-1 ring-[#1a2e44]/[0.06] p-5">
                   <h3 className="font-display text-base font-semibold text-[#1c1917] mb-4">
                     ¿Te interesa?
                   </h3>
@@ -314,7 +314,7 @@ export default function PropiedadClient({ propiedadInicial }) {
                   </div>
                 </div>
 
-                <div className="bg-[#f5f2ed] rounded-lg border border-[#e7e0d5] p-5">
+                <div className="rounded-2xl border border-[#e7e0d5] p-5">
                   <p className="font-body text-xs font-semibold uppercase tracking-wide text-[#1f6fa8] mb-3">
                     Nuestra oficina
                   </p>

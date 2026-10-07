@@ -27,7 +27,7 @@ export const useContacto = () => {
         title: "Mensaje enviado",
         text: mensaje,
         icon: "success",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "OK",
       });
       setFormData({ name: "", email: "", telefono: "", message: "" }); // Limpiar el formulario
@@ -38,7 +38,7 @@ export const useContacto = () => {
         title: "Error",
         text: errorMessage,
         icon: "error",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "OK",
       });
       setStatus(errorMessage);

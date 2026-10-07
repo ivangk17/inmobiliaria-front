@@ -247,7 +247,7 @@ export const useEditarPropiedad = () => {
         title: "Propiedad Actualizada",
         text: "La propiedad ha sido actualizada exitosamente.",
         icon: "success",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "OK",
       });
       router.push("/propiedades");

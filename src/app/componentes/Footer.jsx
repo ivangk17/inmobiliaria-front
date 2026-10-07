@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 export default function Footer() {
   return (
     <footer
-      className="bg-[#1a2e44] text-white"
+      className="bg-[#0b1724] text-white"
       itemScope
       itemType="https://schema.org/Organization"
     >
@@ -16,11 +16,11 @@ export default function Footer() {
           <div>
             <Link href="/" className="inline-block mb-5">
               <Image
-                src="/logo.png"
+                src="/logo-trim.png"
                 alt="Fiore j. Folino Propiedades"
-                width={160}
-                height={32}
-                className="h-8 w-auto brightness-0 invert opacity-90"
+                width={234}
+                height={64}
+                className="h-11 w-auto brightness-0 invert opacity-90"
               />
             </Link>
             <p className="font-body text-sm text-white/55 leading-relaxed max-w-xs" itemProp="description">
@@ -31,7 +31,7 @@ export default function Footer() {
 
           {/* Col 2 – Contact */}
           <div>
-            <p className="font-display text-xs font-semibold tracking-[0.12em] uppercase text-[#d4a843] mb-5">
+            <p className="font-body text-xs font-semibold tracking-[0.08em] uppercase text-[#8cc4ea] mb-5">
               Contacto
             </p>
             <div
@@ -48,7 +48,7 @@ export default function Footer() {
               <p>
                 <a
                   href="tel:47462042"
-                  className="hover:text-[#d4a843] transition-colors"
+                  className="hover:text-[#8cc4ea] transition-colors"
                   itemProp="telephone"
                 >
                   4746-2042
@@ -56,7 +56,7 @@ export default function Footer() {
                 {" "}·{" "}
                 <a
                   href="tel:47445787"
-                  className="hover:text-[#d4a843] transition-colors"
+                  className="hover:text-[#8cc4ea] transition-colors"
                   itemProp="telephone"
                 >
                   47445787
@@ -65,7 +65,7 @@ export default function Footer() {
               <p>
                 <a
                   href="mailto:Fiorefolino_inmobiliaria@hotmail.com"
-                  className="hover:text-[#d4a843] transition-colors break-all"
+                  className="hover:text-[#8cc4ea] transition-colors break-all"
                   itemProp="email"
                 >
                   Fiorefolino_inmobiliaria@hotmail.com
@@ -77,7 +77,7 @@ export default function Footer() {
 
           {/* Col 3 – Links */}
           <div>
-            <p className="font-display text-xs font-semibold tracking-[0.12em] uppercase text-[#d4a843] mb-5">
+            <p className="font-body text-xs font-semibold tracking-[0.08em] uppercase text-[#8cc4ea] mb-5">
               Navegación
             </p>
             <nav className="space-y-2.5 font-body text-sm text-white/60">
@@ -89,7 +89,7 @@ export default function Footer() {
                 <Link
                   key={href}
                   href={href}
-                  className="block hover:text-[#d4a843] transition-colors"
+                  className="block hover:text-[#8cc4ea] transition-colors"
                 >
                   {label}
                 </Link>

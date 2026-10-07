@@ -50,7 +50,7 @@ export default function FiltersSection({
           </p>
           <button
             onClick={clearFilters}
-            className="hidden lg:block font-body text-xs text-[#1a2e44] hover:text-[#b8860b] transition-colors"
+            className="hidden lg:block font-body text-xs text-[#1a2e44] hover:text-[#1f6fa8] transition-colors"
           >
             Limpiar todo
           </button>

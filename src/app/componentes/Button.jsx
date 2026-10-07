@@ -14,7 +14,7 @@ export default function Button({
     secondary: "bg-transparent text-[#1a2e44] border border-[#c8bfb2] hover:border-[#1a2e44] hover:bg-[#1a2e44]/[0.04]",
     danger:   "bg-[#b4452e] text-white hover:bg-[#9a3826]",
     success:  "bg-[#1f6fa8] text-white hover:bg-[#195a8a]",
-    warning:  "bg-[#c79a3e] text-white hover:bg-[#ad8431]",
+    warning:  "bg-[#57534e] text-white hover:bg-[#44403c]",
     blue:     "bg-[#1f6fa8] text-white hover:bg-[#195a8a]",
   };
 

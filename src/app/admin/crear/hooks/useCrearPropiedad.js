@@ -106,7 +106,7 @@ export function useCrearPropiedad() {
         title: "¡Propiedad creada exitosamente!",
         text: "La propiedad ha sido agregada a tu catálogo.",
         icon: "success",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "Ver Propiedades",
         timer: 3000,
         timerProgressBar: true,

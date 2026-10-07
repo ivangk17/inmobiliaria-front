@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 
 export default function Header() {
@@ -11,6 +11,9 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+  const navClass = (href) =>
+    `nav-link ${(href === "/" ? pathname === "/inicio" : pathname === href) ? "active" : ""}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,12 +31,12 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-[0_2px_20px_rgba(26,46,68,0.08)]"
-          : "bg-white/90 backdrop-blur-md border-b border-[#e7e0d5]"
+          ? "bg-white/95 backdrop-blur-xl backdrop-saturate-150 shadow-[0_1px_0_rgba(26,46,68,0.08),0_8px_24px_-12px_rgba(26,46,68,0.12)]"
+          : "bg-white"
       }`}
     >
       <div className="mx-auto max-w-screen-xl px-4 sm:px-6">
-        <div className="flex h-[88px] items-center justify-between">
+        <div className={`flex items-center justify-between transition-[height] duration-300 ${scrolled ? "h-[72px]" : "h-[88px]"}`}>
 
           {/* Logo — usar el recortado /logo-trim.png (sin margen transparente) */}
           <Link href="/" className="flex-shrink-0" onClick={() => setIsOpen(false)}>
@@ -49,14 +52,14 @@ export default function Header() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/" className="nav-link">Inicio</Link>
-            <Link href="/propiedades" className="nav-link">Propiedades</Link>
-            <Link href="/contacto" className="nav-link">Contacto</Link>
+            <Link href="/" className={navClass("/")}>Inicio</Link>
+            <Link href="/propiedades" className={navClass("/propiedades")}>Propiedades</Link>
+            <Link href="/contacto" className={navClass("/contacto")}>Contacto</Link>
 
             {token && (
               <>
-                <Link href="/admin" className="nav-link">Panel</Link>
-                <Link href="/admin/crear" className="nav-link">Crear</Link>
+                <Link href="/admin" className={navClass("/admin")}>Panel</Link>
+                <Link href="/admin/crear" className={navClass("/admin/crear")}>Crear</Link>
               </>
             )}
           </nav>

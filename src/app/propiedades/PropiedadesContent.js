@@ -84,8 +84,8 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
       text: "¡Esta acción no se puede deshacer!",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
+      confirmButtonColor: "#b42318",
+      cancelButtonColor: "#1a2e44",
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
     });
@@ -106,7 +106,7 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
           title: "Error",
           text: err.message || "No se pudo eliminar la propiedad.",
           icon: "error",
-          confirmButtonColor: "#4f46e5",
+          confirmButtonColor: "#1a2e44",
           confirmButtonText: "OK",
         });
       }
@@ -127,7 +127,7 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
           ? "La propiedad ahora está destacada."
           : "La propiedad ya no está destacada.",
         icon: "success",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "OK",
       });
     } catch (err) {
@@ -135,7 +135,7 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
         title: "Error",
         text: err.message,
         icon: "error",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "OK",
       });
     }
@@ -181,7 +181,7 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
 
         <div className="lg:grid lg:grid-cols-5 lg:gap-8">
           {/* Sección de Filtros */}
-          <div className="lg:col-span-1 -ml-6">
+          <div className="lg:col-span-1">
             <aside aria-label="Filtros de búsqueda">
               <FiltersSection
                 filters={filtersUI}
@@ -209,9 +209,18 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
           <div className="lg:col-span-4 flex justify-center">
             <div className="w-full max-w-5xl">
               {loading ? (
-                <div className="text-center py-12" aria-live="polite">
-                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#1a2e44] mb-4"></div>
-                  <p className="font-body text-[#78716c] text-sm">Cargando propiedades...</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-live="polite">
+                  <span className="sr-only">Cargando propiedades…</span>
+                  {Array.from({ length: 6 }, (_, i) => (
+                    <div key={i} className="rounded-2xl overflow-hidden bg-white ring-1 ring-[#1a2e44]/[0.06]">
+                      <div className="skeleton aspect-[4/3]" />
+                      <div className="p-5 space-y-3">
+                        <div className="skeleton h-3 w-1/2 rounded" />
+                        <div className="skeleton h-5 w-4/5 rounded" />
+                        <div className="skeleton h-4 w-1/3 rounded" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ) : error ? (
                 <div className="text-center py-12" role="alert">
@@ -219,7 +228,7 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
                   <p className="font-body text-[#78716c] text-sm mt-2">Intentá recargar la página o contactanos</p>
                 </div>
               ) : propiedades.length === 0 ? (
-                <div className="text-center py-12">
+                <div className="rounded-2xl border border-dashed border-[#cabfb0] text-center py-14 px-6">
                   <h3 className="font-display text-xl font-semibold text-[#1c1917] mb-2">
                     No se encontraron propiedades
                   </h3>
@@ -321,18 +330,20 @@ export default function PropiedadesContent({ propiedadesIniciales = null }) {
                   </div>
 
                   {/* CTA final */}
-                  <div className="mt-12 text-center bg-[#f5f2ed] rounded-lg border border-[#e7e0d5] p-8">
-                    <h3 className="font-display text-xl font-semibold text-[#1c1917] mb-2">
-                      ¿No encontraste lo que buscás?
-                    </h3>
-                    <p className="font-body text-[#78716c] text-sm mb-6">
-                      Tenemos más propiedades disponibles. Contáctanos para una búsqueda personalizada.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                      <Link href="/contacto" className="btn-primary text-sm">
+                  <div className="mt-16 rounded-2xl bg-[#0f1e2e] p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                    <div>
+                      <h3 className="font-display text-2xl font-semibold text-white mb-2">
+                        ¿No encontraste lo que buscás?
+                      </h3>
+                      <p className="font-body text-white/65 text-sm max-w-md">
+                        Tenemos propiedades que todavía no están publicadas. Contanos qué necesitás.
+                      </p>
+                    </div>
+                    <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                      <Link href="/contacto" className="btn-gold text-sm">
                         Consulta gratuita
                       </Link>
-                      <a href="tel:47462042" className="btn-secondary text-sm">
+                      <a href="tel:47462042" className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold rounded-lg text-white border border-white/25 hover:border-white/60 transition-colors">
                         Llamar: 4746-2042
                       </a>
                     </div>

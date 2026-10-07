@@ -49,7 +49,7 @@ export const useLogin = () => {
         title: "Inicio de sesión exitoso",
         text: "Bienvenido al panel de administración.",
         icon: "success",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "OK",
       });
 
@@ -60,7 +60,7 @@ export const useLogin = () => {
         title: "Error",
         text: err.message || "Error al iniciar sesión",
         icon: "error",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#1a2e44",
         confirmButtonText: "OK",
       });
     } finally {

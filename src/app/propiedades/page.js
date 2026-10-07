@@ -81,17 +81,17 @@ export default async function PropiedadesPage({ searchParams }) {
       />
 
       {/* ── Page Hero ─────────────────────────────────────────── */}
-      <section className="bg-[#1a2e44] py-10">
-        <div className="mx-auto max-w-screen-xl px-6">
-          <p className="section-eyebrow text-[#d4a843] mb-3" style={{ "--tw-ring-color": "#d4a843" }}>
-            Catálogo completo
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-            Propiedades disponibles
-          </h1>
-          <p className="font-body text-white/55 text-sm mt-2">
-            Explorá nuestras opciones en San Fernando y alrededores.
-          </p>
+      <section className="border-b border-[#e7e0d5]">
+        <div className="mx-auto max-w-screen-xl px-6 pt-14 pb-10 sm:pt-16">
+          <p className="section-eyebrow mb-4">Catálogo completo</p>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[#1c1917] leading-[1.02]">
+              Propiedades <em className="font-normal italic text-[#1f6fa8]">disponibles</em>
+            </h1>
+            <p className="font-body text-[#57534e] max-w-sm sm:text-right">
+              Casas, departamentos, locales y terrenos en San Fernando y alrededores.
+            </p>
+          </div>
         </div>
       </section>
 

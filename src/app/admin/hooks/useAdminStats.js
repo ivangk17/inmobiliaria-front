@@ -69,7 +69,7 @@ export const useAdminStats = () => {
             title: "Sesión Expirada",
             text: "Tu sesión ha expirado. Por favor, inicia sesión nuevamente.",
             icon: "warning",
-            confirmButtonColor: "#4f46e5",
+            confirmButtonColor: "#1a2e44",
             confirmButtonText: "OK",
           });
           logout();
@@ -79,7 +79,7 @@ export const useAdminStats = () => {
             title: "Error",
             text: err.message || "Error al cargar las estadísticas",
             icon: "error",
-            confirmButtonColor: "#4f46e5",
+            confirmButtonColor: "#1a2e44",
             confirmButtonText: "OK",
           });
         }
@@ -102,7 +102,7 @@ export const useAdminStats = () => {
       title: "Cerrando Sesión",
       text: "Has cerrado sesión exitosamente.",
       icon: "success",
-      confirmButtonColor: "#4f46e5",
+      confirmButtonColor: "#1a2e44",
       confirmButtonText: "OK",
     });
     logout();

@@ -4,24 +4,24 @@ import StyledLink from "./StyledLink";
 import Button from "./Button";
 
 const TIPO_LABELS = {
-  venta: "En Venta",
-  alquiler: "En Alquiler",
-  fondo_comercio: "Fondo de Comercio",
+  venta: "Venta",
+  alquiler: "Alquiler",
+  fondo_comercio: "Fondo de comercio",
 };
 
 function TipoBadge({ propiedad }) {
   const tipo = propiedad.tipoOperacion?.toLowerCase();
-  const label = TIPO_LABELS[tipo] ?? (propiedad.enVenta ? "En Venta" : "En Alquiler");
+  const label = TIPO_LABELS[tipo] ?? (propiedad.enVenta ? "Venta" : "Alquiler");
   const isVenta = tipo === "venta" || propiedad.enVenta === true;
 
   return (
     <span
-      className={`absolute bottom-3 left-3 z-10 px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase rounded-full ${
+      className={`absolute top-3 left-3 z-10 px-2 py-1 text-[11px] font-semibold tracking-wide rounded-md backdrop-blur-md ${
         isVenta
-          ? "bg-[#1f6fa8] text-white"
+          ? "bg-[#1f6fa8]/90 text-white"
           : tipo === "fondo_comercio"
-          ? "bg-[#78716c] text-white"
-          : "bg-[#1a2e44] text-white"
+          ? "bg-[#57534e]/85 text-white"
+          : "bg-[#0f1e2e]/80 text-white"
       }`}
     >
       {label}
@@ -73,7 +73,7 @@ function PropertyFeatures({ propiedad }) {
   if (features.length === 0) return null;
 
   return (
-    <p className="text-xs text-[#78716c] font-body mt-3 pt-3 border-t border-[#e7e0d5] flex flex-wrap gap-x-2">
+    <p className="mt-auto pt-4 text-xs text-[#57534e] font-body border-t border-[#efe9e0] flex flex-wrap gap-x-2 [font-variant-numeric:tabular-nums]">
       {features.map((f, i) => (
         <span key={i} className="flex items-center gap-1">
           {i > 0 && <span className="text-[#c8bfb2]">·</span>}
@@ -96,10 +96,10 @@ export default function PropertyCard({
   priority = false,
 }) {
   return (
-    <div className="property-card">
+    <article className="property-card">
       {/* Imagen */}
-      <Link href={`/propiedades/${propiedad._id}`} className="block relative">
-        <div className="relative h-[240px] overflow-hidden bg-[#e7e0d5]">
+      <Link href={`/propiedades/${propiedad._id}`} className="flex flex-1 flex-col relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f6fa8] focus-visible:ring-inset rounded-2xl">
+        <div className="relative aspect-[4/3] overflow-hidden bg-[#e7e0d5]">
           <ImageCarousel
             images={images}
             currentIndex={currentIndex}
@@ -110,18 +110,18 @@ export default function PropertyCard({
           />
           <TipoBadge propiedad={propiedad} />
           {propiedad.destacada && (
-            <span className="absolute top-3 right-3 z-10 bg-[#1f6fa8] text-white text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full">
+            <span className="absolute top-3 right-3 z-10 bg-white/90 text-[#1a2e44] text-[11px] font-semibold px-2 py-1 rounded-md backdrop-blur-md">
               Destacada
             </span>
           )}
         </div>
 
         {/* Info */}
-        <div className="p-5 pb-4">
-          <p className="text-[11px] font-semibold tracking-wide uppercase text-[#78716c] mb-1 font-body truncate">
-            {propiedad.tipo} &mdash; {propiedad.ubicacion}
+        <div className="flex flex-1 flex-col p-5">
+          <p className="text-xs text-[#736b63] mb-1.5 font-body truncate">
+            <span className="capitalize">{propiedad.tipo}</span> · {propiedad.ubicacion}
           </p>
-          <h3 className="font-display text-[1.05rem] font-semibold text-[#1c1917] leading-snug line-clamp-2 mb-2">
+          <h3 className="font-display text-[1.15rem] font-semibold text-[#1c1917] leading-snug line-clamp-2 mb-3">
             {propiedad.titulo}
           </h3>
           <PriceDisplay propiedad={propiedad} />
@@ -148,6 +148,6 @@ export default function PropertyCard({
           </Button>
         </div>
       )}
-    </div>
+    </article>
   );
 }
