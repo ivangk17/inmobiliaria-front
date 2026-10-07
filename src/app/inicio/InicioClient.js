@@ -44,7 +44,6 @@ function Arrow() {
 export default function InicioClient({ destacadasIniciales = null }) {
   const { filters, propiedadesDestacadas, loadingDestacadas, errorDestacadas, handleInputChange, handleSubmit } = useInicio(destacadasIniciales);
   const { currentImageIndices, handleNextImage, handlePrevImage } = useCarrusel(propiedadesDestacadas);
-  const heroProp = propiedadesDestacadas[0];
 
   return (
     <main>
@@ -112,19 +111,6 @@ export default function InicioClient({ destacadasIniciales = null }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b1724]/50 via-transparent to-transparent" />
               </div>
-
-              {heroProp && (
-                <Link
-                  href={`/propiedades/${heroProp._id}`}
-                  className="group absolute -bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 rounded-2xl bg-white/95 backdrop-blur p-4 shadow-[0_20px_40px_-12px_rgba(11,23,36,.45)] transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <p className="font-body text-xs text-[#736b63] mb-1 truncate">Destacada · {heroProp.ubicacion}</p>
-                  <p className="font-display text-base font-semibold text-[#1c1917] leading-snug line-clamp-1 mb-1">{heroProp.titulo}</p>
-                  <p className="font-body text-sm font-semibold text-[#1f6fa8] flex items-center gap-1">
-                    Ver propiedad <Arrow />
-                  </p>
-                </Link>
-              )}
             </div>
           </div>
         </div>
