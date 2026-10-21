@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import PropiedadesContent from "./PropiedadesContent";
+import PropiedadesContent from "../PropiedadesContent";
 import { SITE_URL } from "@/lib/site";
-import { parseFiltros, filtrosToApiQuery, ordenarPropiedades } from "./utils/filtros";
+import { parseFiltros, filtrosToApiQuery, ordenarPropiedades } from "../utils/filtros";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_URL_API;
 

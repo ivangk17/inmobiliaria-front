@@ -5,6 +5,11 @@ const APEX_HOST = SITE_HOST.replace(/^www\./, '');   // dominio
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // /propiedades es dinámica y por defecto el router no la cachea en el
+  // cliente: ir y volver la re-renderizaba en el server cada vez.
+  experimental: {
+    staleTimes: { dynamic: 30 },
+  },
   images: {
     remotePatterns: [
       {
