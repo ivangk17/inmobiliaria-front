@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useDialog } from "@/lib/useDialog";
 
 export default function ImageModal({
   isOpen,
@@ -12,30 +12,24 @@ export default function ImageModal({
   onPrev,
   onNext,
 }) {
-  const contenedorRef = useRef(null);
   const [fallidas, setFallidas] = useState({});
-
-  // Escape, bloqueo de scroll, foco atrapado y devuelto al cerrar
-  useFocusTrap(isOpen, onClose, contenedorRef);
+  const abierto = isOpen && images?.length > 0;
+  const [ref, onDialogClose] = useDialog(abierto, onClose);
 
   // Navegación con flechas (propia de la galería)
   useEffect(() => {
-    if (!isOpen) return;
+    if (!abierto) return;
     const handleKeyDown = (e) => {
       if (e.key === "ArrowLeft") onPrev();
       if (e.key === "ArrowRight") onNext();
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onPrev, onNext]);
-
-  if (!isOpen || !images || images.length === 0) {
-    return null;
-  }
+  }, [abierto, onPrev, onNext]);
 
   const currentImage = fallidas[currentIndex]
     ? "/propiedades/casa.png"
-    : images[currentIndex];
+    : images?.[currentIndex];
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -44,13 +38,15 @@ export default function ImageModal({
   };
 
   return (
+    <dialog
+      ref={ref}
+      aria-label="Galería de imágenes"
+      onClose={onDialogClose}
+      className="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-transparent"
+    >
+      {abierto && (
     <div
-      ref={contenedorRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Galería de imágenes, ${currentIndex + 1} de ${images.length}`}
-      tabIndex={-1}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90"
+      className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-90"
       onClick={handleBackdropClick}
     >
       {/* Botón cerrar */}
@@ -145,5 +141,7 @@ export default function ImageModal({
         </div>
       )}
     </div>
+      )}
+    </dialog>
   );
 }

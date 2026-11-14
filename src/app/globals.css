@@ -38,6 +38,15 @@
     scroll-behavior: smooth;
   }
 
+  /* Que el scroll sobre un modal (o su fondo) no desplace la página de atrás */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
   body {
     font-family: var(--font-body);
     background-color: var(--color-bg);
